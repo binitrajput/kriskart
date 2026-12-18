@@ -1,10 +1,12 @@
 import { useState } from "react";
-import { apiFetch } from "../api";
+import { apiFetch, getSavedSessions } from "../api";
 
 /**
- * Home screen: Create a group, Join with code, or 1-click Load Demo Group.
+ * Festive Secret Santa entry screen (shown when clicking "Play" on Storefront).
+ * Opens Create Group, Join with Code, Demo Seed, or Learn How to Play.
  */
-export default function Home({ onEnterGroup }) {
+export default function Home({ onEnterGroup, onBackStore }) {
+  const [mode, setMode] = useState("splash"); // "splash" | "create" | "join" | "rules"
   const [groupName, setGroupName] = useState("Jagannath Secret Santa");
   const [hostNick, setHostNick] = useState("Bharadwaj");
   const [joinCode, setJoinCode] = useState("");
@@ -26,6 +28,7 @@ export default function Home({ onEnterGroup }) {
         memberId: res.memberId,
         token: res.token,
         nickname: hostNick,
+        isOrganizer: true,
       });
     } catch (err) {
       setError(err.message);
@@ -49,6 +52,7 @@ export default function Home({ onEnterGroup }) {
         memberId: res.memberId,
         token: res.token,
         nickname: joinNick,
+        isOrganizer: false,
       });
     } catch (err) {
       setError(err.message);
@@ -68,6 +72,7 @@ export default function Home({ onEnterGroup }) {
         memberId: bharadwaj.id,
         token: bharadwaj.token,
         nickname: bharadwaj.nickname,
+        isOrganizer: true,
         demoMembers: res.members,
       });
     } catch (err) {
@@ -77,35 +82,79 @@ export default function Home({ onEnterGroup }) {
     }
   }
 
+  const savedSessions = getSavedSessions();
+
   return (
-    <div>
-      <div className="hero-card">
-        <span className="badge-gold">🎄 KrisKart Secret Santa</span>
-        <h1>Let&apos;s play Secret Santa</h1>
-        <p>
-          Budget-fair matching, smart gift bundles, and hidden-address checkout
-          so nobody ever guesses their Santa.
-        </p>
-        <button
-          className="btn btn-red"
-          onClick={handleDemoSeed}
-          disabled={busy}
-          type="button"
-        >
-          {busy ? "Loading..." : "✨ Load 10-Friend Demo Group"}
-        </button>
+    <div className="santa-entry">
+      <div className="santa-entry-top">
+        {onBackStore && (
+          <button className="circle-back" onClick={onBackStore} type="button" title="Back to Store">
+            ←
+          </button>
+        )}
+        <span className="muted" style={{ color: "#d1fae5" }}>KrisKart</span>
+        <span style={{ width: 38 }} />
       </div>
+
+      <div className="snowflakes" aria-hidden="true">❄ &nbsp; ❅ &nbsp; ❆ &nbsp; ❄</div>
+      <div className="santa-title-ornate">
+        Secret
+        <br />
+        Santa 🎅
+      </div>
+      <p className="santa-subtitle">
+        Be someone&apos;s Santa, keep it a secret and surprise them with a gift!
+      </p>
 
       {error && <div className="alert-err">{error}</div>}
 
-      <div className="grid-2">
-        <form className="card" onSubmit={handleCreate}>
-          <h2>Create a Group</h2>
+      {mode === "splash" && (
+        <div className="santa-actions">
+          <button
+            className="btn btn-santa-primary btn-full"
+            onClick={() => setMode("create")}
+            type="button"
+          >
+            Create group
+          </button>
+
+          <button
+            className="btn btn-outline btn-full"
+            style={{ marginTop: 10, padding: "11px" }}
+            onClick={() => setMode("join")}
+            type="button"
+          >
+            Join with group code
+          </button>
+
+          <button
+            className="btn btn-green btn-full"
+            style={{ marginTop: 10 }}
+            onClick={handleDemoSeed}
+            disabled={busy}
+            type="button"
+          >
+            {busy ? "Loading..." : "✨ Load 10-Friend Demo Group"}
+          </button>
+
+          <button
+            className="btn-link-gold"
+            onClick={() => setMode("rules")}
+            type="button"
+          >
+            📖 Learn how to play
+          </button>
+        </div>
+      )}
+
+      {mode === "create" && (
+        <form className="card fade-in-up" style={{ textAlign: "left", marginTop: 16 }} onSubmit={handleCreate}>
+          <h3>Create a Secret Santa Group</h3>
           <label>Group Name</label>
           <input
             value={groupName}
             onChange={(e) => setGroupName(e.target.value)}
-            placeholder="e.g. Jagannath Hostel"
+            placeholder="e.g. Jagannath"
             required
           />
           <label>Your Nickname</label>
@@ -115,18 +164,25 @@ export default function Home({ onEnterGroup }) {
             placeholder="e.g. Bharadwaj"
             required
           />
-          <button className="btn btn-red btn-full" disabled={busy} type="submit">
-            Create Group
-          </button>
+          <div className="grid-2" style={{ marginTop: 12 }}>
+            <button className="btn btn-green" onClick={() => setMode("splash")} type="button">
+              ← Back
+            </button>
+            <button className="btn btn-red" disabled={busy} type="submit">
+              {busy ? "Creating..." : "Create Group"}
+            </button>
+          </div>
         </form>
+      )}
 
-        <form className="card" onSubmit={handleJoin}>
-          <h2>Join with Code</h2>
+      {mode === "join" && (
+        <form className="card fade-in-up" style={{ textAlign: "left", marginTop: 16 }} onSubmit={handleJoin}>
+          <h3>Join with Group Code</h3>
           <label>Group Code (6 chars)</label>
           <input
             value={joinCode}
             onChange={(e) => setJoinCode(e.target.value.toUpperCase())}
-            placeholder="e.g. 2TGS89"
+            placeholder="e.g. JWCGLM"
             maxLength={6}
             required
           />
@@ -137,11 +193,49 @@ export default function Home({ onEnterGroup }) {
             placeholder="e.g. Krishna"
             required
           />
-          <button className="btn btn-green btn-full" disabled={busy} type="submit">
-            Join Group
-          </button>
+          <div className="grid-2" style={{ marginTop: 12 }}>
+            <button className="btn btn-green" onClick={() => setMode("splash")} type="button">
+              ← Back
+            </button>
+            <button className="btn btn-red" disabled={busy} type="submit">
+              {busy ? "Joining..." : "Join Group"}
+            </button>
+          </div>
         </form>
-      </div>
+      )}
+
+      {mode === "rules" && (
+        <div className="card fade-in-up" style={{ textAlign: "left", marginTop: 16 }}>
+          <h3>📖 How KrisKart Secret Santa Works</h3>
+          <ol style={{ paddingLeft: 18, lineHeight: 1.6 }}>
+            <li><strong>Create or Join</strong> a group with at least 3 friends.</li>
+            <li><strong>Set your budget, needs, likes &amp; private address</strong> (hidden from your Santa).</li>
+            <li><strong>Draw &amp; Unfold your chit</strong> — cycles ensure nobody gets a mutual pair and similar budgets match!</li>
+            <li><strong>Shop smart bundles</strong> under budget and checkout to their hidden address.</li>
+          </ol>
+          <button className="btn btn-green btn-full" onClick={() => setMode("splash")} type="button">
+            Got it!
+          </button>
+        </div>
+      )}
+
+      {savedSessions.length > 0 && (
+        <div className="card" style={{ marginTop: 18, textAlign: "left" }}>
+          <h3>🔑 Resume Saved Session</h3>
+          <div className="pill-row">
+            {savedSessions.map((s) => (
+              <button
+                key={`${s.groupCode}-${s.memberId}`}
+                className="pill"
+                type="button"
+                onClick={() => onEnterGroup(s)}
+              >
+                {s.nickname} {s.isOrganizer ? "(Admin)" : ""} • {s.groupCode}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
     </div>
   );
 }

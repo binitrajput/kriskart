@@ -1,24 +1,45 @@
 /**
  * Tiny API client for KrisKart backend.
- * Reads VITE_API_URL from frontend/.env and attaches member auth headers from localStorage.
+ * Reads VITE_API_URL from frontend/.env and stores active + saved sessions in localStorage.
  */
 
 const API_URL = (import.meta.env.VITE_API_URL || "").replace(/\/$/, "");
+const ACTIVE_KEY = "kriskart_session";
+const SAVED_KEY = "kriskart_sessions";
 
 export function getSession() {
   try {
-    return JSON.parse(localStorage.getItem("kriskart_session") || "null");
+    return JSON.parse(localStorage.getItem(ACTIVE_KEY) || "null");
   } catch {
     return null;
   }
 }
 
+export function getSavedSessions() {
+  try {
+    return JSON.parse(localStorage.getItem(SAVED_KEY) || "[]");
+  } catch {
+    return [];
+  }
+}
+
 export function saveSession(session) {
-  localStorage.setItem("kriskart_session", JSON.stringify(session));
+  localStorage.setItem(ACTIVE_KEY, JSON.stringify(session));
+  const list = getSavedSessions().filter(
+    (s) => !(s.groupCode === session.groupCode && s.memberId === session.memberId)
+  );
+  list.unshift({
+    groupCode: session.groupCode,
+    memberId: session.memberId,
+    token: session.token,
+    nickname: session.nickname,
+    isOrganizer: Boolean(session.isOrganizer),
+  });
+  localStorage.setItem(SAVED_KEY, JSON.stringify(list.slice(0, 30)));
 }
 
 export function clearSession() {
-  localStorage.removeItem("kriskart_session");
+  localStorage.removeItem(ACTIVE_KEY);
 }
 
 export async function apiFetch(path, { method = "GET", body, session } = {}) {

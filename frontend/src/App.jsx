@@ -1,14 +1,16 @@
 import { useState } from "react";
-import { clearSession, getSession, saveSession } from "./api";
+import { clearSession, getSavedSessions, getSession, saveSession } from "./api";
 import Checkout from "./components/Checkout";
 import Home from "./components/Home";
 import Lobby from "./components/Lobby";
 import Reveal from "./components/Reveal";
 import Shop from "./components/Shop";
+import Storefront from "./components/Storefront";
 
 export default function App() {
   const [session, setSession] = useState(() => getSession());
-  const [screen, setScreen] = useState(() => (getSession() ? "lobby" : "home"));
+  // Start on the real KrisKart Storefront first!
+  const [screen, setScreen] = useState("store");
   const [checkoutData, setCheckoutData] = useState(null);
 
   function handleEnterGroup(newSession) {
@@ -17,48 +19,74 @@ export default function App() {
     setScreen("lobby");
   }
 
-  function handleSwitchDemoMember(memberId) {
-    const picked = session?.demoMembers?.find((m) => m.id === memberId);
+  function handleSwitchMember(memberId) {
+    const groupSaved = getSavedSessions().filter((s) => s.groupCode === session?.groupCode);
+    const fromDemo = session?.demoMembers?.find((m) => m.id === memberId);
+    const fromSaved = groupSaved.find((s) => s.memberId === memberId);
+    const picked = fromDemo
+      ? {
+          ...session,
+          memberId: fromDemo.id,
+          token: fromDemo.token,
+          nickname: fromDemo.nickname,
+          isOrganizer: Boolean(fromDemo.isOrganizer),
+        }
+      : fromSaved
+      ? { ...session, ...fromSaved }
+      : null;
     if (!picked) return;
-    const updated = {
-      ...session,
-      memberId: picked.id,
-      token: picked.token,
-      nickname: picked.nickname,
-    };
-    saveSession(updated);
-    setSession(updated);
+    saveSession(picked);
+    setSession(picked);
   }
 
   function handleLeave() {
     clearSession();
     setSession(null);
     setCheckoutData(null);
-    setScreen("home");
+    setScreen("store");
   }
+
+  const switchableMembers = session?.demoMembers
+    ? session.demoMembers.map((m) => ({
+        id: m.id,
+        nickname: m.nickname,
+        isOrganizer: Boolean(m.isOrganizer),
+      }))
+    : getSavedSessions()
+        .filter((s) => s.groupCode === session?.groupCode)
+        .map((s) => ({
+          id: s.memberId,
+          nickname: s.nickname,
+          isOrganizer: Boolean(s.isOrganizer),
+        }));
 
   return (
     <div>
       <header className="topbar">
         <div
           className="brand"
-          onClick={() => setScreen(session ? "lobby" : "home")}
+          onClick={() => setScreen("store")}
           style={{ cursor: "pointer" }}
         >
           🎁 KrisKart <span className="badge-gold">Secret Santa</span>
         </div>
 
-        <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-          {session?.demoMembers && (
+        <div className="topbar-actions">
+          {screen !== "store" && (
+            <button className="btn btn-outline" onClick={() => setScreen("store")} type="button">
+              🛍️ Store
+            </button>
+          )}
+          {session && switchableMembers.length > 1 && (
             <select
               value={session.memberId}
-              onChange={(e) => handleSwitchDemoMember(e.target.value)}
-              style={{ width: "auto", padding: "5px 8px", fontSize: "0.82rem" }}
-              title="Switch demo friend"
+              onChange={(e) => handleSwitchMember(e.target.value)}
+              className="member-switcher"
+              title="Switch saved member"
             >
-              {session.demoMembers.map((m) => (
+              {switchableMembers.map((m) => (
                 <option key={m.id} value={m.id}>
-                  View as: {m.nickname} {m.isOrganizer ? "(Admin)" : ""}
+                  {m.nickname} {m.isOrganizer ? "(Admin)" : ""}
                 </option>
               ))}
             </select>
@@ -72,7 +100,16 @@ export default function App() {
       </header>
 
       <main className="container">
-        {screen === "home" && <Home onEnterGroup={handleEnterGroup} />}
+        {screen === "store" && (
+          <Storefront
+            session={session}
+            onPlaySanta={() => setScreen(session ? "lobby" : "home")}
+            onOpenSantaShop={() => setScreen(session ? "reveal" : "home")}
+          />
+        )}
+        {screen === "home" && (
+          <Home onEnterGroup={handleEnterGroup} onBackStore={() => setScreen("store")} />
+        )}
         {screen === "lobby" && session && (
           <Lobby session={session} onGoReveal={() => setScreen("reveal")} />
         )}

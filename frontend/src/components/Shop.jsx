@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { apiFetch } from "../api";
+import { getProductImage } from "../productImages";
 
 /**
  * Shop screen: Sticky budget bar, Best Bundles (1-click add),
@@ -242,8 +243,10 @@ export default function Shop({ session, onBackReveal, onGoCheckout }) {
 function ProductCard({ product, overBudget, busy, onAdd }) {
   return (
     <div className="product-card">
-      <div style={{ fontSize: "2rem" }}>{product.emoji}</div>
-      <div style={{ fontWeight: 700, margin: "4px 0" }}>{product.name}</div>
+      <div className="store-img-wrap" style={{ marginBottom: 8 }}>
+        <img src={getProductImage(product.category)} alt={product.name} className="store-img" />
+      </div>
+      <div style={{ fontWeight: 700, margin: "4px 0", fontSize: "0.9rem" }}>{product.name}</div>
       <div className="muted">{product.category}</div>
       <div style={{ fontWeight: 800, color: "var(--green-dark)", margin: "6px 0" }}>
         ₹{product.price}
