@@ -20,7 +20,7 @@ const PROMO_TILES = [
 ];
 
 /**
- * Blinkit-inspired Storefront landing page:
+ * Festive e-commerce Storefront landing page:
  * Search, category tabs, festive promo tiles, Secret Santa Play banner,
  * real-image product grid, and floating View Cart bar.
  */

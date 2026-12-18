@@ -1,10 +1,9 @@
 import { useEffect, useState } from "react";
 import { apiFetch, removeSavedGroup } from "../api";
-
-const BUDGET_PRESETS = [500, 1000, 2000, 3000, 5000];
+import PreferencesSheet from "./PreferencesSheet";
 
 /**
- * Lobby screen matching Blinkit's dark-green festive layout:
+ * Festive dark-green Lobby screen:
  * Candy-cane card + postage stamp, ornament-avatar members,
  * "Add your preferences" envelope card, Delete group, and Draw confirmation.
  */
@@ -17,15 +16,6 @@ export default function Lobby({ session, onGoReveal, onDeleted }) {
   const [showPrefs, setShowPrefs] = useState(false);
   const [showDrawModal, setShowDrawModal] = useState(false);
   const [copied, setCopied] = useState(false);
-
-  // Profile form state
-  const [budget, setBudget] = useState(3000);
-  const [needsText, setNeedsText] = useState("winter jacket, speaker");
-  const [likesText, setLikesText] = useState("music, cricket");
-  const [line, setLine] = useState("");
-  const [city, setCity] = useState("Mumbai");
-  const [pin, setPin] = useState("");
-  const [phone, setPhone] = useState("");
 
   // Organizer exclusions & dropout
   const [pairA, setPairA] = useState("");
@@ -62,33 +52,6 @@ export default function Lobby({ session, onGoReveal, onDeleted }) {
     navigator.clipboard?.writeText(msg).catch(() => {});
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
-  }
-
-  async function handleSaveProfile(e) {
-    e.preventDefault();
-    setError("");
-    setInfo("");
-    setBusy(true);
-    try {
-      await apiFetch("/profile", {
-        method: "PUT",
-        session,
-        body: {
-          budget: Number(budget),
-          needs: needsText.split(",").map((s) => s.trim()).filter(Boolean),
-          likes: likesText.split(",").map((s) => s.trim()).filter(Boolean),
-          address: { line, city, pin },
-          phone,
-        },
-      });
-      setInfo("Preferences saved! Your address stays hidden from your Santa.");
-      setShowPrefs(false);
-      await loadGroup();
-    } catch (err) {
-      setError(err.message);
-    } finally {
-      setBusy(false);
-    }
   }
 
   async function handleAddExclusion() {
@@ -278,68 +241,15 @@ export default function Lobby({ session, onGoReveal, onDeleted }) {
           </button>
 
           {showPrefs && (
-            <form className="card fade-in-up" style={{ marginTop: 10 }} onSubmit={handleSaveProfile}>
-              <label>Gift Budget (₹)</label>
-              <div className="pill-row">
-                {BUDGET_PRESETS.map((amt) => (
-                  <button
-                    key={amt}
-                    type="button"
-                    className={`pill ${Number(budget) === amt ? "active" : ""}`}
-                    onClick={() => setBudget(amt)}
-                  >
-                    ₹{amt}
-                  </button>
-                ))}
-              </div>
-              <input
-                type="number"
-                min="100"
-                max="100000"
-                value={budget}
-                onChange={(e) => setBudget(e.target.value)}
-                required
-              />
-
-              <label>Needs (comma separated)</label>
-              <input
-                value={needsText}
-                onChange={(e) => setNeedsText(e.target.value)}
-                placeholder="winter jacket, speaker, mug"
-              />
-
-              <label>Likes (comma separated)</label>
-              <input
-                value={likesText}
-                onChange={(e) => setLikesText(e.target.value)}
-                placeholder="music, cricket, spiritual"
-              />
-
-              <div className="grid-2">
-                <div>
-                  <label>Delivery City (shown at checkout)</label>
-                  <input value={city} onChange={(e) => setCity(e.target.value)} required />
-                </div>
-                <div>
-                  <label>PIN Code (hidden)</label>
-                  <input value={pin} onChange={(e) => setPin(e.target.value)} placeholder="400001" />
-                </div>
-              </div>
-
-              <label>Address Line (hidden from your Santa)</label>
-              <input
-                value={line}
-                onChange={(e) => setLine(e.target.value)}
-                placeholder="Hostel / Flat no, Street"
-              />
-
-              <label>Phone (optional, hidden)</label>
-              <input value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="9876543210" />
-
-              <button className="btn btn-green btn-full" disabled={busy} type="submit">
-                Save preferences
-              </button>
-            </form>
+            <PreferencesSheet
+              session={session}
+              onClose={() => setShowPrefs(false)}
+              onSaved={() => {
+                setShowPrefs(false);
+                setInfo("Preferences saved! Your address & phone stay hidden from your Santa.");
+                loadGroup();
+              }}
+            />
           )}
         </div>
       )}

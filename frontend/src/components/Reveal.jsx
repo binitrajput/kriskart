@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { apiFetch } from "../api";
 
 /**
- * Animated Reveal screen inspired by Blinkit's Santa's Bowl & Chit Unfold:
+ * Animated Reveal screen with Santa's Bowl & Chit Unfold:
  * 1. "Santa's bowl is ready" -> Tap to reveal
  * 2. "Unfolding your chit..." (smooth 1.2s animation)
  * 3. "YOU'RE THE SANTA FOR <Name>" + needs/likes + "Buy gift now"

@@ -1129,3 +1129,108 @@ select {
   margin-bottom: 10px;
   cursor: pointer;
 }
+
+/* Preferences Sheet & Address Picker */
+.prefs-sheet {
+  position: relative;
+  width: min(540px, 100%);
+  max-height: 90vh;
+  overflow-y: auto;
+  background: linear-gradient(180deg, #0b3b2e, #072219);
+  border-top: 2px solid var(--gold);
+  border-radius: 22px 22px 0 0;
+  padding: 22px 18px 26px;
+  color: #fff;
+  animation: slideUp 0.22s ease-out;
+}
+
+.sheet-close {
+  position: sticky;
+  top: 0;
+  float: right;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1.5px solid var(--gold);
+  background: #b91c1c;
+  color: #fff;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.pref-chip {
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.06);
+  color: #f3f4f6;
+  font-size: 0.83rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+}
+
+.pref-chip.active {
+  background: #f5ebd6;
+  color: #0b3b2e;
+  border-color: var(--gold);
+}
+
+.addr-selector-btn {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #f5ebd6;
+  color: #1f2937;
+  border: none;
+  border-radius: 12px;
+  padding: 13px 14px;
+  font-size: 0.94rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+}
+
+.addr-sheet {
+  width: min(540px, 100%);
+  max-height: 85vh;
+  overflow-y: auto;
+  background: #f3f4f6;
+  color: #111827;
+  border-radius: 22px 22px 0 0;
+  padding: 20px 18px 26px;
+  animation: slideUp 0.22s ease-out;
+}
+
+.addr-add-row {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #fff;
+  color: #15803d;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 14px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  margin-bottom: 14px;
+  cursor: pointer;
+}
+
+.saved-addr-card {
+  width: 100%;
+  text-align: left;
+  background: #fff;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin-bottom: 10px;
+  cursor: pointer;
+}
+
+.saved-addr-card.selected {
+  border-color: #15803d;
+  background: #f0fdf4;
+}
