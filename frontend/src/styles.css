@@ -1130,6 +1130,19 @@ select {
   cursor: pointer;
 }
 
+.prefs-sheet,
+.addr-sheet,
+.cat-tabs {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.prefs-sheet::-webkit-scrollbar,
+.addr-sheet::-webkit-scrollbar,
+.cat-tabs::-webkit-scrollbar {
+  display: none;
+}
+
 /* Preferences Sheet & Address Picker */
 .prefs-sheet {
   position: relative;
