@@ -1,0 +1,152 @@
+import { useEffect, useState } from "react";
+import { apiFetch, getSavedSessions } from "../api";
+
+/**
+ * My Groups Hub: Shows all created/joined groups as stacked candy-cane cards
+ * with postage-stamp status badges and a floating "+ Create new group" button.
+ */
+export default function GroupsHub({ onOpenGroup, onCreateNew, onBackStore }) {
+  const [groups, setGroups] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [copiedCode, setCopiedCode] = useState("");
+
+  useEffect(() => {
+    const saved = getSavedSessions();
+    // Keep one representative session per groupCode (prefer organizer).
+    const byCode = new Map();
+    for (const s of saved) {
+      const prev = byCode.get(s.groupCode);
+      if (!prev || (!prev.isOrganizer && s.isOrganizer)) {
+        byCode.set(s.groupCode, s);
+      }
+    }
+    const unique = Array.from(byCode.values());
+
+    Promise.all(
+      unique.map(async (sess) => {
+        try {
+          const info = await apiFetch("/group", { session: sess });
+          return { sess, info };
+        } catch {
+          return { sess, info: null };
+        }
+      })
+    )
+      .then((res) => setGroups(res.filter((g) => g.info !== null)))
+      .finally(() => setLoading(false));
+  }, []);
+
+  function handleInvite(code, name) {
+    const msg = `Hey! Join my Secret Santa group "${name}" on KrisKart using code: ${code}`;
+    navigator.clipboard?.writeText(msg).catch(() => {});
+    setCopiedCode(code);
+    setTimeout(() => setCopiedCode(""), 2000);
+  }
+
+  return (
+    <div className="hub-wrap">
+      <div className="santa-entry-top">
+        <button className="circle-back" onClick={onBackStore} type="button" title="Back to Store">
+          ←
+        </button>
+        <div style={{ textAlign: "center" }}>
+          <div style={{ fontSize: "0.75rem", color: "#fde68a", fontWeight: 700 }}>KrisKart</div>
+          <div className="hub-title">Secret Santa</div>
+        </div>
+        <span style={{ width: 38 }} />
+      </div>
+
+      {loading && <div className="card">Loading your Secret Santa groups...</div>}
+
+      {!loading && groups.length === 0 && (
+        <div className="festive-panel" style={{ textAlign: "center", color: "#fff" }}>
+          <p>No active groups yet — create one or load the 10-friend demo!</p>
+          <button className="btn btn-santa-primary" onClick={onCreateNew} type="button">
+            + Create new group
+          </button>
+        </div>
+      )}
+
+      {groups.map(({ sess, info }) => {
+        const count = info.members.length;
+        const needMore = Math.max(0, 3 - count);
+        const isDrawn = info.status === "drawn";
+
+        return (
+          <div className="candy-card hub-card" key={sess.groupCode}>
+            <div className="hub-card-name">{info.name}</div>
+            <div className="hub-card-sub">
+              {sess.isOrganizer ? "CREATED BY YOU" : `JOINED AS ${sess.nickname.toUpperCase()}`}
+            </div>
+
+            <div className="hub-meta-line">
+              <span>{sess.exchangeTime || "24 Dec, 11:00 AM"}</span>
+              <span>•</span>
+              <span className="mini-dot">{sess.nickname[0]?.toUpperCase()}</span>
+              <span>{count} Joined</span>
+            </div>
+
+            <div className="hub-dots">◆ &nbsp; ◆ &nbsp; ◆</div>
+
+            <div className="hub-stamp-row">
+              <div className="postage-stamp">
+                <div className="stamp-top">{isDrawn ? "STATUS" : "NEED"}</div>
+                <div className="stamp-num">{isDrawn ? "🎁" : needMore}</div>
+                <div className="stamp-bot">{isDrawn ? "drawn" : needMore === 0 ? "ready!" : "more"}</div>
+              </div>
+
+              <div style={{ textAlign: "left" }}>
+                <div className="hub-stamp-title">
+                  {isDrawn
+                    ? "Be the best Secret Santa"
+                    : needMore > 0
+                    ? "Invite more members"
+                    : "Match Santas in the group"}
+                </div>
+                <div className="muted">
+                  {isDrawn
+                    ? "It's time to choose the perfect gift"
+                    : needMore > 0
+                    ? "You'll need at least 3 members to play"
+                    : "Everyone finds out who they're gifting"}
+                </div>
+              </div>
+            </div>
+
+            {needMore > 0 && !isDrawn ? (
+              <button
+                className="btn btn-santa-primary btn-full"
+                onClick={() => handleInvite(sess.groupCode, info.name)}
+                type="button"
+              >
+                {copiedCode === sess.groupCode ? `✓ Copied Code (${sess.groupCode})` : `Invite members (${sess.groupCode})`}
+              </button>
+            ) : (
+              <button
+                className="btn btn-santa-primary btn-full"
+                onClick={() => onOpenGroup(sess)}
+                type="button"
+              >
+                {isDrawn ? "Reveal & Shop →" : "Open & Match Santas"}
+              </button>
+            )}
+
+            <button
+              className="hub-details-link"
+              onClick={() => onOpenGroup(sess)}
+              type="button"
+            >
+              View group details &gt;
+            </button>
+          </div>
+        );
+      })}
+
+      <div className="hub-floating-wrap">
+        <button className="btn-hub-create" onClick={onCreateNew} type="button">
+          + Create new group
+        </button>
+      </div>
+    </div>
+  );
+}

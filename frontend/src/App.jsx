@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { clearSession, getSavedSessions, getSession, saveSession } from "./api";
 import Checkout from "./components/Checkout";
+import GroupsHub from "./components/GroupsHub";
 import Home from "./components/Home";
 import Lobby from "./components/Lobby";
 import Reveal from "./components/Reveal";
@@ -60,6 +61,14 @@ export default function App() {
           isOrganizer: Boolean(s.isOrganizer),
         }));
 
+  function handlePlaySanta() {
+    if (getSavedSessions().length > 0) {
+      setScreen("hub");
+    } else {
+      setScreen("home");
+    }
+  }
+
   return (
     <div>
       <header className="topbar">
@@ -75,6 +84,11 @@ export default function App() {
           {screen !== "store" && (
             <button className="btn btn-outline" onClick={() => setScreen("store")} type="button">
               🛍️ Store
+            </button>
+          )}
+          {getSavedSessions().length > 0 && screen !== "hub" && (
+            <button className="btn btn-outline" onClick={() => setScreen("hub")} type="button">
+              🎄 My Groups
             </button>
           )}
           {session && switchableMembers.length > 1 && (
@@ -103,8 +117,19 @@ export default function App() {
         {screen === "store" && (
           <Storefront
             session={session}
-            onPlaySanta={() => setScreen(session ? "lobby" : "home")}
+            onPlaySanta={handlePlaySanta}
             onOpenSantaShop={() => setScreen(session ? "reveal" : "home")}
+          />
+        )}
+        {screen === "hub" && (
+          <GroupsHub
+            onOpenGroup={(sess) => {
+              saveSession(sess);
+              setSession(sess);
+              setScreen("lobby");
+            }}
+            onCreateNew={() => setScreen("home")}
+            onBackStore={() => setScreen("store")}
           />
         )}
         {screen === "home" && (

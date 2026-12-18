@@ -935,3 +935,143 @@ select {
   line-height: 1.45;
   margin-top: 8px;
 }
+
+/* My Groups Hub (Candy-Cane Cards + Postage Stamp + Floating Create Pill) */
+.hub-wrap {
+  background: radial-gradient(circle at top, #134e3a 0%, #072219 80%);
+  border: 1.5px solid rgba(212, 175, 55, 0.45);
+  border-radius: 20px;
+  padding: 18px 16px 86px;
+}
+
+.hub-title {
+  font-family: Georgia, serif;
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: #fde68a;
+}
+
+.hub-card {
+  text-align: center;
+  padding: 20px 18px;
+}
+
+.hub-card-name {
+  font-family: Georgia, serif;
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: #292524;
+}
+
+.hub-card-sub {
+  font-size: 0.72rem;
+  letter-spacing: 0.8px;
+  color: #b91c1c;
+  font-weight: 700;
+  margin-top: 2px;
+}
+
+.hub-meta-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+  color: #44403c;
+  margin-top: 10px;
+}
+
+.mini-dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #b91c1c;
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hub-dots {
+  color: #d6c7a9;
+  font-size: 0.65rem;
+  margin: 12px 0;
+}
+
+.hub-stamp-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.postage-stamp {
+  width: 72px;
+  flex-shrink: 0;
+  background: #14533c;
+  color: #fff;
+  border: 3px dashed #fff;
+  border-radius: 6px;
+  padding: 6px 4px;
+  text-align: center;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+}
+
+.stamp-top {
+  font-size: 0.62rem;
+  letter-spacing: 1px;
+  font-weight: 700;
+  opacity: 0.9;
+}
+
+.stamp-num {
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.stamp-bot {
+  font-size: 0.68rem;
+  opacity: 0.9;
+}
+
+.hub-stamp-title {
+  font-family: Georgia, serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #1f2937;
+  margin-bottom: 2px;
+}
+
+.hub-details-link {
+  background: none;
+  border: none;
+  color: #991b1b;
+  font-weight: 700;
+  font-size: 0.9rem;
+  margin-top: 12px;
+  cursor: pointer;
+}
+
+.hub-floating-wrap {
+  position: sticky;
+  bottom: 16px;
+  display: flex;
+  justify-content: center;
+  margin-top: 10px;
+}
+
+.btn-hub-create {
+  background: linear-gradient(180deg, #14533c, #072219);
+  color: #fef3c7;
+  border: 2px solid var(--gold);
+  border-radius: 999px;
+  padding: 12px 26px;
+  font-family: Georgia, serif;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+}
