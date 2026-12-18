@@ -32,7 +32,7 @@
 4. Budget-fair draw with secrecy (cycles of at least 3). Each member sees only who they give to.
 5. **Dropout repair** that changes as few assignments as possible.
 6. Shop page for the receiver: sticky budget bar, product sections by need/like, **best bundles under budget** ("You saved Rs 500"), cart.
-7. **Hidden-address checkout**: the order ships to the receiver's saved address, but the address is never sent to the buyer. The UI shows only "Delivering to Priya, Mumbai (verified)".
+7. **Hidden-address checkout**: the order ships to the receiver's saved address, but the address is never sent to the buyer. The UI shows only "Delivering to Krishna, Mumbai (verified)".
 
 **Nice to have, only after all Must items work end to end and are deployed**
 - Cognito login instead of group code + token.
@@ -126,7 +126,7 @@ IDs are member ids (strings). Always call `validate` after `draw` and `repair_dr
 | `GET /products` | member | catalog |
 | `GET /bundles` | giver after draw | best bundles for my receiver within my budget (section 8) |
 | `PUT /cart` `{items}` | giver | saves cart. Server recomputes the total from the catalog and rejects it if it is over budget |
-| `POST /checkout` | giver | creates the order to the receiver's saved address. Returns `{status, total, saved, deliveringTo: "Priya, Mumbai (verified)"}` |
+| `POST /checkout` | giver | creates the order to the receiver's saved address. Returns `{status, total, saved, deliveringTo: "Krishna, Mumbai (verified)"}` |
 | `POST /demo/seed` | anyone | creates a demo group with the 10 sample friends (below) so the video can start instantly. Disable or remove after submission |
 
 Errors: JSON `{error: "message"}` with 400/401/403/404. Wrong or missing token = 401. Non-organizer on an organizer route = 403.
@@ -154,16 +154,16 @@ Categories: winter-jacket, thermals, gloves-cap, speaker, earbuds, cricket-gear,
 
 ## 11. Demo data (for `POST /demo/seed` and the video)
 
-Budgets (Rs): Aman 10000, Neha 8000, Kabir 5000, Riya 5000, Binit 3000, Rahul 2500, Priya 2000, Sameer 1000, Tina 800, Dev 500.
-Exclusion: Aman and Neha (a couple). Rahul needs a winter jacket and a speaker, likes cricket and music (his shopping page is the video centerpiece). The demo script drops Rahul after the draw to show the repair.
+Budgets (Rs): Krishna 10000, Radha 8000, Ram 5000, Sita 5000, Bharadwaj 3000, Lakshmi 2500, Narayan 2000, Rukmini 1000, Shyam 800, Lakshman 500.
+Exclusions: (Krishna, Radha), (Krishna, Rukmini), (Ram, Sita), (Lakshmi, Narayan). Bharadwaj has no partner/exclusion. Krishna needs a winter jacket and a speaker, likes music and spiritual (his shopping page is the video centerpiece). The demo script drops Shyam after the draw to show the repair.
 
 ## 12. Frontend screens (React, mobile friendly, Amazon-like look but our own branding "KrisKart", never use the Amazon name or logo)
 
 1. **Home**: top bar, a poster carousel with a "KrisKart Secret Santa" banner, buttons Create group and Join with code.
 2. **Lobby**: group code to share, member list with "profile done" ticks, my profile form (budget, needs, likes, address), organizer-only exclusions picker and **Draw** button, and a "Load demo group" button.
-3. **Reveal**: "You are Secret Santa for Rahul" with a small reveal animation, his needs/likes, and a "changed" banner if my assignment was repaired.
+3. **Reveal**: "You are Secret Santa for Krishna" with a small reveal animation, his needs/likes, and a "changed" banner if my assignment was repaired.
 4. **Shop**: sticky budget bar (limit, in cart, remaining), "Best bundles" row with "You saved Rs X" and one-click add, product sections by need/like, over-budget items tagged, cart drawer.
-5. **Checkout**: order summary and the line "Delivering to Rahul, Mumbai (verified) 🔒 Address hidden for privacy", place order, confirmation screen.
+5. **Checkout**: order summary and the line "Delivering to Krishna, Mumbai (verified) 🔒 Address hidden for privacy", place order, confirmation screen.
 6. Keep the design clean and consistent (red/green festive accent, big readable buttons). Store the token and ids in `localStorage`. Handle loading and error states (a demo that shows a blank screen loses points).
 
 ## 13. Build order (stop and test after each step)
@@ -193,7 +193,7 @@ Target schedule: Thu night steps 1-4, Fri steps 5-8, Sat steps 9 + polish, Sun m
 
 - 0:00-0:20 Problem: Secret Santa among friends is awkward (budgets differ, you must guess gifts, addresses are private).
 - 0:20-1:00 Create a group, 10 friends with different budgets, draw. Show the cycles idea in one slide: no pairs, similar budgets together.
-- 1:00-1:45 Shop for Rahul: needs, sticky budget bar, best bundle, "You saved Rs 500", checkout with the hidden address.
-- 1:45-2:15 Dropout: Rahul leaves, only two assignments change, everyone else stays secret.
+- 1:00-1:45 Shop for Krishna: needs, sticky budget bar, best bundle, "You saved Rs 500", checkout with the hidden address.
+- 1:45-2:15 Dropout: Shyam leaves, only two assignments change, everyone else stays secret.
 - 2:15-2:45 AWS architecture slide: React on Amplify, API Gateway, Lambda (matching engine), DynamoDB; mention the serverless scaling honestly (no Amazon-scale claims).
 - 2:45-3:00 Close: who it is for, tagline.
