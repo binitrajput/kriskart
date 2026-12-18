@@ -7,8 +7,10 @@ import { apiFetch, getSavedSessions } from "../api";
  */
 export default function Home({ onEnterGroup, onBackStore }) {
   const [mode, setMode] = useState("splash"); // "splash" | "create" | "join" | "rules" | "resume"
-  const [groupName, setGroupName] = useState("Jagannath Secret Santa");
-  const [hostNick, setHostNick] = useState("Bharadwaj");
+  const [groupName, setGroupName] = useState("");
+  const [hostNick, setHostNick] = useState("");
+  const [exchangeTime, setExchangeTime] = useState("24 Dec, 11:00 AM");
+  const [editingTime, setEditingTime] = useState(false);
   const [joinCode, setJoinCode] = useState("");
   const [joinNick, setJoinNick] = useState("");
   const [busy, setBusy] = useState(false);
@@ -28,6 +30,7 @@ export default function Home({ onEnterGroup, onBackStore }) {
         memberId: res.memberId,
         token: res.token,
         nickname: hostNick,
+        exchangeTime,
         isOrganizer: true,
       });
     } catch (err) {
@@ -83,6 +86,104 @@ export default function Home({ onEnterGroup, onBackStore }) {
   }
 
   const savedSessions = getSavedSessions();
+
+  if (mode === "create") {
+    return (
+      <form className="santa-entry group-details-screen fade-in-up" onSubmit={handleCreate}>
+        <div className="santa-entry-top">
+          <button
+            className="circle-back"
+            onClick={() => setMode("splash")}
+            type="button"
+            title="Back"
+          >
+            ←
+          </button>
+          <span className="gd-header-title">Group Details</span>
+          <button
+            className="circle-back"
+            onClick={() => setMode("rules")}
+            type="button"
+            title="How to play"
+          >
+            ?
+          </button>
+        </div>
+
+        <div className="festive-lights" aria-hidden="true">
+          🔴 🟢 🟡 🔴 🟢 🟡 🔴 🟢
+        </div>
+
+        {error && <div className="alert-err">{error}</div>}
+
+        <div className="gd-field">
+          <div className="gd-label">Name your group <span className="gd-info">i</span></div>
+          <div className="gd-input-wrap">
+            <input
+              className="gd-input"
+              value={groupName}
+              onChange={(e) => setGroupName(e.target.value.slice(0, 50))}
+              placeholder="eg. Office elves"
+              maxLength={50}
+              required
+            />
+            <span className="gd-counter">{groupName.length}/50</span>
+          </div>
+        </div>
+
+        <div className="gd-field">
+          <div className="gd-label">Enter your name <span className="gd-info">i</span></div>
+          <div className="gd-input-wrap">
+            <input
+              className="gd-input"
+              value={hostNick}
+              onChange={(e) => setHostNick(e.target.value.slice(0, 50))}
+              placeholder="eg. Bharadwaj Das"
+              maxLength={50}
+              required
+            />
+            <span className="gd-counter">{hostNick.length}/50</span>
+          </div>
+          <div className="gd-hint">Full name, please! Help Santa identify you easily</div>
+        </div>
+
+        <div className="gd-field">
+          <div className="gd-label">Exchange date and time <span className="gd-info">i</span></div>
+          {editingTime ? (
+            <input
+              className="gd-input"
+              style={{ maxWidth: 240, borderRadius: 999 }}
+              value={exchangeTime}
+              onChange={(e) => setExchangeTime(e.target.value)}
+              onBlur={() => setEditingTime(false)}
+              autoFocus
+            />
+          ) : (
+            <button
+              type="button"
+              className="gd-date-pill"
+              onClick={() => setEditingTime(true)}
+            >
+              {exchangeTime} ✎
+            </button>
+          )}
+        </div>
+
+        <div className="gd-note-box">
+          You can add gift budget, gift exchange location &amp; note to the group later.
+        </div>
+
+        <button
+          className="btn btn-santa-primary btn-full"
+          style={{ marginTop: 22 }}
+          disabled={busy || !groupName.trim() || !hostNick.trim()}
+          type="submit"
+        >
+          {busy ? "Creating..." : "Create group"}
+        </button>
+      </form>
+    );
+  }
 
   return (
     <div className="santa-entry">
@@ -157,34 +258,6 @@ export default function Home({ onEnterGroup, onBackStore }) {
             </div>
           )}
         </div>
-      )}
-
-      {mode === "create" && (
-        <form className="card fade-in-up" style={{ textAlign: "left", marginTop: 16 }} onSubmit={handleCreate}>
-          <h3>Create a Secret Santa Group</h3>
-          <label>Group Name</label>
-          <input
-            value={groupName}
-            onChange={(e) => setGroupName(e.target.value)}
-            placeholder="e.g. Jagannath"
-            required
-          />
-          <label>Your Nickname</label>
-          <input
-            value={hostNick}
-            onChange={(e) => setHostNick(e.target.value)}
-            placeholder="e.g. Bharadwaj"
-            required
-          />
-          <div className="grid-2" style={{ marginTop: 12 }}>
-            <button className="btn btn-green" onClick={() => setMode("splash")} type="button">
-              ← Back
-            </button>
-            <button className="btn btn-red" disabled={busy} type="submit">
-              {busy ? "Creating..." : "Create Group"}
-            </button>
-          </div>
-        </form>
       )}
 
       {mode === "join" && (

@@ -837,3 +837,101 @@ select {
   text-decoration: underline;
   cursor: pointer;
 }
+
+.group-details-screen {
+  text-align: left;
+  padding: 20px 20px 26px;
+}
+
+.gd-header-title {
+  font-family: Georgia, serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #fef3c7;
+}
+
+.festive-lights {
+  text-align: center;
+  font-size: 0.75rem;
+  letter-spacing: 6px;
+  opacity: 0.75;
+  margin-bottom: 18px;
+}
+
+.gd-field {
+  margin-bottom: 18px;
+}
+
+.gd-label {
+  font-family: Georgia, serif;
+  font-size: 1.05rem;
+  color: #f3f4f6;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.gd-info {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1px solid #9ca3af;
+  font-size: 0.7rem;
+  font-family: system-ui, sans-serif;
+  color: #d1d5db;
+}
+
+.gd-input-wrap {
+  position: relative;
+}
+
+.gd-input {
+  background: #f5ebd6;
+  color: #1f2937;
+  border: none;
+  border-radius: 12px;
+  padding: 13px 56px 13px 14px;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.gd-counter {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.76rem;
+  color: #6b7280;
+}
+
+.gd-hint {
+  font-size: 0.78rem;
+  color: #9ca3af;
+  margin-top: 6px;
+}
+
+.gd-date-pill {
+  background: #f5ebd6;
+  color: #1f2937;
+  border: none;
+  border-radius: 999px;
+  padding: 9px 16px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.gd-note-box {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-size: 0.85rem;
+  color: #d1d5db;
+  line-height: 1.45;
+  margin-top: 8px;
+}
