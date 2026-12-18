@@ -60,3 +60,13 @@ export async function apiFetch(path, { method = "GET", body, session } = {}) {
   }
   return data;
 }
+
+export function removeSavedGroup(groupCode) {
+  const code = (groupCode || "").toUpperCase();
+  const next = getSavedSessions().filter((s) => s.groupCode !== code);
+  localStorage.setItem(SAVED_KEY, JSON.stringify(next));
+  const active = getSession();
+  if (active?.groupCode === code) {
+    localStorage.removeItem(ACTIVE_KEY);
+  }
+}

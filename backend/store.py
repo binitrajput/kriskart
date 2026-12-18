@@ -323,3 +323,12 @@ def save_order(
     tbl.put_item(Item=_to_ddb(order))
     return order
 
+
+
+def delete_group(code: str, table=None) -> None:
+    """Delete all DynamoDB items belonging to a group."""
+    tbl = table or get_table()
+    group_pk = _pk(code)
+    resp = tbl.query(KeyConditionExpression=Key("PK").eq(group_pk))
+    for item in resp.get("Items", []):
+        tbl.delete_item(Key={"PK": group_pk, "SK": item["SK"]})

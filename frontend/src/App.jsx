@@ -136,7 +136,14 @@ export default function App() {
           <Home onEnterGroup={handleEnterGroup} onBackStore={() => setScreen("store")} />
         )}
         {screen === "lobby" && session && (
-          <Lobby session={session} onGoReveal={() => setScreen("reveal")} />
+          <Lobby
+            session={session}
+            onGoReveal={() => setScreen("reveal")}
+            onDeleted={() => {
+              setSession(null);
+              setScreen(getSavedSessions().length > 0 ? "hub" : "home");
+            }}
+          />
         )}
         {screen === "reveal" && session && (
           <Reveal

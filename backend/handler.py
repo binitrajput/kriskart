@@ -28,7 +28,7 @@ def _cors_headers(event: dict) -> dict[str, str]:
         "Content-Type": "application/json",
         "Access-Control-Allow-Origin": allow_origin,
         "Access-Control-Allow-Headers": "Content-Type, X-Member-Token, X-Group-Code",
-        "Access-Control-Allow-Methods": "GET, POST, PUT, OPTIONS",
+        "Access-Control-Allow-Methods": "GET, POST, PUT, DELETE, OPTIONS",
     }
 
 
@@ -241,6 +241,12 @@ def lambda_handler(event: dict, context=None, table=None) -> dict:
             table=table,
         )
         return _resp(200, {"ok": True}, event)
+
+    if method == "DELETE" and path == "/group":
+        if not is_organizer:
+            return _resp(403, {"error": "Organizer only"}, event)
+        store.delete_group(code, table=table)
+        return _resp(200, {"deleted": True}, event)
 
     if method == "GET" and path == "/group":
         members_view = [

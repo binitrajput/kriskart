@@ -1075,3 +1075,57 @@ select {
   cursor: pointer;
   box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
 }
+
+.lobby-dark-section {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  padding: 14px;
+  margin-bottom: 16px;
+}
+
+.lobby-members-box {
+  background: rgba(0, 0, 0, 0.25);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.lobby-member-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.lobby-member-row:last-child {
+  border-bottom: none;
+}
+
+.envelope-card {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  border-radius: 14px;
+  padding: 14px;
+  cursor: pointer;
+}
+
+.delete-group-row {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: transparent;
+  border: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  color: #f87171;
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: 14px 4px;
+  margin-bottom: 10px;
+  cursor: pointer;
+}
