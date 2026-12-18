@@ -828,3 +828,12 @@ select {
   margin-top: 16px;
   cursor: pointer;
 }
+
+.btn-link-muted {
+  background: none;
+  border: none;
+  color: #a7f3d0;
+  font-size: 0.84rem;
+  text-decoration: underline;
+  cursor: pointer;
+}

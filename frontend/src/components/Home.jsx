@@ -6,7 +6,7 @@ import { apiFetch, getSavedSessions } from "../api";
  * Opens Create Group, Join with Code, Demo Seed, or Learn How to Play.
  */
 export default function Home({ onEnterGroup, onBackStore }) {
-  const [mode, setMode] = useState("splash"); // "splash" | "create" | "join" | "rules"
+  const [mode, setMode] = useState("splash"); // "splash" | "create" | "join" | "rules" | "resume"
   const [groupName, setGroupName] = useState("Jagannath Secret Santa");
   const [hostNick, setHostNick] = useState("Bharadwaj");
   const [joinCode, setJoinCode] = useState("");
@@ -144,6 +144,18 @@ export default function Home({ onEnterGroup, onBackStore }) {
           >
             📖 Learn how to play
           </button>
+
+          {savedSessions.length > 0 && (
+            <div style={{ marginTop: 14 }}>
+              <button
+                className="btn-link-muted"
+                onClick={() => setMode("resume")}
+                type="button"
+              >
+                Resume a saved group ({savedSessions.length}) ▾
+              </button>
+            </div>
+          )}
         </div>
       )}
 
@@ -219,9 +231,9 @@ export default function Home({ onEnterGroup, onBackStore }) {
         </div>
       )}
 
-      {savedSessions.length > 0 && (
-        <div className="card" style={{ marginTop: 18, textAlign: "left" }}>
-          <h3>🔑 Resume Saved Session</h3>
+      {mode === "resume" && (
+        <div className="card fade-in-up" style={{ marginTop: 16, textAlign: "left" }}>
+          <h3>Your Saved Groups</h3>
           <div className="pill-row">
             {savedSessions.map((s) => (
               <button
@@ -234,6 +246,9 @@ export default function Home({ onEnterGroup, onBackStore }) {
               </button>
             ))}
           </div>
+          <button className="btn btn-green btn-full" onClick={() => setMode("splash")} type="button">
+            ← Back
+          </button>
         </div>
       )}
     </div>
