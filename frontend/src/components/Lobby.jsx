@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { apiFetch, removeSavedGroup } from "../api";
 import EditGroupSheet, { loadGroupMeta } from "./EditGroupSheet";
-import PreferencesSheet from "./PreferencesSheet";
+import PreferencesSheet, { loadMyPrefsPreview } from "./PreferencesSheet";
 
 /**
  * Festive dark-green Lobby screen:
@@ -15,6 +15,9 @@ export default function Lobby({ session, onGoReveal, onDeleted }) {
   const [error, setError] = useState("");
   const [info, setInfo] = useState("");
   const [showPrefs, setShowPrefs] = useState(false);
+  const [myPrefs, setMyPrefs] = useState(() =>
+    loadMyPrefsPreview(session.groupCode, session.memberId)
+  );
   const [showEditGroup, setShowEditGroup] = useState(false);
   const [showDrawModal, setShowDrawModal] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -52,6 +55,7 @@ export default function Lobby({ session, onGoReveal, onDeleted }) {
   }
 
   useEffect(() => {
+    setMyPrefs(loadMyPrefsPreview(session.groupCode, session.memberId));
     loadGroup();
   }, [session.memberId, session.groupCode]);
 
@@ -281,31 +285,83 @@ export default function Lobby({ session, onGoReveal, onDeleted }) {
         </div>
       </div>
 
-      {/* Add Preferences Envelope Card */}
+      {/* Your Preferences: Envelope OR 3-state folded "Dear Santa" note */}
       {group.status === "open" && (
-        <div style={{ marginBottom: 16 }}>
-          <button
-            type="button"
-            className="envelope-card"
-            onClick={() => setShowPrefs((v) => !v)}
-          >
-            <span style={{ fontSize: "2rem" }}>✉️</span>
-            <div style={{ textAlign: "left", flex: 1 }}>
-              <div style={{ fontWeight: 700, color: "#fef3c7", fontSize: "1rem" }}>
-                {me?.profileComplete ? "Edit your preferences" : "Add your preferences"}
+        <div style={{ marginBottom: 18 }}>
+          {myPrefs ? (
+            <div>
+              <div className="prefs-note-header">
+                <div>
+                  <div className="prefs-note-heading">Your preferences</div>
+                  <div style={{ fontSize: "0.78rem", color: "#9ca3af" }}>
+                    To help your Santa pick the perfect gift
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  className="btn btn-outline"
+                  onClick={() => setShowPrefs(true)}
+                >
+                  ✎ Edit
+                </button>
               </div>
-              <div style={{ fontSize: "0.82rem", color: "#d1d5db" }}>
-                Help your Santa pick the perfect gift for you (address stays hidden)
+
+              <div className="dear-santa-note" onClick={() => setShowPrefs(true)}>
+                {myPrefs.favLabels?.length === 0 && !myPrefs.customNeed && !myPrefs.note ? (
+                  <div className="dsn-salute">
+                    Dear Santa, I want my gift to be delivered at...
+                  </div>
+                ) : (
+                  <>
+                    <div className="dsn-salute">Dear Santa,</div>
+                    {(myPrefs.favLabels?.length > 0 || myPrefs.customNeed) && (
+                      <div className="dsn-line">
+                        I&apos;d love something from{" "}
+                        <span className="dsn-highlight">
+                          {[...(myPrefs.favLabels || []), ...(myPrefs.customNeed ? [myPrefs.customNeed] : [])]
+                            .join(", ")
+                            .toLowerCase()}
+                          .
+                        </span>
+                      </div>
+                    )}
+                    {myPrefs.note && <div className="dsn-line">{myPrefs.note}</div>}
+                    <div className="dsn-divider" />
+                  </>
+                )}
+
+                <div className="dsn-addr">
+                  <span>📍</span>
+                  <span>Deliver to: {myPrefs.addressPreview}</span>
+                </div>
+                <div className="dsn-curl" aria-hidden="true" />
               </div>
             </div>
-            <span style={{ color: "#fde68a", fontWeight: 800 }}>{showPrefs ? "▾" : ">"}</span>
-          </button>
+          ) : (
+            <button
+              type="button"
+              className="envelope-card"
+              onClick={() => setShowPrefs(true)}
+            >
+              <span style={{ fontSize: "2rem" }}>✉️</span>
+              <div style={{ textAlign: "left", flex: 1 }}>
+                <div style={{ fontWeight: 700, color: "#fef3c7", fontSize: "1rem" }}>
+                  {me?.profileComplete ? "Edit your preferences" : "Add your preferences"}
+                </div>
+                <div style={{ fontSize: "0.82rem", color: "#d1d5db" }}>
+                  Help your Santa pick the perfect gift for you (address stays hidden)
+                </div>
+              </div>
+              <span style={{ color: "#fde68a", fontWeight: 800 }}>&gt;</span>
+            </button>
+          )}
 
           {showPrefs && (
             <PreferencesSheet
               session={session}
               onClose={() => setShowPrefs(false)}
-              onSaved={() => {
+              onSaved={(preview) => {
+                setMyPrefs(preview);
                 setShowPrefs(false);
                 setInfo("Preferences saved! Your address & phone stay hidden from your Santa.");
                 loadGroup();

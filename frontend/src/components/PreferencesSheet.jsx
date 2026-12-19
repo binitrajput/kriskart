@@ -40,12 +40,21 @@ function loadSavedAddresses() {
  * Dark-green "Your preferences" modal + white "Select delivery location" picker
  * with saved addresses (including phone number) and "+ Add new address".
  */
+export function loadMyPrefsPreview(groupCode, memberId) {
+  try {
+    return JSON.parse(localStorage.getItem(`kriskart_prefs_${groupCode}_${memberId}`) || "null");
+  } catch {
+    return null;
+  }
+}
+
 export default function PreferencesSheet({ session, onClose, onSaved }) {
-  const [selectedChips, setSelectedChips] = useState(["Winter Wear", "Tech & Gadgets"]);
-  const [customNeed, setCustomNeed] = useState("");
-  const [showCustom, setShowCustom] = useState(false);
-  const [budget, setBudget] = useState(3000);
-  const [note, setNote] = useState("");
+  const existing = loadMyPrefsPreview(session.groupCode, session.memberId);
+  const [selectedChips, setSelectedChips] = useState(existing?.favLabels || []);
+  const [customNeed, setCustomNeed] = useState(existing?.customNeed || "");
+  const [showCustom, setShowCustom] = useState(Boolean(existing?.customNeed));
+  const [budget, setBudget] = useState(existing?.budget || 3000);
+  const [note, setNote] = useState(existing?.note || "");
 
   const [addresses, setAddresses] = useState(() => loadSavedAddresses());
   const [selectedAddrId, setSelectedAddrId] = useState(() => loadSavedAddresses()[0]?.id || "");
@@ -125,7 +134,18 @@ export default function PreferencesSheet({ session, onClose, onSaved }) {
           phone: selectedAddr.phone || "",
         },
       });
-      onSaved();
+      const preview = {
+        favLabels: selectedChips,
+        customNeed: customNeed.trim(),
+        budget: Number(budget),
+        note: note.trim(),
+        addressPreview: `${selectedAddr.label} - ${selectedAddr.line}, ${selectedAddr.city}`,
+      };
+      localStorage.setItem(
+        `kriskart_prefs_${session.groupCode}_${session.memberId}`,
+        JSON.stringify(preview)
+      );
+      onSaved(preview);
     } catch (err) {
       setError(err.message);
     } finally {

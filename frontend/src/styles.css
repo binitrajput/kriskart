@@ -1325,3 +1325,83 @@ select {
   color: #9ca3af;
   font-weight: 400;
 }
+
+/* Folded cream "Dear Santa" preferences note card */
+.prefs-note-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.prefs-note-heading {
+  font-family: Georgia, serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #fef3c7;
+}
+
+.dear-santa-note {
+  position: relative;
+  background: linear-gradient(145deg, #fbf4e4 0%, #f1e4c6 100%);
+  color: #292524;
+  border-radius: 6px;
+  padding: 20px 20px 22px;
+  transform: rotate(-1.5deg);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 0.15s ease;
+}
+
+.dear-santa-note:hover {
+  transform: rotate(0deg);
+}
+
+.dsn-salute {
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #991b1b;
+  margin-bottom: 8px;
+}
+
+.dsn-line {
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: 1rem;
+  color: #292524;
+  margin-bottom: 8px;
+  line-height: 1.35;
+}
+
+.dsn-highlight {
+  color: #991b1b;
+  font-weight: 700;
+}
+
+.dsn-divider {
+  border-top: 1px dashed #cbb894;
+  margin: 10px 0;
+}
+
+.dsn-addr {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 0.88rem;
+  color: #44403c;
+  padding-right: 26px;
+  line-height: 1.35;
+}
+
+.dsn-curl {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 34px;
+  height: 34px;
+  background: linear-gradient(135deg, #d8c8a6 0%, #d8c8a6 49%, #072219 51%, #072219 100%);
+  box-shadow: -3px -3px 6px rgba(0, 0, 0, 0.14);
+}
