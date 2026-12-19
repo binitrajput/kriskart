@@ -3228,6 +3228,82 @@ select {
   margin: 10px 0 8px;
 }
 
+.chk-add-addr-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  margin: 10px 0 6px;
+  background: #f0fdf4;
+  border: 1.5px dashed #16a34a;
+  border-radius: 12px;
+  color: #14532d;
+  font-weight: 800;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.chk-addr-form {
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  padding: 12px;
+  margin: 10px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.chk-addr-form input {
+  width: 100%;
+  padding: 9px 11px;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  background: #fff;
+  color: #111827;
+  font-size: 0.88rem;
+  margin: 0;
+}
+
+.chk-label-row {
+  display: flex;
+  gap: 8px;
+}
+
+.chk-label-pill {
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid #d1d5db;
+  background: #fff;
+  color: #374151;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.chk-label-pill.active {
+  background: #15803d;
+  border-color: #15803d;
+  color: #fff;
+}
+
+.chk-form-err {
+  color: #b91c1c;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.chk-form-cancel {
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid #d1d5db;
+  background: #fff;
+  color: #374151;
+  font-weight: 700;
+  cursor: pointer;
+}
+
 .chk-addr-card {
   width: 100%;
   display: flex;

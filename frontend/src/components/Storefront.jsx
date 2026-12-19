@@ -44,7 +44,7 @@ export default function Storefront({ session, onPlaySanta, onOpenSantaShop }) {
   const [showPaySheet, setShowPaySheet] = useState(false);
   const [showAddrSheet, setShowAddrSheet] = useState(false);
   const [selectedAddr, setSelectedAddr] = useState("saved_0");
-  const savedAddresses = loadSavedAddresses();
+  const [savedAddresses, setSavedAddresses] = useState(() => loadSavedAddresses());
   const currentPay = PAYMENT_METHODS.find((m) => m.id === paymentId) || PAYMENT_METHODS[0];
   const chosenSaved =
     selectedAddr.startsWith("saved_")
@@ -386,6 +386,7 @@ export default function Storefront({ session, onPlaySanta, onOpenSantaShop }) {
           savedAddresses={savedAddresses}
           selectedKey={selectedAddr}
           onSelect={setSelectedAddr}
+          onAddressAdded={setSavedAddresses}
           onClose={() => setShowAddrSheet(false)}
         />
       )}

@@ -1,4 +1,18 @@
+import { useState } from "react";
 import { Icon } from "@iconify/react";
+
+const ADDR_KEY = "kriskart_addresses";
+
+export const DEFAULT_ADDRESSES = [
+  {
+    id: "home-1",
+    label: "Home",
+    line: "Om Prakash Nivas, College Colony",
+    city: "Mumbai",
+    pin: "400001",
+    phone: "9876543210",
+  },
+];
 
 export const PAYMENT_METHODS = [
   { id: "gpay", label: "Google Pay UPI", short: "GPay UPI", icon: "logos:google-pay", sub: "Instant & secure UPI" },
@@ -24,6 +38,23 @@ export function SantaCapIcon({ size = 28 }) {
       <circle cx="30" cy="18.5" r="3.4" fill="#f9fafb" stroke="#e5e7eb" strokeWidth="1" />
     </svg>
   );
+}
+
+export function loadSavedAddresses() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(ADDR_KEY) || "[]");
+    if (Array.isArray(raw) && raw.length > 0) return raw;
+  } catch {}
+  return DEFAULT_ADDRESSES;
+}
+
+export function saveNewAddress(addr) {
+  const current = loadSavedAddresses();
+  const next = [{ ...addr, id: `addr-${Date.now()}` }, ...current];
+  try {
+    localStorage.setItem(ADDR_KEY, JSON.stringify(next));
+  } catch {}
+  return next;
 }
 
 export function PaymentMethodSheet({ selectedId, onSelect, onClose }) {
@@ -71,8 +102,35 @@ export function DeliveryAddressSheet({
   savedAddresses,
   selectedKey,
   onSelect,
+  onAddressAdded,
   onClose,
 }) {
+  const [adding, setAdding] = useState(false);
+  const [label, setLabel] = useState("Home");
+  const [line, setLine] = useState("");
+  const [city, setCity] = useState("");
+  const [pin, setPin] = useState("");
+  const [phone, setPhone] = useState("");
+  const [formErr, setFormErr] = useState("");
+
+  function handleSaveAddress(e) {
+    e.preventDefault();
+    if (!line.trim() || !city.trim() || !phone.trim()) {
+      setFormErr("Please fill address, city, and phone number.");
+      return;
+    }
+    const nextList = saveNewAddress({
+      label,
+      line: line.trim(),
+      city: city.trim(),
+      pin: pin.trim(),
+      phone: phone.trim(),
+    });
+    if (onAddressAdded) onAddressAdded(nextList);
+    onSelect("saved_0");
+    onClose();
+  }
+
   return (
     <div className="chk-sheet-backdrop" onClick={onClose}>
       <div className="chk-sheet" onClick={(e) => e.stopPropagation()}>
@@ -80,6 +138,75 @@ export function DeliveryAddressSheet({
           <Icon icon="lucide:x" width="18" />
         </button>
         <h3 className="chk-sheet-title">Select delivery location</h3>
+
+        {!adding ? (
+          <button
+            type="button"
+            className="chk-add-addr-btn"
+            onClick={() => {
+              setFormErr("");
+              setAdding(true);
+            }}
+          >
+            <Icon icon="lucide:plus-circle" width="18" color="#15803d" />
+            <span>Add new address</span>
+            <Icon icon="lucide:chevron-right" width="16" color="#9ca3af" style={{ marginLeft: "auto" }} />
+          </button>
+        ) : (
+          <form className="chk-addr-form" onSubmit={handleSaveAddress}>
+            <div className="chk-label-row">
+              {["Home", "Work", "Other"].map((opt) => (
+                <button
+                  key={opt}
+                  type="button"
+                  className={`chk-label-pill${label === opt ? " active" : ""}`}
+                  onClick={() => setLabel(opt)}
+                >
+                  {opt}
+                </button>
+              ))}
+            </div>
+            <input
+              type="text"
+              placeholder="House / Flat / Street address *"
+              value={line}
+              onChange={(e) => setLine(e.target.value)}
+            />
+            <div className="grid-2" style={{ gap: 8 }}>
+              <input
+                type="text"
+                placeholder="City *"
+                value={city}
+                onChange={(e) => setCity(e.target.value)}
+              />
+              <input
+                type="text"
+                placeholder="PIN code"
+                value={pin}
+                onChange={(e) => setPin(e.target.value)}
+              />
+            </div>
+            <input
+              type="tel"
+              placeholder="Phone number *"
+              value={phone}
+              onChange={(e) => setPhone(e.target.value)}
+            />
+            {formErr && <div className="chk-form-err">{formErr}</div>}
+            <div style={{ display: "flex", gap: 8, marginTop: 4 }}>
+              <button
+                type="button"
+                className="chk-form-cancel"
+                onClick={() => setAdding(false)}
+              >
+                Cancel
+              </button>
+              <button type="submit" className="chk-place-btn" style={{ padding: "10px 12px" }}>
+                Save &amp; Deliver Here
+              </button>
+            </div>
+          </form>
+        )}
 
         <div className="chk-addr-section-label">Your saved addresses</div>
 
@@ -115,7 +242,7 @@ export function DeliveryAddressSheet({
           const active = selectedKey === key;
           return (
             <button
-              key={key}
+              key={addr.id || key}
               type="button"
               className={`chk-addr-card${active ? " active" : ""}`}
               onClick={() => {
@@ -128,7 +255,11 @@ export function DeliveryAddressSheet({
               </span>
               <span className="chk-addr-body">
                 <strong>{addr.label || "Home"}</strong>
-                <span>{addr.line || addr.full || addr.city}</span>
+                <span>
+                  {addr.line}
+                  {addr.city ? `, ${addr.city}` : ""}
+                  {addr.pin ? ` - ${addr.pin}` : ""}
+                </span>
                 {addr.phone && <span className="chk-addr-phone">Phone: {addr.phone}</span>}
               </span>
               <Icon
@@ -142,13 +273,4 @@ export function DeliveryAddressSheet({
       </div>
     </div>
   );
-}
-
-export function loadSavedAddresses() {
-  try {
-    const raw = JSON.parse(localStorage.getItem("kriskart_addresses") || "[]");
-    return Array.isArray(raw) ? raw : [];
-  } catch {
-    return [];
-  }
 }

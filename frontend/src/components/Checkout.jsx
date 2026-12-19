@@ -26,7 +26,7 @@ export default function Checkout({ session, checkoutData, onBackShop, onBackLobb
   const [showPaySheet, setShowPaySheet] = useState(false);
   const [showAddrSheet, setShowAddrSheet] = useState(false);
   const [selectedAddr, setSelectedAddr] = useState("giftee");
-  const savedAddresses = loadSavedAddresses();
+  const [savedAddresses, setSavedAddresses] = useState(() => loadSavedAddresses());
 
   const total = items.reduce(
     (sum, it) => sum + (products[it.productId]?.price || 0) * it.qty,
@@ -301,6 +301,7 @@ export default function Checkout({ session, checkoutData, onBackShop, onBackLobb
           savedAddresses={savedAddresses}
           selectedKey={selectedAddr}
           onSelect={setSelectedAddr}
+          onAddressAdded={setSavedAddresses}
           onClose={() => setShowAddrSheet(false)}
         />
       )}
