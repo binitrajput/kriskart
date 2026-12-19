@@ -1343,19 +1343,30 @@ select {
 
 .dear-santa-note {
   position: relative;
-  background: linear-gradient(145deg, #fbf4e4 0%, #f1e4c6 100%);
+  background-color: #f7eed6;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgba(120, 96, 56, 0.03) 0px,
+      rgba(120, 96, 56, 0.03) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    linear-gradient(145deg, #fbf4e4 0%, #efe0bf 100%);
   color: #292524;
-  border-radius: 6px;
+  border-radius: 0;
   padding: 20px 20px 22px;
-  transform: rotate(-1.5deg);
+  transform: rotate(-2deg);
   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
   cursor: pointer;
+  caret-color: transparent;
+  user-select: none;
   overflow: hidden;
   transition: transform 0.15s ease;
 }
 
 .dear-santa-note:hover {
-  transform: rotate(0deg);
+  transform: rotate(-1.2deg);
 }
 
 .dsn-salute {
