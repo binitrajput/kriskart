@@ -44,22 +44,33 @@ export default function Reveal({ session, onBackLobby, onGoShop }) {
 
   if (stage === "bowl") {
     return (
-      <div className="santa-bowl-scene fade-in-up">
+      <div className="santa-bowl-fullscreen fade-in-up">
         <img
           src="/assets/santa-holding-bowl.jpg"
           alt="Santa holding bowl of folded chits"
           className="santa-bowl-bg"
         />
+        <div className="candle-warm-glow" aria-hidden="true" />
         <div className="santa-bowl-scrim-top">
-          <h2 style={{ color: "#fef3c7", fontFamily: "Georgia, serif", fontSize: "1.8rem", margin: "0 0 8px" }}>
+          <div className="fullscreen-top-nav">
+            <button className="circle-back" onClick={onBackLobby} type="button" title="Back to Lobby">
+              ←
+            </button>
+          </div>
+          <h2 style={{ color: "#fef3c7", fontFamily: "Georgia, serif", fontSize: "clamp(1.65rem, 4vw, 2.3rem)", margin: "0 0 8px" }}>
             Santa&apos;s bowl is ready
           </h2>
-          <p style={{ color: "#e5e7eb", margin: "0 auto", maxWidth: 280, fontSize: "0.95rem" }}>
+          <p style={{ color: "#e5e7eb", margin: "0 auto", maxWidth: 320, fontSize: "0.98rem" }}>
             Tap to draw the name of the person you&apos;ll be gifting
           </p>
         </div>
         <div className="santa-bowl-scrim-bot">
-          <button className="btn btn-santa-primary btn-full" onClick={handleTapReveal} type="button">
+          <button
+            className="btn btn-santa-primary"
+            style={{ width: "min(420px, 100%)" }}
+            onClick={handleTapReveal}
+            type="button"
+          >
             Tap to reveal
           </button>
         </div>
@@ -69,12 +80,13 @@ export default function Reveal({ session, onBackLobby, onGoShop }) {
 
   if (stage === "unfolding") {
     return (
-      <div className="chit-stage">
-        <h2 style={{ color: "#fef3c7", fontFamily: "Georgia, serif", fontSize: "1.7rem", margin: 0 }}>
+      <div className="chit-fullscreen">
+        <div className="candle-warm-glow" aria-hidden="true" />
+        <h2 style={{ color: "#fef3c7", fontFamily: "Georgia, serif", fontSize: "clamp(1.6rem, 4vw, 2.2rem)", margin: 0, position: "relative", zIndex: 2 }}>
           Unfolding your chit...
         </h2>
-        <div className="chit-paper-glow" aria-hidden="true" />
-        <p style={{ color: "#a7f3d0", fontSize: "0.9rem" }}>
+        <div className="chit-paper-glow" style={{ position: "relative", zIndex: 2 }} aria-hidden="true" />
+        <p style={{ color: "#a7f3d0", fontSize: "0.92rem", position: "relative", zIndex: 2 }}>
           Keeping everyone else&apos;s match secret 🔒
         </p>
       </div>

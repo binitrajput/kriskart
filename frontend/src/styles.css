@@ -1599,18 +1599,16 @@ select {
   100% { width: 100%; }
 }
 
-/* Step 3: Santa's bowl is ready full-bleed scene */
-.santa-bowl-scene {
-  position: relative;
-  border-radius: 20px;
+/* Step 3: Full-viewport Santa's bowl scene (mobile & desktop responsive) */
+.santa-bowl-fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 55;
   overflow: hidden;
-  border: 2px solid var(--gold);
-  min-height: 520px;
-  background: #072219;
+  background: radial-gradient(circle at 82% 16%, #2a2414 0%, #071e16 58%, #04120d 100%);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5);
 }
 
 .santa-bowl-bg {
@@ -1619,37 +1617,80 @@ select {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center center;
   z-index: 0;
+}
+
+@media (min-width: 768px) {
+  .santa-bowl-bg {
+    object-fit: contain;
+    max-width: 900px;
+    margin: 0 auto;
+    filter: drop-shadow(0 0 60px rgba(0, 0, 0, 0.85));
+  }
+}
+
+.candle-warm-glow {
+  position: absolute;
+  top: -12%;
+  right: -8%;
+  width: 65vw;
+  height: 65vw;
+  max-width: 680px;
+  max-height: 680px;
+  pointer-events: none;
+  z-index: 1;
+  background: radial-gradient(
+    circle,
+    rgba(255, 204, 102, 0.34) 0%,
+    rgba(255, 160, 50, 0.16) 35%,
+    rgba(0, 0, 0, 0) 70%
+  );
+  animation: candleFlicker 2.8s ease-in-out infinite alternate;
+}
+
+@keyframes candleFlicker {
+  0% { opacity: 0.78; transform: scale(0.97); }
+  50% { opacity: 1; transform: scale(1.03); }
+  100% { opacity: 0.86; transform: scale(1); }
+}
+
+.fullscreen-top-nav {
+  display: flex;
+  justify-content: flex-start;
+  margin-bottom: 8px;
 }
 
 .santa-bowl-scrim-top {
   position: relative;
-  z-index: 1;
-  padding: 28px 20px 44px;
+  z-index: 2;
+  padding: 20px 20px 44px;
   text-align: center;
-  background: linear-gradient(180deg, rgba(4, 20, 15, 0.9) 0%, rgba(4, 20, 15, 0) 100%);
+  background: linear-gradient(180deg, rgba(4, 18, 13, 0.92) 0%, rgba(4, 18, 13, 0.45) 60%, rgba(4, 18, 13, 0) 100%);
 }
 
 .santa-bowl-scrim-bot {
   position: relative;
-  z-index: 1;
-  padding: 40px 20px 24px;
-  background: linear-gradient(0deg, rgba(4, 20, 15, 0.92) 0%, rgba(4, 20, 15, 0) 100%);
+  z-index: 2;
+  padding: 44px 20px calc(28px + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  justify-content: center;
+  background: linear-gradient(0deg, rgba(4, 18, 13, 0.94) 0%, rgba(4, 18, 13, 0.5) 55%, rgba(4, 18, 13, 0) 100%);
 }
 
-/* Step 4: Unfolding chit animation with golden glow */
-.chit-stage {
-  min-height: 440px;
+/* Step 4: Full-viewport unfolding chit with warm candle glow */
+.chit-fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  background: radial-gradient(circle at center, #144532 0%, #061c14 78%);
-  border: 2px solid var(--gold);
-  border-radius: 20px;
+  background: radial-gradient(circle at 80% 18%, #2c2815 0%, #0d3627 42%, #051610 85%);
   padding: 32px 20px;
   text-align: center;
-  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5);
 }
 
 .chit-paper-glow {
