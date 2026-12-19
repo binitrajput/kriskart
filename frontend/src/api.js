@@ -70,3 +70,19 @@ export function removeSavedGroup(groupCode) {
     localStorage.removeItem(ACTIVE_KEY);
   }
 }
+
+export function hasRevealed(groupCode, memberId) {
+  if (!groupCode || !memberId) return false;
+  try {
+    return localStorage.getItem(`kriskart_revealed_${groupCode.toUpperCase()}_${memberId}`) === "1";
+  } catch {
+    return false;
+  }
+}
+
+export function markRevealed(groupCode, memberId) {
+  if (!groupCode || !memberId) return;
+  try {
+    localStorage.setItem(`kriskart_revealed_${groupCode.toUpperCase()}_${memberId}`, "1");
+  } catch {}
+}

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Icon } from "@iconify/react";
-import { apiFetch } from "../api";
+import { apiFetch, hasRevealed, markRevealed } from "../api";
 
 /**
  * Animated Reveal flow:
@@ -9,15 +9,17 @@ import { apiFetch } from "../api";
  * 3. Giftee's name + folded "Dear Santa" preference note card + "Buy gift now"
  */
 export default function Reveal({ session, onBackLobby, onGoShop }) {
+  const alreadyRevealed = hasRevealed(session.groupCode, session.memberId);
   const [data, setData] = useState(null);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
-  const [stage, setStage] = useState("bowl"); // "bowl" | "unfolding" | "revealed"
+  const [stage, setStage] = useState(alreadyRevealed ? "revealed" : "bowl"); // "bowl" | "unfolding" | "revealed"
 
   useEffect(() => {
+    const seen = hasRevealed(session.groupCode, session.memberId);
     setLoading(true);
     setError("");
-    setStage("bowl");
+    setStage(seen ? "revealed" : "bowl");
     apiFetch("/my-assignment", { session })
       .then(setData)
       .catch((err) => setError(err.message))
@@ -26,6 +28,7 @@ export default function Reveal({ session, onBackLobby, onGoShop }) {
 
   function handleTapReveal() {
     setStage("unfolding");
+    markRevealed(session.groupCode, session.memberId);
     setTimeout(() => setStage("revealed"), 1550);
   }
 

@@ -1,16 +1,18 @@
 import { useEffect, useState } from "react";
 import { Icon } from "@iconify/react";
-import { apiFetch, removeSavedGroup } from "../api";
+import { apiFetch, hasRevealed, removeSavedGroup } from "../api";
 import EditGroupSheet, { loadGroupMeta } from "./EditGroupSheet";
 import PreferencesSheet, { loadMyPrefsPreview } from "./PreferencesSheet";
 
 /**
  * Festive dark-green Lobby screen:
- * Candy-cane card + postage stamp, ornament-avatar members,
- * "Add your preferences" envelope card, Delete group, and Draw confirmation.
+ * Candy-cane card + postage stamp, post-draw "YOU'RE THE SANTA FOR" showcase,
+ * ornament-avatar members, "Dear Santa" preferences note, Delete group, and Draw confirmation.
  */
-export default function Lobby({ session, onGoReveal, onBackHub, onDeleted }) {
+export default function Lobby({ session, onGoReveal, onGoShop, onBackHub, onDeleted }) {
   const [group, setGroup] = useState(null);
+  const [assignment, setAssignment] = useState(null);
+  const [showAllMembers, setShowAllMembers] = useState(false);
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -48,6 +50,13 @@ export default function Lobby({ session, onGoReveal, onBackHub, onDeleted }) {
         exchangePlace: data.exchangePlace || localMeta.exchangePlace || "",
         note: data.note || localMeta.note || "",
       });
+      if (data.status === "drawn" && hasRevealed(session.groupCode, session.memberId)) {
+        apiFetch("/my-assignment", { session })
+          .then(setAssignment)
+          .catch(() => setAssignment(null));
+      } else {
+        setAssignment(null);
+      }
       if (data.members.length >= 2 && !pairA) {
         setPairA(data.members[0].id);
         setPairB(data.members[1].id);
@@ -182,6 +191,19 @@ export default function Lobby({ session, onGoReveal, onBackHub, onDeleted }) {
   const needMore = Math.max(0, 3 - activeCount);
   const nameById = Object.fromEntries(group.members.map((m) => [m.id, m.nickname]));
   const me = group.members.find((m) => m.id === session.memberId);
+  const revealedAlready = group.status === "drawn" && hasRevealed(group.groupCode, session.memberId);
+  const receiver = assignment?.receiver || null;
+  const visibleMembers =
+    revealedAlready && !showAllMembers && group.members.length > 2
+      ? group.members.slice(0, 2)
+      : group.members;
+  const receiverClue = (() => {
+    if (!receiver) return "Here's a clue, the choice is up to you!";
+    const parts = [...(receiver.needs || []), ...(receiver.likes || [])];
+    return parts.length > 0
+      ? `I'd love something from ${parts.join(", ")}.`
+      : "Here's a clue, the choice is up to you!";
+  })();
 
   return (
     <div className="hub-wrap" style={{ paddingBottom: 24 }}>
@@ -273,10 +295,16 @@ export default function Lobby({ session, onGoReveal, onBackHub, onDeleted }) {
 
         <div className="hub-stamp-row">
           <div className="postage-stamp">
-            <div className="stamp-top">{group.status === "drawn" ? "STATUS" : "NEED"}</div>
-            <div className="stamp-num">{group.status === "drawn" ? <Icon icon="lucide:gift" width="22" /> : needMore}</div>
+            <div className="stamp-top">{group.status === "drawn" ? "EXCHANGE" : "NEED"}</div>
+            <div className="stamp-num">
+              {group.status === "drawn" ? (
+                <Icon icon="lucide:gift" width="22" />
+              ) : (
+                needMore
+              )}
+            </div>
             <div className="stamp-bot">
-              {group.status === "drawn" ? "drawn" : needMore === 0 ? "ready" : "more"}
+              {group.status === "drawn" ? "ready" : needMore === 0 ? "ready" : "more"}
             </div>
           </div>
 
@@ -289,7 +317,9 @@ export default function Lobby({ session, onGoReveal, onBackHub, onDeleted }) {
                 : "Ready to Match Santas!"}
             </div>
             <div className="muted">
-              {group.status === "drawn"
+              {revealedAlready
+                ? "It's time to choose the perfect gift"
+                : group.status === "drawn"
                 ? "Tap below to unfold your Secret Santa chit"
                 : needMore > 0
                 ? "You'll need at least 3 members to play"
@@ -299,8 +329,12 @@ export default function Lobby({ session, onGoReveal, onBackHub, onDeleted }) {
         </div>
 
         {group.status === "drawn" ? (
-          <button className="btn btn-santa-primary btn-full" onClick={onGoReveal} type="button">
-            Buy gift now
+          <button
+            className="btn btn-santa-primary btn-full"
+            onClick={revealedAlready ? onGoShop : onGoReveal}
+            type="button"
+          >
+            {revealedAlready ? "Buy gift now" : "Reveal your Santa"}
           </button>
         ) : needMore > 0 ? (
           <button className="btn btn-santa-primary btn-full" onClick={handleCopyInvite} type="button">
@@ -322,19 +356,39 @@ export default function Lobby({ session, onGoReveal, onBackHub, onDeleted }) {
         )}
       </div>
 
+      {/* Post-Reveal Assigned Santa Card (never goes back to bowl!) */}
+      {revealedAlready && receiver && (
+        <div className="santa-assigned-card">
+          <div className="sac-kicker">YOU&apos;RE THE SANTA FOR</div>
+          <div className="ornament-big sac-ornament">
+            {receiver.nickname[0]?.toUpperCase()}
+          </div>
+          <div className="sac-name">{receiver.nickname}</div>
+          <div className="sac-note-label">
+            {receiver.nickname.toUpperCase()} LEFT A NOTE FOR YOU
+          </div>
+          <div className="sac-note-box">
+            <div>Dear Santa,</div>
+            <div>{receiverClue}</div>
+          </div>
+        </div>
+      )}
+
       {/* Group Members */}
       <div className="lobby-dark-section">
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 10 }}>
           <h3 style={{ margin: 0, color: "#fef3c7", fontFamily: "Georgia, serif" }}>
             Group members ({group.members.length})
           </h3>
-          <button className="btn btn-outline" onClick={handleCopyInvite} type="button">
-            {copied ? "✓ Copied" : "+ Invite"}
-          </button>
+          {group.status === "open" && (
+            <button className="btn btn-outline" onClick={handleCopyInvite} type="button">
+              {copied ? "✓ Copied" : "+ Invite"}
+            </button>
+          )}
         </div>
 
         <div className="lobby-members-box">
-          {group.members.map((m) => (
+          {visibleMembers.map((m) => (
             <div className="lobby-member-row" key={m.id}>
               <div style={{ display: "flex", alignItems: "center" }}>
                 <span className="avatar">{m.nickname[0]?.toUpperCase()}</span>
@@ -349,11 +403,21 @@ export default function Lobby({ session, onGoReveal, onBackHub, onDeleted }) {
               </span>
             </div>
           ))}
+          {revealedAlready && group.members.length > 2 && (
+            <button
+              type="button"
+              className="members-toggle-row"
+              onClick={() => setShowAllMembers((v) => !v)}
+            >
+              {showAllMembers ? "Show fewer members" : "View all members"}
+              <Icon icon={showAllMembers ? "lucide:chevron-up" : "lucide:chevron-down"} width="16" />
+            </button>
+          )}
         </div>
       </div>
 
       {/* Your Preferences: Envelope OR 3-state folded "Dear Santa" note */}
-      {group.status === "open" && (
+      {(group.status === "open" || myPrefs) && (
         <div style={{ marginBottom: 18 }}>
           {myPrefs ? (
             <div>
@@ -364,13 +428,15 @@ export default function Lobby({ session, onGoReveal, onBackHub, onDeleted }) {
                     To help your Santa pick the perfect gift
                   </div>
                 </div>
-                <button
-                  type="button"
-                  className="btn btn-outline"
-                  onClick={() => setShowPrefs(true)}
-                >
-                  ✎ Edit
-                </button>
+                {group.status === "open" && (
+                  <button
+                    type="button"
+                    className="btn btn-outline"
+                    onClick={() => setShowPrefs(true)}
+                  >
+                    ✎ Edit
+                  </button>
+                )}
               </div>
 
               <div className="dear-santa-note">
@@ -565,10 +631,22 @@ export default function Lobby({ session, onGoReveal, onBackHub, onDeleted }) {
         <span>&gt;</span>
       </button>
 
-      {/* Bottom Invite CTA */}
-      <button className="btn btn-santa-primary btn-full" onClick={handleCopyInvite} type="button">
-        {copied ? `✓ Invite Copied (Code: ${group.groupCode})` : "Invite members"}
-      </button>
+      {/* Bottom-most CTA */}
+      <div className="lobby-sticky-cta">
+        {group.status === "drawn" ? (
+          <button
+            className="btn btn-santa-primary btn-full"
+            onClick={revealedAlready ? onGoShop : onGoReveal}
+            type="button"
+          >
+            {revealedAlready ? "Buy gift now" : "Reveal your Santa"}
+          </button>
+        ) : (
+          <button className="btn btn-santa-primary btn-full" onClick={handleCopyInvite} type="button">
+            {copied ? `✓ Invite Copied (Code: ${group.groupCode})` : "Invite members"}
+          </button>
+        )}
+      </div>
 
       {/* Edit Group Details Modal */}
       {showEditGroup && (

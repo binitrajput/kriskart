@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { clearSession, getSavedSessions, getSession, saveSession } from "./api";
+import { clearSession, getSavedSessions, getSession, hasRevealed, saveSession } from "./api";
 import Checkout from "./components/Checkout";
 import GroupsHub from "./components/GroupsHub";
 import Home from "./components/Home";
@@ -93,7 +93,15 @@ export default function App() {
           <Storefront
             session={session}
             onPlaySanta={handlePlaySanta}
-            onOpenSantaShop={() => setScreen(session ? "reveal" : "home")}
+            onOpenSantaShop={() =>
+              setScreen(
+                !session
+                  ? "home"
+                  : hasRevealed(session.groupCode, session.memberId)
+                  ? "shop"
+                  : "reveal"
+              )
+            }
           />
         )}
         {screen === "hub" && (
@@ -114,6 +122,7 @@ export default function App() {
           <Lobby
             session={session}
             onGoReveal={() => setScreen("reveal")}
+            onGoShop={() => setScreen("shop")}
             onBackHub={() => setScreen(getSavedSessions().length > 0 ? "hub" : "store")}
             onDeleted={() => {
               setSession(null);
@@ -131,7 +140,7 @@ export default function App() {
         {screen === "shop" && session && (
           <Shop
             session={session}
-            onBackReveal={() => setScreen("reveal")}
+            onBackReveal={() => setScreen("lobby")}
             onGoCheckout={(data) => {
               setCheckoutData(data);
               setScreen("checkout");
