@@ -97,6 +97,13 @@ export function PaymentMethodSheet({ selectedId, onSelect, onClose }) {
   );
 }
 
+const SAVE_AS_OPTIONS = [
+  { id: "Home", icon: "lucide:home", color: "#d97706" },
+  { id: "Work", icon: "lucide:building-2", color: "#b45309" },
+  { id: "Hotel", icon: "lucide:bed-double", color: "#b45309" },
+  { id: "Other", icon: "lucide:users", color: "#a16207" },
+];
+
 export function DeliveryAddressSheet({
   receiver,
   savedAddresses,
@@ -107,28 +114,208 @@ export function DeliveryAddressSheet({
 }) {
   const [adding, setAdding] = useState(false);
   const [label, setLabel] = useState("Home");
+  const [city, setCity] = useState("Kurukshetra");
+  const [editingCity, setEditingCity] = useState(false);
+  const [area, setArea] = useState("College Colony");
+  const [subArea, setSubArea] = useState("Thanesar");
+  const [editingArea, setEditingArea] = useState(false);
   const [line, setLine] = useState("");
-  const [city, setCity] = useState("");
-  const [pin, setPin] = useState("");
+  const [forWhom, setForWhom] = useState("myself");
+  const [receiverName, setReceiverName] = useState("");
   const [phone, setPhone] = useState("");
   const [formErr, setFormErr] = useState("");
 
   function handleSaveAddress(e) {
     e.preventDefault();
-    if (!line.trim() || !city.trim() || !phone.trim()) {
-      setFormErr("Please fill address, city, and phone number.");
+    if (!line.trim() || !city.trim() || !receiverName.trim() || !phone.trim()) {
+      setFormErr("Please fill complete address, receiver's name, and phone number.");
       return;
     }
+    const cleanPhone = phone.replace(/^\+91\s*/, "").trim();
+    const fullLine = [line.trim(), area.trim(), subArea.trim()].filter(Boolean).join(", ");
     const nextList = saveNewAddress({
       label,
-      line: line.trim(),
+      line: fullLine,
       city: city.trim(),
-      pin: pin.trim(),
-      phone: phone.trim(),
+      pin: "",
+      phone: cleanPhone,
+      receiverName: receiverName.trim(),
+      forWhom,
     });
     if (onAddressAdded) onAddressAdded(nextList);
     onSelect("saved_0");
     onClose();
+  }
+
+  if (adding) {
+    return (
+      <form className="addr-page" onSubmit={handleSaveAddress}>
+        <div className="addr-topbar">
+          <button
+            type="button"
+            className="chk-top-circle"
+            onClick={() => setAdding(false)}
+            aria-label="Back"
+          >
+            <Icon icon="lucide:arrow-left" width="18" />
+          </button>
+          <div className="addr-topbar-title">Add address details</div>
+        </div>
+
+        <div className="addr-scroll">
+          {/* Card 1: Address details */}
+          <div className="addr-card">
+            <div className="addr-card-heading">Address details</div>
+
+            <div className="addr-box">
+              <span className="addr-box-icon">
+                <Icon icon="lucide:building-2" width="22" color="#b45309" />
+              </span>
+              <div className="addr-box-body">
+                <div className="addr-box-label">City</div>
+                {editingCity ? (
+                  <input
+                    className="addr-inline-input"
+                    value={city}
+                    onChange={(e) => setCity(e.target.value)}
+                    placeholder="Enter city"
+                    autoFocus
+                  />
+                ) : (
+                  <div className="addr-box-value">{city || "Select city"}</div>
+                )}
+              </div>
+              <button
+                type="button"
+                className="addr-change-btn"
+                onClick={() => setEditingCity((v) => !v)}
+              >
+                {editingCity ? "Done" : "Change"}
+              </button>
+            </div>
+
+            <div className="addr-box">
+              <span className="addr-box-icon">
+                <Icon icon="lucide:map-pin" width="22" color="#ca8a04" />
+              </span>
+              <div className="addr-box-body">
+                <div className="addr-box-label">Area, street</div>
+                {editingArea ? (
+                  <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
+                    <input
+                      className="addr-inline-input"
+                      value={area}
+                      onChange={(e) => setArea(e.target.value)}
+                      placeholder="Area / Street"
+                      autoFocus
+                    />
+                    <input
+                      className="addr-inline-input"
+                      value={subArea}
+                      onChange={(e) => setSubArea(e.target.value)}
+                      placeholder="Locality / Tehsil (optional)"
+                    />
+                  </div>
+                ) : (
+                  <>
+                    <div className="addr-box-value">{area || "Enter area"}</div>
+                    {subArea && <div className="addr-box-sub">{subArea}</div>}
+                  </>
+                )}
+              </div>
+              <button
+                type="button"
+                className="addr-change-btn"
+                onClick={() => setEditingArea((v) => !v)}
+              >
+                {editingArea ? "Done" : "Change"}
+              </button>
+            </div>
+
+            <input
+              type="text"
+              className="addr-text-input"
+              placeholder="Enter complete address*"
+              value={line}
+              onChange={(e) => setLine(e.target.value)}
+            />
+            <div className="addr-helper">
+              Example: Plot No. 112, Shree Vihar Colony, Jagatpura
+            </div>
+          </div>
+
+          {/* Card 2: Contact details */}
+          <div className="addr-card">
+            <div className="addr-card-heading">Contact details</div>
+
+            <div className="addr-radio-row">
+              <button
+                type="button"
+                className="addr-radio-opt"
+                onClick={() => setForWhom("myself")}
+              >
+                <span className={`addr-radio-dot${forWhom === "myself" ? " checked" : ""}`} />
+                <span>Myself</span>
+              </button>
+              <button
+                type="button"
+                className="addr-radio-opt"
+                onClick={() => setForWhom("someone")}
+              >
+                <span className={`addr-radio-dot${forWhom === "someone" ? " checked" : ""}`} />
+                <span>Someone else</span>
+              </button>
+            </div>
+
+            <input
+              type="text"
+              className="addr-text-input"
+              placeholder="Receiver's name*"
+              value={receiverName}
+              onChange={(e) => setReceiverName(e.target.value)}
+            />
+
+            <div className="addr-phone-field">
+              <span className="addr-phone-label">Receiver&apos;s phone number*</span>
+              <span className="addr-phone-prefix">+91</span>
+              <input
+                type="tel"
+                placeholder="9876543210"
+                value={phone}
+                onChange={(e) => setPhone(e.target.value)}
+              />
+              <Icon icon="lucide:contact-round" width="19" color="#4b5563" />
+            </div>
+
+            <div className="addr-save-label">Save address as</div>
+            <div className="addr-save-grid">
+              {SAVE_AS_OPTIONS.map((opt) => {
+                const active = label === opt.id;
+                return (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    className={`addr-save-chip${active ? " active" : ""}`}
+                    onClick={() => setLabel(opt.id)}
+                  >
+                    <Icon icon={opt.icon} width="16" color={opt.color} />
+                    <span>{opt.id}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {formErr && <div className="chk-form-err" style={{ padding: "0 4px" }}>{formErr}</div>}
+        </div>
+
+        <div className="addr-footer">
+          <button type="submit" className="addr-next-btn">
+            Next
+          </button>
+        </div>
+      </form>
+    );
   }
 
   return (
@@ -139,74 +326,18 @@ export function DeliveryAddressSheet({
         </button>
         <h3 className="chk-sheet-title">Select delivery location</h3>
 
-        {!adding ? (
-          <button
-            type="button"
-            className="chk-add-addr-btn"
-            onClick={() => {
-              setFormErr("");
-              setAdding(true);
-            }}
-          >
-            <Icon icon="lucide:plus-circle" width="18" color="#15803d" />
-            <span>Add new address</span>
-            <Icon icon="lucide:chevron-right" width="16" color="#9ca3af" style={{ marginLeft: "auto" }} />
-          </button>
-        ) : (
-          <form className="chk-addr-form" onSubmit={handleSaveAddress}>
-            <div className="chk-label-row">
-              {["Home", "Work", "Other"].map((opt) => (
-                <button
-                  key={opt}
-                  type="button"
-                  className={`chk-label-pill${label === opt ? " active" : ""}`}
-                  onClick={() => setLabel(opt)}
-                >
-                  {opt}
-                </button>
-              ))}
-            </div>
-            <input
-              type="text"
-              placeholder="House / Flat / Street address *"
-              value={line}
-              onChange={(e) => setLine(e.target.value)}
-            />
-            <div className="grid-2" style={{ gap: 8 }}>
-              <input
-                type="text"
-                placeholder="City *"
-                value={city}
-                onChange={(e) => setCity(e.target.value)}
-              />
-              <input
-                type="text"
-                placeholder="PIN code"
-                value={pin}
-                onChange={(e) => setPin(e.target.value)}
-              />
-            </div>
-            <input
-              type="tel"
-              placeholder="Phone number *"
-              value={phone}
-              onChange={(e) => setPhone(e.target.value)}
-            />
-            {formErr && <div className="chk-form-err">{formErr}</div>}
-            <div style={{ display: "flex", gap: 8, marginTop: 4 }}>
-              <button
-                type="button"
-                className="chk-form-cancel"
-                onClick={() => setAdding(false)}
-              >
-                Cancel
-              </button>
-              <button type="submit" className="chk-place-btn" style={{ padding: "10px 12px" }}>
-                Save &amp; Deliver Here
-              </button>
-            </div>
-          </form>
-        )}
+        <button
+          type="button"
+          className="chk-add-addr-btn"
+          onClick={() => {
+            setFormErr("");
+            setAdding(true);
+          }}
+        >
+          <Icon icon="lucide:plus-circle" width="18" color="#15803d" />
+          <span>Add new address</span>
+          <Icon icon="lucide:chevron-right" width="16" color="#9ca3af" style={{ marginLeft: "auto" }} />
+        </button>
 
         <div className="chk-addr-section-label">Your saved addresses</div>
 
