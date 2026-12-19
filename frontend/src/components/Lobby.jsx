@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { apiFetch, removeSavedGroup } from "../api";
+import EditGroupSheet, { loadGroupMeta } from "./EditGroupSheet";
 import PreferencesSheet from "./PreferencesSheet";
 
 /**
@@ -14,8 +15,12 @@ export default function Lobby({ session, onGoReveal, onDeleted }) {
   const [error, setError] = useState("");
   const [info, setInfo] = useState("");
   const [showPrefs, setShowPrefs] = useState(false);
+  const [showEditGroup, setShowEditGroup] = useState(false);
   const [showDrawModal, setShowDrawModal] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [groupMeta, setGroupMeta] = useState(() =>
+    loadGroupMeta(session.groupCode, "", session.exchangeTime || "24 Dec, 11:00 AM")
+  );
 
   // Organizer exclusions & dropout
   const [pairA, setPairA] = useState("");
@@ -27,6 +32,9 @@ export default function Lobby({ session, onGoReveal, onDeleted }) {
     try {
       const data = await apiFetch("/group", { session });
       setGroup(data);
+      setGroupMeta(
+        loadGroupMeta(session.groupCode, data.name, session.exchangeTime || "24 Dec, 11:00 AM")
+      );
       if (data.members.length >= 2 && !pairA) {
         setPairA(data.members[0].id);
         setPairB(data.members[1].id);
@@ -142,16 +150,69 @@ export default function Lobby({ session, onGoReveal, onDeleted }) {
       {info && <div className="alert-info">{info}</div>}
 
       {/* Candy-Cane Group Card */}
-      <div className="candy-card hub-card">
-        <div className="hub-card-name">{group.name}</div>
+      <div className="candy-card hub-card" style={{ position: "relative" }}>
+        {isOrganizer && (
+          <button
+            className="card-edit-btn"
+            type="button"
+            onClick={() => setShowEditGroup(true)}
+            title="Edit group details"
+          >
+            ✎
+          </button>
+        )}
+
+        <div className="hub-card-name">{groupMeta.name || group.name}</div>
         <div className="hub-card-sub">
           {isOrganizer ? "CREATED BY YOU" : "SECRET SANTA GROUP"} • CODE: {group.groupCode}
         </div>
 
-        <div className="hub-meta-line">
-          <span>{session.exchangeTime || "24 Dec, 11:00 AM"}</span>
-          <span>•</span>
-          <span>{group.members.length} Joined</span>
+        <div className="card-meta-grid">
+          <div className="card-meta-cell">
+            <div className="card-meta-label">Exchange Time</div>
+            <div className="card-meta-val">{groupMeta.exchangeTime || "24 Dec, 11:00 AM"}</div>
+          </div>
+          <div className="card-meta-cell card-meta-divider">
+            <div className="card-meta-label">Gift Budget</div>
+            {groupMeta.budgetLabel ? (
+              <button
+                type="button"
+                className="card-meta-link-plain"
+                onClick={() => setShowEditGroup(true)}
+              >
+                {groupMeta.budgetLabel}
+              </button>
+            ) : (
+              <button
+                type="button"
+                className="card-meta-link"
+                onClick={() => setShowEditGroup(true)}
+              >
+                ADD BUDGET
+              </button>
+            )}
+          </div>
+        </div>
+
+        <div className="card-place-block">
+          <div className="card-meta-label">Exchange Place</div>
+          {groupMeta.exchangePlace ? (
+            <button
+              type="button"
+              className="card-meta-link-plain"
+              onClick={() => setShowEditGroup(true)}
+            >
+              {groupMeta.exchangePlace}
+            </button>
+          ) : (
+            <button
+              type="button"
+              className="card-meta-link"
+              onClick={() => setShowEditGroup(true)}
+            >
+              ADD PLACE
+            </button>
+          )}
         </div>
 
         <div className="hub-dots">◆ &nbsp; ◆ &nbsp; ◆</div>
@@ -339,6 +400,20 @@ export default function Lobby({ session, onGoReveal, onDeleted }) {
       <button className="btn btn-santa-primary btn-full" onClick={handleCopyInvite} type="button">
         {copied ? `✓ Invite Copied (Code: ${group.groupCode})` : "Invite members"}
       </button>
+
+      {/* Edit Group Details Modal */}
+      {showEditGroup && (
+        <EditGroupSheet
+          groupCode={group.groupCode}
+          initialMeta={{ ...groupMeta, name: groupMeta.name || group.name }}
+          onClose={() => setShowEditGroup(false)}
+          onSave={(nextMeta) => {
+            setGroupMeta(nextMeta);
+            setShowEditGroup(false);
+            setInfo("Group details updated!");
+          }}
+        />
+      )}
 
       {/* "Make sure everyone's in!" Confirmation Modal */}
       {showDrawModal && (
