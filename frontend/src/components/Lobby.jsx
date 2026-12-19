@@ -328,15 +328,7 @@ export default function Lobby({ session, onGoReveal, onGoShop, onBackHub, onDele
           </div>
         </div>
 
-        {group.status === "drawn" ? (
-          <button
-            className="btn btn-santa-primary btn-full"
-            onClick={revealedAlready ? onGoShop : onGoReveal}
-            type="button"
-          >
-            {revealedAlready ? "Buy gift now" : "Reveal your Santa"}
-          </button>
-        ) : needMore > 0 ? (
+        {group.status === "drawn" ? null : needMore > 0 ? (
           <button className="btn btn-santa-primary btn-full" onClick={handleCopyInvite} type="button">
             {copied ? `✓ Copied Code (${group.groupCode})` : "Invite members"}
           </button>
