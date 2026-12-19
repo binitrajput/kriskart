@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Icon } from "@iconify/react";
 import { apiFetch } from "../api";
 import { getProductImage } from "../productImages";
+import FestiveBanner from "./FestiveBanner";
 
 const TABS = [
   { id: "all", label: "All", icon: "lucide:shopping-bag" },
@@ -123,14 +124,8 @@ export default function Storefront({ session, onPlaySanta, onOpenSantaShop }) {
         </div>
       </div>
 
-      {/* Festive Banner */}
-      <div className="xmas-banner">
-        <div className="snowflakes" aria-hidden="true">❄ ❅ ❆ ❄ ❅</div>
-        <div style={{ fontSize: "0.72rem", letterSpacing: 1.5, color: "#fde68a", fontWeight: 700 }}>
-          IT&apos;S ALMOST
-        </div>
-        <div className="xmas-title">CHRISTMAS</div>
-      </div>
+      {/* 60fps Layered Animated Festive Banner */}
+      <FestiveBanner />
 
       {/* Promo Tiles */}
       <div className="promo-grid">

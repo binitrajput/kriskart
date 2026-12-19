@@ -1741,3 +1741,210 @@ select {
   margin: 0 auto;
   padding: 10px 16px 0;
 }
+
+/* GPU-accelerated 8s layered FestiveBanner */
+.fb-stage {
+  position: relative;
+  width: 100%;
+  height: 142px;
+  border-radius: 16px;
+  overflow: hidden;
+  margin-bottom: 14px;
+  background: linear-gradient(180deg, #041d22 0%, #0b3f44 65%, #06262a 100%);
+  border: 1.5px solid rgba(227, 194, 103, 0.55);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+}
+
+@media (min-width: 768px) {
+  .fb-stage {
+    height: 186px;
+  }
+}
+
+.fb-star {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #fef08a;
+  box-shadow: 0 0 8px 2px rgba(254, 240, 138, 0.75);
+  animation: fbTwinkle 2.2s ease-in-out infinite alternate;
+}
+
+.fb-s1 { top: 20%; left: 16%; animation-delay: 0s; }
+.fb-s2 { top: 14%; left: 42%; animation-delay: 0.6s; }
+.fb-s3 { top: 24%; left: 68%; animation-delay: 1.1s; }
+.fb-s4 { top: 18%; left: 86%; animation-delay: 0.3s; width: 6px; height: 6px; }
+.fb-s5 { top: 44%; left: 26%; animation-delay: 0.9s; }
+.fb-s6 { top: 38%; left: 78%; animation-delay: 1.4s; }
+
+@keyframes fbTwinkle {
+  0% { opacity: 0.25; transform: scale(0.7); }
+  100% { opacity: 1; transform: scale(1.25); }
+}
+
+.fb-trees {
+  position: absolute;
+  bottom: 0;
+  height: 78%;
+  width: auto;
+  animation: fbSceneTitle 8s ease-in-out infinite;
+}
+
+.fb-trees-left { left: -12px; }
+.fb-trees-right { right: -12px; }
+
+.fb-cloud {
+  position: absolute;
+  top: 10%;
+  width: 110px;
+  opacity: 0.92;
+  animation: fbCloudDrift 8s ease-in-out infinite;
+}
+
+.fb-cloud-left { left: 10%; }
+.fb-cloud-right { right: 10%; transform: scaleX(-1); }
+
+@keyframes fbCloudDrift {
+  0%, 10% { opacity: 0; transform: translateX(-10px); }
+  18%, 50% { opacity: 0.95; transform: translateX(0); }
+  60%, 100% { opacity: 0; transform: translateX(12px); }
+}
+
+.fb-title-layer {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  z-index: 3;
+  animation: fbSceneTitle 8s ease-in-out infinite;
+}
+
+.fb-title-sub {
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: clamp(0.75rem, 2vw, 0.98rem);
+  letter-spacing: 2.5px;
+  color: #fde68a;
+  font-weight: 700;
+}
+
+.fb-title-main {
+  font-family: Georgia, serif;
+  font-size: clamp(1.75rem, 4.5vw, 2.75rem);
+  font-weight: 900;
+  letter-spacing: 3px;
+  color: #fef3c7;
+  text-shadow: 0 2px 0 #8a691b, 0 0 18px rgba(253, 230, 138, 0.55);
+}
+
+@keyframes fbSceneTitle {
+  0%, 8% { opacity: 0; transform: scale(0.92); }
+  18%, 52% { opacity: 1; transform: scale(1); }
+  62%, 100% { opacity: 0; transform: scale(1.06); }
+}
+
+.fb-moon {
+  position: absolute;
+  left: 16%;
+  top: 50%;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 38%, #fffef2 0%, #fde68a 62%, #d4af37 100%);
+  box-shadow: 0 0 38px 14px rgba(253, 230, 138, 0.42);
+  transform: translateY(-50%);
+  z-index: 2;
+  animation: fbMoonScene 8s ease-in-out infinite;
+}
+
+@media (min-width: 768px) {
+  .fb-moon {
+    width: 122px;
+    height: 122px;
+  }
+}
+
+@keyframes fbMoonScene {
+  0%, 54% { opacity: 0; transform: translateY(-20%) scale(0.75); }
+  64%, 92% { opacity: 1; transform: translateY(-50%) scale(1); }
+  100% { opacity: 0; transform: translateY(-60%) scale(0.9); }
+}
+
+.fb-sleigh {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  height: 76%;
+  width: auto;
+  z-index: 4;
+  pointer-events: none;
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.45));
+  animation: fbSleighFly 8s cubic-bezier(0.35, 0.1, 0.35, 1) infinite;
+}
+
+@keyframes fbSleighFly {
+  0%, 56% {
+    opacity: 0;
+    transform: translate(-110%, -50%) scale(0.88);
+  }
+  63% {
+    opacity: 1;
+  }
+  92% {
+    opacity: 1;
+    transform: translate(115vw, -56%) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(125vw, -58%) scale(1);
+  }
+}
+
+.fb-curtain {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      #881337 0px,
+      #b91c1c 18px,
+      #7f1d1d 36px
+    );
+  animation: fbCurtainLift 8s ease-in-out infinite;
+}
+
+.fb-curtain-scallops {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 16px;
+  background:
+    radial-gradient(circle at 18px 0px, transparent 14px, #fde68a 14.5px, #fde68a 16px, transparent 16.5px);
+  background-size: 36px 16px;
+  background-repeat: repeat-x;
+}
+
+@keyframes fbCurtainLift {
+  0% { transform: translateY(0%); }
+  12%, 95% { transform: translateY(-108%); }
+  100% { transform: translateY(0%); }
+}
+
+.fb-fairy-border {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 4px;
+  height: 6px;
+  z-index: 5;
+  background: radial-gradient(circle, #fef08a 2.2px, transparent 2.8px);
+  background-size: 16px 6px;
+  background-repeat: repeat-x;
+  opacity: 0.9;
+}
