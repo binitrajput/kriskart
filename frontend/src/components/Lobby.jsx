@@ -35,9 +35,17 @@ export default function Lobby({ session, onGoReveal, onDeleted }) {
     try {
       const data = await apiFetch("/group", { session });
       setGroup(data);
-      setGroupMeta(
-        loadGroupMeta(session.groupCode, data.name, session.exchangeTime || "24 Dec, 11:00 AM")
+      const localMeta = loadGroupMeta(
+        session.groupCode,
+        data.name,
+        session.exchangeTime || "24 Dec, 11:00 AM"
       );
+      setGroupMeta({
+        name: data.name || localMeta.name,
+        exchangeTime: data.exchangeTime || localMeta.exchangeTime || "24 Dec, 11:00 AM",
+        exchangePlace: data.exchangePlace || localMeta.exchangePlace || "",
+        note: data.note || localMeta.note || "",
+      });
       if (data.members.length >= 2 && !pairA) {
         setPairA(data.members[0].id);
         setPairB(data.members[1].id);
@@ -76,7 +84,26 @@ export default function Lobby({ session, onGoReveal, onDeleted }) {
         session,
         body: { a: pairA, b: pairB },
       });
-      setInfo("Excluded pair added.");
+      setInfo("Pair added — they won't be matched together.");
+      await loadGroup();
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function handleRemoveExclusion(a, b) {
+    setError("");
+    setInfo("");
+    setBusy(true);
+    try {
+      await apiFetch("/exclusions", {
+        method: "DELETE",
+        session,
+        body: { a, b },
+      });
+      setInfo("Excluded pair removed.");
       await loadGroup();
     } catch (err) {
       setError(err.message);
@@ -201,14 +228,18 @@ export default function Lobby({ session, onGoReveal, onDeleted }) {
         <div className="card-place-block">
           <div className="card-meta-label">Exchange Place</div>
           {groupMeta.exchangePlace ? (
-            <button
-              type="button"
-              className="card-meta-link-plain"
-              onClick={() => setShowEditGroup(true)}
-            >
-              {groupMeta.exchangePlace}
-            </button>
-          ) : (
+            isOrganizer ? (
+              <button
+                type="button"
+                className="card-meta-link-plain"
+                onClick={() => setShowEditGroup(true)}
+              >
+                {groupMeta.exchangePlace}
+              </button>
+            ) : (
+              <div className="card-meta-val">{groupMeta.exchangePlace}</div>
+            )
+          ) : isOrganizer ? (
             <button
               type="button"
               className="card-meta-link"
@@ -216,6 +247,8 @@ export default function Lobby({ session, onGoReveal, onDeleted }) {
             >
               ADD PLACE
             </button>
+          ) : (
+            <div className="muted">Not set yet</div>
           )}
         </div>
 
@@ -374,8 +407,11 @@ export default function Lobby({ session, onGoReveal, onDeleted }) {
       {/* Organizer Controls */}
       {isOrganizer && group.status === "open" && (
         <div className="lobby-dark-section">
-          <div style={{ color: "#fde68a", fontWeight: 700, marginBottom: 6 }}>
-            Optional: Exclude a Pair (couples / siblings)
+          <div style={{ color: "#fde68a", fontWeight: 700, marginBottom: 4 }}>
+            Keep These Pairs Apart (Optional)
+          </div>
+          <div style={{ fontSize: "0.78rem", color: "#9ca3af", marginBottom: 10 }}>
+            Selected friends won&apos;t be matched with each other (e.g. couples or siblings).
           </div>
           <div className="grid-2">
             <select value={pairA} onChange={(e) => setPairA(e.target.value)}>
@@ -402,8 +438,24 @@ export default function Lobby({ session, onGoReveal, onDeleted }) {
           {group.exclusions.length > 0 && (
             <div className="pill-row" style={{ marginTop: 10 }}>
               {group.exclusions.map(([a, b], idx) => (
-                <span className="tag tag-wait" key={idx}>
-                  {nameById[a] || a} ✕ {nameById[b] || b}
+                <span className="tag tag-wait" key={idx} style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
+                  {nameById[a] || a} &amp; {nameById[b] || b}
+                  <button
+                    type="button"
+                    onClick={() => handleRemoveExclusion(a, b)}
+                    disabled={busy}
+                    title="Remove pair"
+                    style={{
+                      background: "none",
+                      border: "none",
+                      color: "#991b1b",
+                      fontWeight: 900,
+                      cursor: "pointer",
+                      padding: "0 2px",
+                    }}
+                  >
+                    ×
+                  </button>
                 </span>
               ))}
             </div>
@@ -490,10 +542,28 @@ export default function Lobby({ session, onGoReveal, onDeleted }) {
           groupCode={group.groupCode}
           initialMeta={{ ...groupMeta, name: groupMeta.name || group.name }}
           onClose={() => setShowEditGroup(false)}
-          onSave={(nextMeta) => {
-            setGroupMeta(nextMeta);
-            setShowEditGroup(false);
-            setInfo("Group details updated!");
+          onSave={async (nextMeta) => {
+            setBusy(true);
+            try {
+              await apiFetch("/group", {
+                method: "PUT",
+                session,
+                body: {
+                  name: nextMeta.name,
+                  exchangeTime: nextMeta.exchangeTime,
+                  exchangePlace: nextMeta.exchangePlace,
+                  note: nextMeta.note,
+                },
+              });
+              setGroupMeta(nextMeta);
+              setShowEditGroup(false);
+              setInfo("Group details saved for everyone!");
+              await loadGroup();
+            } catch (err) {
+              setError(err.message);
+            } finally {
+              setBusy(false);
+            }
           }}
         />
       )}

@@ -332,3 +332,26 @@ def delete_group(code: str, table=None) -> None:
     resp = tbl.query(KeyConditionExpression=Key("PK").eq(group_pk))
     for item in resp.get("Items", []):
         tbl.delete_item(Key={"PK": group_pk, "SK": item["SK"]})
+
+
+def update_group_meta(
+    code: str,
+    name: str,
+    exchange_time: str = "",
+    exchange_place: str = "",
+    note: str = "",
+    table=None,
+) -> None:
+    """Update organizer-controlled group details on META item."""
+    tbl = table or get_table()
+    tbl.update_item(
+        Key={"PK": _pk(code), "SK": "META"},
+        UpdateExpression="SET #n = :n, exchangeTime = :t, exchangePlace = :p, note = :o",
+        ExpressionAttributeNames={"#n": "name"},
+        ExpressionAttributeValues={
+            ":n": name,
+            ":t": exchange_time,
+            ":p": exchange_place,
+            ":o": note,
+        },
+    )

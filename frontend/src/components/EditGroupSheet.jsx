@@ -1,7 +1,7 @@
 import { useState } from "react";
 
 const BUDGET_OPTIONS = ["No limit", "Under ₹500", "Under ₹2,000", "Under ₹5,000"];
-const QUICK_PLACES = ["At College", "At Office", "Hostel Common Room", "Cafe Meetup"];
+const QUICK_PLACES = ["Direct Home Delivery", "At College", "At Office", "Hostel Common Room"];
 const QUICK_NOTES = [
   "Let the gifting begin!",
   "Good vibes and great gifts only!",

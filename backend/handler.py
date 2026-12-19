@@ -248,6 +248,25 @@ def lambda_handler(event: dict, context=None, table=None) -> dict:
         store.delete_group(code, table=table)
         return _resp(200, {"deleted": True}, event)
 
+    if method == "PUT" and path == "/group":
+        if not is_organizer:
+            return _resp(403, {"error": "Organizer only"}, event)
+        name = _clean_str(body.get("name"), 60) or group["meta"]["name"]
+        exchange_time = _clean_str(body.get("exchangeTime"), 50)
+        exchange_place = _clean_str(body.get("exchangePlace"), 80)
+        note = _clean_str(body.get("note"), 200)
+        store.update_group_meta(code, name, exchange_time, exchange_place, note, table=table)
+        return _resp(
+            200,
+            {
+                "name": name,
+                "exchangeTime": exchange_time,
+                "exchangePlace": exchange_place,
+                "note": note,
+            },
+            event,
+        )
+
     if method == "GET" and path == "/group":
         members_view = [
             {
@@ -265,11 +284,26 @@ def lambda_handler(event: dict, context=None, table=None) -> dict:
                 "name": group["meta"]["name"],
                 "status": group["meta"]["status"],
                 "organizerId": group["meta"]["organizerId"],
+                "exchangeTime": group["meta"].get("exchangeTime", ""),
+                "exchangePlace": group["meta"].get("exchangePlace", ""),
+                "note": group["meta"].get("note", ""),
                 "exclusions": group["meta"].get("exclusions", []),
                 "members": members_view,
             },
             event,
         )
+
+    if method == "DELETE" and path == "/exclusions":
+        if not is_organizer:
+            return _resp(403, {"error": "Organizer only"}, event)
+        if group["meta"]["status"] != "open":
+            return _resp(400, {"error": "Group already drawn"}, event)
+        a = _clean_str(body.get("a"), 20)
+        b = _clean_str(body.get("b"), 20)
+        target = sorted([a, b])
+        excl = [p for p in group["meta"].get("exclusions", []) if sorted(p) != target]
+        store.set_exclusions(code, excl, table=table)
+        return _resp(200, {"exclusions": excl}, event)
 
     if method == "POST" and path == "/exclusions":
         if not is_organizer:
