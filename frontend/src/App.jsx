@@ -71,47 +71,22 @@ export default function App() {
 
   return (
     <div>
-      <header className="topbar">
-        <div
-          className="brand"
-          onClick={() => setScreen("store")}
-          style={{ cursor: "pointer" }}
-        >
-          🎁 KrisKart <span className="badge-gold">Secret Santa</span>
+      {session && switchableMembers.length > 1 && screen !== "store" && (
+        <div className="floating-switcher">
+          <select
+            value={session.memberId}
+            onChange={(e) => handleSwitchMember(e.target.value)}
+            className="member-switcher"
+            title="Switch saved member"
+          >
+            {switchableMembers.map((m) => (
+              <option key={m.id} value={m.id}>
+                View as: {m.nickname} {m.isOrganizer ? "(Admin)" : ""}
+              </option>
+            ))}
+          </select>
         </div>
-
-        <div className="topbar-actions">
-          {screen !== "store" && (
-            <button className="btn btn-outline" onClick={() => setScreen("store")} type="button">
-              🛍️ Store
-            </button>
-          )}
-          {getSavedSessions().length > 0 && screen !== "hub" && (
-            <button className="btn btn-outline" onClick={() => setScreen("hub")} type="button">
-              🎄 My Groups
-            </button>
-          )}
-          {session && switchableMembers.length > 1 && (
-            <select
-              value={session.memberId}
-              onChange={(e) => handleSwitchMember(e.target.value)}
-              className="member-switcher"
-              title="Switch saved member"
-            >
-              {switchableMembers.map((m) => (
-                <option key={m.id} value={m.id}>
-                  {m.nickname} {m.isOrganizer ? "(Admin)" : ""}
-                </option>
-              ))}
-            </select>
-          )}
-          {session && (
-            <button className="btn btn-outline" onClick={handleLeave} type="button">
-              Exit ({session.groupCode})
-            </button>
-          )}
-        </div>
-      </header>
+      )}
 
       <main className="container">
         {screen === "store" && (
@@ -139,6 +114,7 @@ export default function App() {
           <Lobby
             session={session}
             onGoReveal={() => setScreen("reveal")}
+            onBackHub={() => setScreen(getSavedSessions().length > 0 ? "hub" : "store")}
             onDeleted={() => {
               setSession(null);
               setScreen(getSavedSessions().length > 0 ? "hub" : "home");

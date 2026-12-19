@@ -8,7 +8,7 @@ import PreferencesSheet, { loadMyPrefsPreview } from "./PreferencesSheet";
  * Candy-cane card + postage stamp, ornament-avatar members,
  * "Add your preferences" envelope card, Delete group, and Draw confirmation.
  */
-export default function Lobby({ session, onGoReveal, onDeleted }) {
+export default function Lobby({ session, onGoReveal, onBackHub, onDeleted }) {
   const [group, setGroup] = useState(null);
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
@@ -184,6 +184,15 @@ export default function Lobby({ session, onGoReveal, onDeleted }) {
 
   return (
     <div className="hub-wrap" style={{ paddingBottom: 24 }}>
+      <div className="santa-entry-top" style={{ marginBottom: 12 }}>
+        <button className="circle-back" onClick={onBackHub} type="button" title="Back to My Groups">
+          ←
+        </button>
+        <span style={{ color: "#fde68a", fontSize: "0.82rem", fontWeight: 700, letterSpacing: 0.6 }}>
+          CODE: {group.groupCode}
+        </span>
+        <span style={{ width: 38 }} />
+      </div>
       {error && <div className="alert-err">{error}</div>}
       {info && <div className="alert-info">{info}</div>}
 

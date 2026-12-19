@@ -315,7 +315,7 @@ select {
 
 .sticky-budget {
   position: sticky;
-  top: 58px;
+  top: 10px;
   z-index: 15;
   background: var(--green-mid);
   color: #fff;
@@ -1718,4 +1718,12 @@ select {
     transform: scale(1.05) rotate(-2deg) perspective(400px) rotateX(0deg);
     opacity: 1;
   }
+}
+
+.floating-switcher {
+  display: flex;
+  justify-content: flex-end;
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 10px 16px 0;
 }
