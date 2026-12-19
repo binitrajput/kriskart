@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Icon } from "@iconify/react";
 import { apiFetch, getSavedSessions } from "../api";
 
 /**
@@ -201,7 +202,7 @@ export default function Home({ onEnterGroup, onBackStore }) {
       <div className="santa-title-ornate">
         Secret
         <br />
-        Santa 🎅
+        Santa
       </div>
       <p className="santa-subtitle">
         Be someone&apos;s Santa, keep it a secret and surprise them with a gift!
@@ -235,15 +236,16 @@ export default function Home({ onEnterGroup, onBackStore }) {
             disabled={busy}
             type="button"
           >
-            {busy ? "Loading..." : "✨ Load 10-Friend Demo Group"}
+            {busy ? "Loading..." : <><Icon icon="lucide:sparkles" width="17" /> Load 10-Friend Demo Group</>}
           </button>
 
           <button
             className="btn-link-gold"
             onClick={() => setMode("rules")}
             type="button"
+            style={{ display: "inline-flex", alignItems: "center", gap: 6 }}
           >
-            📖 Learn how to play
+            <Icon icon="lucide:book-open" width="16" /> Learn how to play
           </button>
 
           {savedSessions.length > 0 && (
@@ -291,7 +293,9 @@ export default function Home({ onEnterGroup, onBackStore }) {
 
       {mode === "rules" && (
         <div className="card fade-in-up" style={{ textAlign: "left", marginTop: 16 }}>
-          <h3>📖 How KrisKart Secret Santa Works</h3>
+          <h3 style={{ display: "flex", alignItems: "center", gap: 8 }}>
+            <Icon icon="lucide:book-open" width="18" /> How KrisKart Secret Santa Works
+          </h3>
           <ol style={{ paddingLeft: 18, lineHeight: 1.6 }}>
             <li><strong>Create or Join</strong> a group with at least 3 friends.</li>
             <li><strong>Set your budget, needs, likes &amp; private address</strong> (hidden from your Santa).</li>

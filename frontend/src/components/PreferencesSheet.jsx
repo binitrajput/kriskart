@@ -1,13 +1,14 @@
 import { useState } from "react";
+import { Icon } from "@iconify/react";
 import { apiFetch } from "../api";
 
 const FAVOURITE_CHIPS = [
-  { label: "Winter Wear", icon: "🧥", need: "winter jacket", like: "winter" },
-  { label: "Tech & Gadgets", icon: "🎧", need: "speaker", like: "music" },
-  { label: "Books & Games", icon: "📚", need: "book", like: "reading" },
-  { label: "Home Decor", icon: "🕯️", need: "candle", like: "cozy" },
-  { label: "Cricket & Sports", icon: "🏏", need: "bat", like: "cricket" },
-  { label: "Fashion & Beauty", icon: "🧴", need: "skincare", like: "selfcare" },
+  { label: "Winter Wear", icon: "lucide:shirt", need: "winter jacket", like: "winter" },
+  { label: "Tech & Gadgets", icon: "lucide:headphones", need: "speaker", like: "music" },
+  { label: "Books & Games", icon: "lucide:book-open", need: "book", like: "reading" },
+  { label: "Home Decor", icon: "lucide:flame", need: "candle", like: "cozy" },
+  { label: "Cricket & Sports", icon: "lucide:trophy", need: "bat", like: "cricket" },
+  { label: "Fashion & Beauty", icon: "lucide:sparkles", need: "skincare", like: "selfcare" },
 ];
 
 const QUICK_NOTES = [
@@ -161,7 +162,9 @@ export default function PreferencesSheet({ session, onClose, onSaved }) {
         </button>
 
         <div style={{ textAlign: "center", marginBottom: 14 }}>
-          <div style={{ fontSize: "2rem" }}>🎅</div>
+          <div style={{ display: "inline-flex", width: 48, height: 48, borderRadius: "50%", background: "#991b1b", alignItems: "center", justifyContent: "center", border: "2px solid var(--gold)", marginBottom: 6 }}>
+            <Icon icon="lucide:gift" width="24" color="#fef3c7" />
+          </div>
           <h2 style={{ color: "#fef3c7", fontFamily: "Georgia, serif", margin: "4px 0" }}>
             Your preferences
           </h2>
@@ -182,7 +185,7 @@ export default function PreferencesSheet({ session, onClose, onSaved }) {
                   className={`pref-chip ${active ? "active" : ""}`}
                   onClick={() => toggleChip(c.label)}
                 >
-                  {c.icon} {c.label}
+                  <Icon icon={c.icon} width="15" /> {c.label}
                 </button>
               );
             })}
@@ -225,12 +228,15 @@ export default function PreferencesSheet({ session, onClose, onSaved }) {
             className="addr-selector-btn"
             onClick={() => setShowAddrPicker(true)}
           >
-            <span>
-              📍 {selectedAddr ? `${selectedAddr.label} — ${selectedAddr.line}, ${selectedAddr.city}` : "Select address"}
+            <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
+              <Icon icon="lucide:map-pin" width="16" style={{ flexShrink: 0 }} />
+              {selectedAddr ? `${selectedAddr.label} — ${selectedAddr.line}, ${selectedAddr.city}` : "Select address"}
             </span>
             <span>▾</span>
           </button>
-          <div className="gd-hint">Address &amp; phone stay hidden from your Secret Santa 🔒</div>
+          <div className="gd-hint" style={{ display: "inline-flex", alignItems: "center", gap: 5 }}>
+            <Icon icon="lucide:lock" width="13" /> Address &amp; phone stay hidden from your Secret Santa
+          </div>
 
           <div className="gd-label" style={{ marginTop: 14 }}>Note to your Santa</div>
           <textarea
@@ -312,7 +318,7 @@ export default function PreferencesSheet({ session, onClose, onSaved }) {
                   }}
                 >
                   <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                    <span>🏠</span>
+                    <Icon icon="lucide:home" width="16" />
                     <strong>{a.label}</strong>
                     {selectedAddrId === a.id && <span className="tag tag-ok">Selected</span>}
                   </div>

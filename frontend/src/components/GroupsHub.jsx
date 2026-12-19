@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Icon } from "@iconify/react";
 import { apiFetch, getSavedSessions } from "../api";
 
 /**
@@ -91,7 +92,7 @@ export default function GroupsHub({ onOpenGroup, onCreateNew, onBackStore }) {
             <div className="hub-stamp-row">
               <div className="postage-stamp">
                 <div className="stamp-top">{isDrawn ? "STATUS" : "NEED"}</div>
-                <div className="stamp-num">{isDrawn ? "🎁" : needMore}</div>
+                <div className="stamp-num">{isDrawn ? <Icon icon="lucide:gift" width="22" /> : needMore}</div>
                 <div className="stamp-bot">{isDrawn ? "drawn" : needMore === 0 ? "ready!" : "more"}</div>
               </div>
 

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Icon } from "@iconify/react";
 import { apiFetch } from "../api";
 
 /**
@@ -33,10 +34,12 @@ export default function Checkout({ session, checkoutData, onBackShop, onBackLobb
   if (order) {
     return (
       <div className="candy-card reveal-box">
-        <div style={{ fontSize: "2.5rem" }}>🎉</div>
+        <div style={{ display: "inline-flex", justifyContent: "center", marginBottom: 8 }}>
+          <Icon icon="lucide:check-circle-2" width="44" color="#15803d" />
+        </div>
         <h2>Secret Santa Order Placed!</h2>
-        <p style={{ fontSize: "1.05rem", fontWeight: 700, color: "var(--green-dark)" }}>
-          Delivering to {order.deliveringTo} 🔒
+        <p style={{ fontSize: "1.05rem", fontWeight: 700, color: "var(--green-dark)", display: "inline-flex", alignItems: "center", gap: 6 }}>
+          Delivering to {order.deliveringTo} <Icon icon="lucide:lock" width="16" />
         </p>
         <p className="muted">Address hidden for privacy — your gift is on the way!</p>
         <div className="pill-row" style={{ justifyContent: "center", margin: "14px 0" }}>
@@ -56,11 +59,15 @@ export default function Checkout({ session, checkoutData, onBackShop, onBackLobb
 
   return (
     <div className="candy-card">
-      <h2>🔒 Hidden-Address Checkout</h2>
+      <h2 style={{ display: "flex", alignItems: "center", gap: 8 }}>
+        <Icon icon="lucide:lock" width="20" /> Hidden-Address Checkout
+      </h2>
       {error && <div className="alert-err">{error}</div>}
 
-      <div className="alert-info">
-        Delivering to <strong>{receiver.nickname}, {receiver.city} (verified)</strong> 🔒 Address hidden for privacy
+      <div className="alert-info" style={{ display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap" }}>
+        <span>Delivering to <strong>{receiver.nickname}, {receiver.city} (verified)</strong></span>
+        <Icon icon="lucide:lock" width="15" />
+        <span>Address hidden for privacy</span>
       </div>
 
       <div style={{ margin: "12px 0" }}>

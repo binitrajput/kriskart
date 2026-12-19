@@ -1,15 +1,16 @@
 import { useEffect, useState } from "react";
+import { Icon } from "@iconify/react";
 import { apiFetch } from "../api";
 import { getProductImage } from "../productImages";
 
 const TABS = [
-  { id: "all", label: "All", icon: "🛍️" },
-  { id: "winter", label: "Winter", icon: "❄️", cats: ["winter-jacket", "thermals", "gloves-cap"] },
-  { id: "tech", label: "Electronics", icon: "🎧", cats: ["speaker", "earbuds", "desk"] },
-  { id: "sports", label: "Cricket", icon: "🏏", cats: ["cricket-gear"] },
-  { id: "books", label: "Books", icon: "📚", cats: ["books"] },
-  { id: "spiritual", label: "Spiritual", icon: "🪔", cats: ["spiritual", "skincare"] },
-  { id: "snacks", label: "Treats", icon: "☕", cats: ["kitchen", "snacks"] },
+  { id: "all", label: "All", icon: "lucide:shopping-bag" },
+  { id: "winter", label: "Winter", icon: "lucide:snowflake", cats: ["winter-jacket", "thermals", "gloves-cap"] },
+  { id: "tech", label: "Electronics", icon: "lucide:headphones", cats: ["speaker", "earbuds", "desk"] },
+  { id: "sports", label: "Cricket", icon: "lucide:trophy", cats: ["cricket-gear"] },
+  { id: "books", label: "Books", icon: "lucide:book-open", cats: ["books"] },
+  { id: "spiritual", label: "Spiritual", icon: "lucide:flame", cats: ["spiritual", "skincare"] },
+  { id: "snacks", label: "Treats", icon: "lucide:coffee", cats: ["kitchen", "snacks"] },
 ];
 
 const PROMO_TILES = [
@@ -70,13 +71,15 @@ export default function Storefront({ session, onPlaySanta, onOpenSantaShop }) {
         <div className="store-delivery">
           <div>
             <div style={{ fontSize: "0.75rem", opacity: 0.9 }}>KrisKart in</div>
-            <div style={{ fontSize: "1.35rem", fontWeight: 900 }}>10 minutes ⚡</div>
+            <div style={{ fontSize: "1.35rem", fontWeight: 900, display: "inline-flex", alignItems: "center", gap: 6 }}>
+              10 minutes <Icon icon="lucide:zap" width="18" />
+            </div>
             <div style={{ fontSize: "0.78rem", opacity: 0.85 }}>
               {session ? `Group ${session.groupCode} • ${session.nickname}` : "Winter Gift Store • Pan India"}
             </div>
           </div>
           <button className="btn btn-gold-pill" onClick={onPlaySanta} type="button">
-            🎅 {session ? "My Santa Group" : "Play Secret Santa"}
+            <Icon icon="lucide:gift" width="16" /> {session ? "My Santa Group" : "Play Secret Santa"}
           </button>
         </div>
 
@@ -95,7 +98,7 @@ export default function Storefront({ session, onPlaySanta, onOpenSantaShop }) {
               className={`cat-tab ${activeTab === t.id ? "active" : ""}`}
               onClick={() => setActiveTab(t.id)}
             >
-              <span style={{ fontSize: "1.15rem" }}>{t.icon}</span>
+              <Icon icon={t.icon} width="20" />
               <span>{t.label}</span>
             </button>
           ))}
@@ -151,7 +154,7 @@ export default function Storefront({ session, onPlaySanta, onOpenSantaShop }) {
           </h3>
           {session && (
             <button className="btn btn-outline" onClick={onOpenSantaShop} type="button">
-              🎁 Shop for My Match
+              <Icon icon="lucide:gift" width="15" /> Shop for My Match
             </button>
           )}
         </div>
@@ -206,9 +209,11 @@ export default function Storefront({ session, onPlaySanta, onOpenSantaShop }) {
       {showCartModal && (
         <div className="modal-backdrop" onClick={() => setShowCartModal(false)}>
           <div className="modal-sheet" onClick={(e) => e.stopPropagation()}>
-            <h3 style={{ marginTop: 0, color: "#fef3c7" }}>🛒 Your KrisKart Bag</h3>
+            <h3 style={{ marginTop: 0, color: "#fef3c7", display: "flex", alignItems: "center", gap: 8 }}>
+              <Icon icon="lucide:shopping-cart" width="20" /> Your KrisKart Bag
+            </h3>
             {orderDone ? (
-              <div className="alert-info">Order placed! Happy gifting 🎁</div>
+              <div className="alert-info">Order placed! Happy gifting.</div>
             ) : (
               <>
                 {cartEntries.map(([id, qty]) => {
@@ -234,7 +239,7 @@ export default function Storefront({ session, onPlaySanta, onOpenSantaShop }) {
                     }}
                     type="button"
                   >
-                    🎅 Use Secret Santa
+                    <Icon icon="lucide:gift" width="16" /> Use Secret Santa
                   </button>
                   <button
                     className="btn btn-red"

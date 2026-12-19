@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Icon } from "@iconify/react";
 import { apiFetch } from "../api";
 
 /**
@@ -86,8 +87,8 @@ export default function Reveal({ session, onBackLobby, onGoShop }) {
           Unfolding your chit...
         </h2>
         <div className="chit-paper-glow" style={{ position: "relative", zIndex: 2 }} aria-hidden="true" />
-        <p style={{ color: "#a7f3d0", fontSize: "0.92rem", position: "relative", zIndex: 2 }}>
-          Keeping everyone else&apos;s match secret 🔒
+        <p style={{ color: "#a7f3d0", fontSize: "0.92rem", position: "relative", zIndex: 2, display: "inline-flex", alignItems: "center", gap: 6 }}>
+          Keeping everyone else&apos;s match secret <Icon icon="lucide:lock" width="15" />
         </p>
       </div>
     );
@@ -99,8 +100,8 @@ export default function Reveal({ session, onBackLobby, onGoShop }) {
   return (
     <div className="hub-wrap fade-in-up" style={{ paddingBottom: 24, textAlign: "center" }}>
       {changed && (
-        <div className="alert-info">
-          🔄 Your assignment was updated after a member dropped out — everyone else&apos;s secret stayed untouched!
+        <div className="alert-info" style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
+          <Icon icon="lucide:refresh-cw" width="16" /> Your assignment was updated after a member dropped out — everyone else&apos;s secret stayed untouched!
         </div>
       )}
 
@@ -137,8 +138,8 @@ export default function Reveal({ session, onBackLobby, onGoShop }) {
         )}
         <div className="dsn-divider" />
         <div className="dsn-addr">
-          <span>📍</span>
-          <span>Delivering to {receiver.nickname}, {receiver.city} (exact address hidden 🔒)</span>
+          <Icon icon="lucide:map-pin" width="16" style={{ flexShrink: 0, marginTop: 2 }} />
+          <span>Delivering to {receiver.nickname}, {receiver.city} (exact address hidden)</span>
         </div>
         <div className="dsn-curl" aria-hidden="true" />
       </div>

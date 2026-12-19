@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Icon } from "@iconify/react";
 import { apiFetch, removeSavedGroup } from "../api";
 import EditGroupSheet, { loadGroupMeta } from "./EditGroupSheet";
 import PreferencesSheet, { loadMyPrefsPreview } from "./PreferencesSheet";
@@ -273,7 +274,7 @@ export default function Lobby({ session, onGoReveal, onBackHub, onDeleted }) {
         <div className="hub-stamp-row">
           <div className="postage-stamp">
             <div className="stamp-top">{group.status === "drawn" ? "STATUS" : "NEED"}</div>
-            <div className="stamp-num">{group.status === "drawn" ? "🎁" : needMore}</div>
+            <div className="stamp-num">{group.status === "drawn" ? <Icon icon="lucide:gift" width="22" /> : needMore}</div>
             <div className="stamp-bot">
               {group.status === "drawn" ? "drawn" : needMore === 0 ? "ready" : "more"}
             </div>
@@ -397,7 +398,7 @@ export default function Lobby({ session, onGoReveal, onBackHub, onDeleted }) {
                 )}
 
                 <div className="dsn-addr">
-                  <span>📍</span>
+                  <Icon icon="lucide:map-pin" width="16" style={{ flexShrink: 0, marginTop: 2 }} />
                   <span>Deliver to: {myPrefs.addressPreview}</span>
                 </div>
                 <div className="dsn-curl" aria-hidden="true" />
@@ -409,7 +410,7 @@ export default function Lobby({ session, onGoReveal, onBackHub, onDeleted }) {
               className="envelope-card"
               onClick={() => setShowPrefs(true)}
             >
-              <span style={{ fontSize: "2rem" }}>✉️</span>
+              <Icon icon="lucide:mail" width="26" color="#fde68a" style={{ flexShrink: 0 }} />
               <div style={{ textAlign: "left", flex: 1 }}>
                 <div style={{ fontWeight: 700, color: "#fef3c7", fontSize: "1rem" }}>
                   {me?.profileComplete ? "Edit your preferences" : "Add your preferences"}
@@ -501,15 +502,15 @@ export default function Lobby({ session, onGoReveal, onBackHub, onDeleted }) {
             disabled={busy || needMore > 0}
             onClick={() => setShowDrawModal(true)}
           >
-            🎲 Match Santas
+            <Icon icon="lucide:sparkles" width="17" /> Match Santas
           </button>
         </div>
       )}
 
       {isOrganizer && group.status === "drawn" && (
         <div className="lobby-dark-section">
-          <div style={{ color: "#fde68a", fontWeight: 700, marginBottom: 4 }}>
-            🔄 Simulate Late Dropout (Minimal Repair)
+          <div style={{ color: "#fde68a", fontWeight: 700, marginBottom: 4, display: "flex", alignItems: "center", gap: 6 }}>
+            <Icon icon="lucide:refresh-cw" width="16" /> Simulate Late Dropout (Minimal Repair)
           </div>
           <div className="grid-2">
             <select value={dropoutId} onChange={(e) => setDropoutId(e.target.value)}>

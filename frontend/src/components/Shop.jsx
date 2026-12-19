@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Icon } from "@iconify/react";
 import { apiFetch } from "../api";
 import { getProductImage } from "../productImages";
 
@@ -143,7 +144,9 @@ export default function Shop({ session, onBackReveal, onGoCheckout }) {
       {/* Best Bundles */}
       {bundles.length > 0 && (
         <div className="card">
-          <h3>✨ Best Gift Bundles Under ₹{budget}</h3>
+          <h3 style={{ display: "flex", alignItems: "center", gap: 8 }}>
+            <Icon icon="lucide:sparkles" width="18" /> Best Gift Bundles Under ₹{budget}
+          </h3>
           <div className="bundle-grid">
             {bundles.map((b, idx) => (
               <div className="bundle-card" key={idx}>
@@ -179,7 +182,9 @@ export default function Shop({ session, onBackReveal, onGoCheckout }) {
       {/* Cart Summary */}
       {cartItems.length > 0 && (
         <div className="card">
-          <h3>🛒 Your SantaCart</h3>
+          <h3 style={{ display: "flex", alignItems: "center", gap: 8 }}>
+            <Icon icon="lucide:shopping-cart" width="18" /> Your SantaCart
+          </h3>
           {cartItems.map(({ productId, qty }) => {
             const p = productMap[productId];
             if (!p) return null;
@@ -202,7 +207,9 @@ export default function Shop({ session, onBackReveal, onGoCheckout }) {
       {/* Matched Products */}
       {matchedProducts.length > 0 && (
         <div className="card">
-          <h3>🎯 Matches {receiver.nickname}&apos;s Needs &amp; Likes</h3>
+          <h3 style={{ display: "flex", alignItems: "center", gap: 8 }}>
+            <Icon icon="lucide:target" width="18" /> Matches {receiver.nickname}&apos;s Needs &amp; Likes
+          </h3>
           <div className="product-grid">
             {matchedProducts.map((p) => (
               <ProductCard
@@ -219,7 +226,9 @@ export default function Shop({ session, onBackReveal, onGoCheckout }) {
 
       {/* Rest of Catalog */}
       <div className="card">
-        <h3>❄️ More Winter Gifts</h3>
+        <h3 style={{ display: "flex", alignItems: "center", gap: 8 }}>
+          <Icon icon="lucide:snowflake" width="18" /> More Winter Gifts
+        </h3>
         <div className="product-grid">
           {otherProducts.map((p) => (
             <ProductCard
