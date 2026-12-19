@@ -2,6 +2,13 @@ import { useEffect, useRef, useState } from "react";
 import { Icon } from "@iconify/react";
 import { apiFetch } from "../api";
 import { getProductImage } from "../productImages";
+import {
+  DeliveryAddressSheet,
+  loadSavedAddresses,
+  PAYMENT_METHODS,
+  PaymentMethodSheet,
+  SantaCapIcon,
+} from "./CartSheets";
 import FestiveBanner from "./FestiveBanner";
 
 const TABS = [
@@ -33,6 +40,16 @@ export default function Storefront({ session, onPlaySanta, onOpenSantaShop }) {
   const [cart, setCart] = useState({});
   const [showCartModal, setShowCartModal] = useState(false);
   const [orderDone, setOrderDone] = useState(false);
+  const [paymentId, setPaymentId] = useState("gpay");
+  const [showPaySheet, setShowPaySheet] = useState(false);
+  const [showAddrSheet, setShowAddrSheet] = useState(false);
+  const [selectedAddr, setSelectedAddr] = useState("saved_0");
+  const savedAddresses = loadSavedAddresses();
+  const currentPay = PAYMENT_METHODS.find((m) => m.id === paymentId) || PAYMENT_METHODS[0];
+  const chosenSaved =
+    selectedAddr.startsWith("saved_")
+      ? savedAddresses[Number(selectedAddr.replace("saved_", ""))] || savedAddresses[0]
+      : null;
   const tabRefs = useRef({});
   const [indicatorStyle, setIndicatorStyle] = useState({ left: 0, width: 0 });
 
@@ -218,57 +235,159 @@ export default function Storefront({ session, onPlaySanta, onOpenSantaShop }) {
         </div>
       )}
 
-      {/* Quick Cart Modal */}
+      {/* Quick Cart Modal (White Checkout Sheet with Photos, Address & UPI Picker) */}
       {showCartModal && (
-        <div className="modal-backdrop" onClick={() => setShowCartModal(false)}>
-          <div className="modal-sheet" onClick={(e) => e.stopPropagation()}>
-            <h3 style={{ marginTop: 0, color: "#fef3c7", display: "flex", alignItems: "center", gap: 8 }}>
-              <Icon icon="lucide:shopping-cart" width="20" /> Your KrisKart Bag
+        <div className="chk-sheet-backdrop" onClick={() => setShowCartModal(false)}>
+          <div className="chk-sheet chk-cart-sheet" onClick={(e) => e.stopPropagation()}>
+            <button
+              type="button"
+              className="chk-sheet-close"
+              onClick={() => setShowCartModal(false)}
+              aria-label="Close"
+            >
+              <Icon icon="lucide:x" width="18" />
+            </button>
+            <h3 className="chk-sheet-title" style={{ display: "flex", alignItems: "center", gap: 8 }}>
+              <Icon icon="lucide:shopping-bag" width="20" color="#15803d" /> Your KrisKart Cart
             </h3>
+
             {orderDone ? (
-              <div className="alert-info">Order placed! Happy gifting.</div>
+              <div style={{ textAlign: "center", padding: "18px 8px" }}>
+                <Icon icon="lucide:check-circle-2" width="44" color="#15803d" />
+                <div style={{ fontWeight: 800, fontSize: "1.1rem", marginTop: 8, color: "#111827" }}>
+                  Order placed via {currentPay.label}!
+                </div>
+                <div style={{ color: "#6b7280", fontSize: "0.88rem", marginTop: 4 }}>
+                  Happy gifting.
+                </div>
+              </div>
             ) : (
               <>
-                {cartEntries.map(([id, qty]) => {
-                  const p = productMap[id];
-                  if (!p) return null;
-                  return (
-                    <div className="member-row" style={{ color: "#fff", borderColor: "#1f513f" }} key={id}>
-                      <span>{p.name} × {qty}</span>
-                      <strong>₹{p.price * qty}</strong>
-                    </div>
-                  );
-                })}
-                <div style={{ display: "flex", justifyContent: "space-between", color: "#fde68a", fontWeight: 800, margin: "14px 0" }}>
+                <div className="chk-items-list" style={{ maxHeight: "40vh", overflowY: "auto" }}>
+                  {cartEntries.map(([id, qty]) => {
+                    const p = productMap[id];
+                    if (!p) return null;
+                    const mrp = Math.round(p.price * 1.35);
+                    return (
+                      <div className="chk-item-row" key={id}>
+                        <div className="chk-item-img-wrap">
+                          <img
+                            src={getProductImage(p.category)}
+                            alt={p.name}
+                            className="chk-item-img"
+                          />
+                        </div>
+                        <div className="chk-item-info">
+                          <div className="chk-item-name">{p.name}</div>
+                          <div className="chk-item-meta">1 unit • {p.category}</div>
+                        </div>
+                        <div className="chk-item-right">
+                          <div className="chk-qty-stepper">
+                            <button type="button" onClick={() => updateQty(id, -1)}>-</button>
+                            <span>{qty}</span>
+                            <button type="button" onClick={() => updateQty(id, 1)}>+</button>
+                          </div>
+                          <div className="chk-item-price">
+                            <span className="chk-item-mrp">₹{mrp * qty}</span>{" "}
+                            <strong>₹{p.price * qty}</strong>
+                          </div>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+
+                <div className="chk-bill-row chk-bill-grand" style={{ marginTop: 12 }}>
                   <span>Total</span>
                   <span>₹{totalAmt}</span>
                 </div>
-                <div className="grid-2">
+
+                <button
+                  type="button"
+                  className="chk-addr-bar"
+                  style={{ marginTop: 10 }}
+                  onClick={() => setShowAddrSheet(true)}
+                >
+                  <span className="chk-addr-bar-icon">
+                    {chosenSaved ? (
+                      <Icon icon="lucide:home" width="18" color="#b45309" />
+                    ) : (
+                      <SantaCapIcon size={24} />
+                    )}
+                  </span>
+                  <span className="chk-addr-bar-text">
+                    <strong>
+                      Delivering to {chosenSaved ? chosenSaved.label || "Home" : "Select address"}
+                    </strong>
+                    <span>
+                      {chosenSaved
+                        ? chosenSaved.line || chosenSaved.city
+                        : "Tap Change to pick delivery address"}
+                    </span>
+                  </span>
+                  <span className="chk-change-link">Change</span>
+                </button>
+
+                <div className="chk-pay-cta-row" style={{ marginTop: 10 }}>
                   <button
-                    className="btn btn-green"
-                    onClick={() => {
-                      setShowCartModal(false);
-                      onPlaySanta();
-                    }}
                     type="button"
+                    className="chk-pay-trigger"
+                    onClick={() => setShowPaySheet(true)}
                   >
-                    <Icon icon="lucide:gift" width="16" /> Use Secret Santa
+                    <span className="chk-pay-mini">
+                      <Icon icon={currentPay.icon} width="18" />
+                    </span>
+                    <span className="chk-pay-trigger-text">
+                      <span className="chk-pay-using">PAY USING</span>
+                      <strong>
+                        {currentPay.short} <Icon icon="lucide:chevron-down" width="12" />
+                      </strong>
+                    </span>
                   </button>
                   <button
-                    className="btn btn-red"
+                    type="button"
+                    className="chk-place-btn"
                     onClick={() => {
                       setOrderDone(true);
                       setCart({});
                     }}
-                    type="button"
                   >
-                    Place Quick Order
+                    Place Order • ₹{totalAmt}
                   </button>
                 </div>
+
+                <button
+                  className="chk-santa-link"
+                  onClick={() => {
+                    setShowCartModal(false);
+                    onPlaySanta();
+                  }}
+                  type="button"
+                >
+                  <Icon icon="lucide:gift" width="15" /> Or send via Secret Santa instead
+                </button>
               </>
             )}
           </div>
         </div>
+      )}
+
+      {showPaySheet && (
+        <PaymentMethodSheet
+          selectedId={paymentId}
+          onSelect={setPaymentId}
+          onClose={() => setShowPaySheet(false)}
+        />
+      )}
+
+      {showAddrSheet && (
+        <DeliveryAddressSheet
+          receiver={session ? { nickname: "Secret Santa Giftee", city: "Hidden Address" } : null}
+          savedAddresses={savedAddresses}
+          selectedKey={selectedAddr}
+          onSelect={setSelectedAddr}
+          onClose={() => setShowAddrSheet(false)}
+        />
       )}
     </div>
   );
