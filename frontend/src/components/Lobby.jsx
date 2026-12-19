@@ -177,20 +177,20 @@ export default function Lobby({ session, onGoReveal, onDeleted }) {
             <div className="card-meta-val">{groupMeta.exchangeTime || "24 Dec, 11:00 AM"}</div>
           </div>
           <div className="card-meta-cell card-meta-divider">
-            <div className="card-meta-label">Gift Budget</div>
-            {groupMeta.budgetLabel ? (
+            <div className="card-meta-label">Your Gift Budget</div>
+            {myPrefs?.budget ? (
               <button
                 type="button"
                 className="card-meta-link-plain"
-                onClick={() => setShowEditGroup(true)}
+                onClick={() => setShowPrefs(true)}
               >
-                {groupMeta.budgetLabel}
+                ₹{myPrefs.budget}
               </button>
             ) : (
               <button
                 type="button"
                 className="card-meta-link"
-                onClick={() => setShowEditGroup(true)}
+                onClick={() => setShowPrefs(true)}
               >
                 ADD BUDGET
               </button>
