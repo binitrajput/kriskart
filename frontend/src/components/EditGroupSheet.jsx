@@ -1,29 +1,12 @@
 import { useState } from "react";
 
 const BUDGET_OPTIONS = ["No limit", "Under ₹500", "Under ₹2,000", "Under ₹5,000"];
+const QUICK_PLACES = ["At College", "At Office", "Hostel Common Room", "Cafe Meetup"];
 const QUICK_NOTES = [
   "Let the gifting begin!",
   "Good vibes and great gifts only!",
   "Less guessing, more gifting!",
 ];
-const ADDR_KEY = "kriskart_addresses";
-
-function loadSavedAddresses() {
-  try {
-    const raw = JSON.parse(localStorage.getItem(ADDR_KEY) || "[]");
-    if (raw.length > 0) return raw;
-  } catch {}
-  return [
-    {
-      id: "home-1",
-      label: "Home",
-      line: "Om Prakash Nivas, College Colony",
-      city: "Mumbai",
-      pin: "400001",
-      phone: "9876543210",
-    },
-  ];
-}
 
 export function loadGroupMeta(groupCode, fallbackName = "", fallbackTime = "24 Dec, 11:00 AM") {
   try {
@@ -45,7 +28,7 @@ export function saveGroupMeta(groupCode, meta) {
 
 /**
  * Dark-green "Edit Group Details" bottom sheet:
- * Group name, Exchange time, Place for gift exchange (opens saved Address Picker),
+ * Group name, Exchange time, simple Exchange place text + quick chips,
  * Gift budget pills, and Note for everyone.
  */
 export default function EditGroupSheet({ groupCode, initialMeta, onClose, onSave }) {
@@ -59,37 +42,6 @@ export default function EditGroupSheet({ groupCode, initialMeta, onClose, onSave
 
   const [exchangePlace, setExchangePlace] = useState(initialMeta.exchangePlace || "");
   const [note, setNote] = useState(initialMeta.note || "");
-
-  const [addresses, setAddresses] = useState(() => loadSavedAddresses());
-  const [showAddrPicker, setShowAddrPicker] = useState(false);
-  const [showNewAddr, setShowNewAddr] = useState(false);
-  const [addrLabel, setAddrLabel] = useState("Office");
-  const [addrLine, setAddrLine] = useState("");
-  const [addrCity, setAddrCity] = useState("");
-  const [addrPin, setAddrPin] = useState("");
-  const [addrPhone, setAddrPhone] = useState("");
-
-  function handleSaveNewAddress(e) {
-    e.preventDefault();
-    const created = {
-      id: `addr-${Date.now()}`,
-      label: addrLabel.trim() || "Place",
-      line: addrLine.trim(),
-      city: addrCity.trim(),
-      pin: addrPin.trim(),
-      phone: addrPhone.trim(),
-    };
-    const next = [created, ...addresses];
-    setAddresses(next);
-    localStorage.setItem(ADDR_KEY, JSON.stringify(next));
-    setExchangePlace(`${created.label} - ${created.line}, ${created.city}`);
-    setShowNewAddr(false);
-    setShowAddrPicker(false);
-    setAddrLine("");
-    setAddrCity("");
-    setAddrPin("");
-    setAddrPhone("");
-  }
 
   function handleSubmit(e) {
     e.preventDefault();
@@ -156,14 +108,26 @@ export default function EditGroupSheet({ groupCode, initialMeta, onClose, onSave
             <div className="gd-label">
               Place for gift exchange <span className="gd-opt">(Optional)</span>
             </div>
-            <button
-              type="button"
-              className="addr-selector-btn"
-              onClick={() => setShowAddrPicker(true)}
-            >
-              <span>📍 {exchangePlace || "Select address"}</span>
-              <span>▾</span>
-            </button>
+            <input
+              className="gd-input"
+              style={{ paddingRight: 14 }}
+              value={exchangePlace}
+              onChange={(e) => setExchangePlace(e.target.value)}
+              placeholder="e.g. At College, At Office, Hostel Room"
+              maxLength={80}
+            />
+            <div className="pill-row" style={{ marginTop: 8 }}>
+              {QUICK_PLACES.map((pl) => (
+                <button
+                  key={pl}
+                  type="button"
+                  className={`pref-chip ${exchangePlace === pl ? "active" : ""}`}
+                  onClick={() => setExchangePlace(pl)}
+                >
+                  {pl}
+                </button>
+              ))}
+            </div>
           </div>
 
           <div className="gd-field">
@@ -235,78 +199,6 @@ export default function EditGroupSheet({ groupCode, initialMeta, onClose, onSave
             Save changes
           </button>
         </form>
-
-        {showAddrPicker && (
-          <div className="modal-backdrop" onClick={() => setShowAddrPicker(false)}>
-            <div className="addr-sheet" onClick={(e) => e.stopPropagation()}>
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12 }}>
-                <h3 style={{ margin: 0, color: "#111827" }}>Select exchange place</h3>
-                <button
-                  type="button"
-                  onClick={() => setShowAddrPicker(false)}
-                  style={{ background: "none", border: "none", fontSize: "1.2rem", cursor: "pointer" }}
-                >
-                  ✕
-                </button>
-              </div>
-
-              <button
-                type="button"
-                className="addr-add-row"
-                onClick={() => setShowNewAddr((v) => !v)}
-              >
-                <span>+ Add new address</span>
-                <span>&gt;</span>
-              </button>
-
-              {showNewAddr && (
-                <form onSubmit={handleSaveNewAddress} style={{ marginBottom: 14, padding: 12, background: "#f9fafb", borderRadius: 12 }}>
-                  <div className="grid-2">
-                    <input value={addrLabel} onChange={(e) => setAddrLabel(e.target.value)} placeholder="Label (Office / Home)" required />
-                    <input value={addrPhone} onChange={(e) => setAddrPhone(e.target.value)} placeholder="Phone number" />
-                  </div>
-                  <input style={{ marginTop: 8 }} value={addrLine} onChange={(e) => setAddrLine(e.target.value)} placeholder="Building / Hostel, Street" required />
-                  <div className="grid-2" style={{ marginTop: 8 }}>
-                    <input value={addrCity} onChange={(e) => setAddrCity(e.target.value)} placeholder="City (e.g. Mumbai)" required />
-                    <input value={addrPin} onChange={(e) => setAddrPin(e.target.value)} placeholder="PIN Code" />
-                  </div>
-                  <button className="btn btn-green btn-full" style={{ marginTop: 10 }} type="submit">
-                    Save Address
-                  </button>
-                </form>
-              )}
-
-              <div className="muted" style={{ marginBottom: 8 }}>Your saved addresses</div>
-              {addresses.map((a) => {
-                const formatted = `${a.label} - ${a.line}, ${a.city}`;
-                return (
-                  <button
-                    key={a.id}
-                    type="button"
-                    className={`saved-addr-card ${exchangePlace === formatted ? "selected" : ""}`}
-                    onClick={() => {
-                      setExchangePlace(formatted);
-                      setShowAddrPicker(false);
-                    }}
-                  >
-                    <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                      <span>📍</span>
-                      <strong>{a.label}</strong>
-                    </div>
-                    <div className="muted" style={{ marginTop: 4 }}>
-                      {a.line}, {a.city} {a.pin ? `- ${a.pin}` : ""}
-                    </div>
-                    {a.phone && (
-                      <div style={{ fontSize: "0.82rem", color: "#374151", marginTop: 2 }}>
-                        Phone number: <strong>{a.phone}</strong>
-                      </div>
-                    )}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        )}
       </div>
     </div>
   );
