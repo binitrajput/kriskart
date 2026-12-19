@@ -123,10 +123,10 @@ export default function App() {
         )}
         {screen === "hub" && (
           <GroupsHub
-            onOpenGroup={(sess) => {
+            onOpenGroup={(sess, nextScreen = "lobby") => {
               saveSession(sess);
               setSession(sess);
-              setScreen("lobby");
+              setScreen(nextScreen);
             }}
             onCreateNew={() => setScreen("home")}
             onBackStore={() => setScreen("store")}

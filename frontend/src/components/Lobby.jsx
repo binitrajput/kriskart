@@ -281,10 +281,27 @@ export default function Lobby({ session, onGoReveal, onDeleted }) {
           </div>
         </div>
 
-        {group.status === "drawn" && (
+        {group.status === "drawn" ? (
           <button className="btn btn-santa-primary btn-full" onClick={onGoReveal} type="button">
-            🎁 Reveal My Secret Santa Match
+            Buy gift now
           </button>
+        ) : needMore > 0 ? (
+          <button className="btn btn-santa-primary btn-full" onClick={handleCopyInvite} type="button">
+            {copied ? `✓ Copied Code (${group.groupCode})` : "Invite members"}
+          </button>
+        ) : isOrganizer ? (
+          <button
+            className="btn btn-santa-primary btn-full"
+            onClick={() => setShowDrawModal(true)}
+            disabled={busy}
+            type="button"
+          >
+            Match Santas
+          </button>
+        ) : (
+          <div className="muted" style={{ fontWeight: 600 }}>
+            Waiting for Admin to match Santas...
+          </div>
         )}
       </div>
 

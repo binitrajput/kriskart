@@ -113,21 +113,31 @@ export default function GroupsHub({ onOpenGroup, onCreateNew, onBackStore }) {
               </div>
             </div>
 
-            {needMore > 0 && !isDrawn ? (
+            {isDrawn ? (
+              <button
+                className="btn btn-santa-primary btn-full"
+                onClick={() => onOpenGroup(sess, "reveal")}
+                type="button"
+              >
+                Buy gift now
+              </button>
+            ) : needMore > 0 ? (
               <button
                 className="btn btn-santa-primary btn-full"
                 onClick={() => handleInvite(sess.groupCode, info.name)}
                 type="button"
               >
-                {copiedCode === sess.groupCode ? `✓ Copied Code (${sess.groupCode})` : `Invite members (${sess.groupCode})`}
+                {copiedCode === sess.groupCode
+                  ? `✓ Copied Code (${sess.groupCode})`
+                  : "Invite members"}
               </button>
             ) : (
               <button
                 className="btn btn-santa-primary btn-full"
-                onClick={() => onOpenGroup(sess)}
+                onClick={() => onOpenGroup(sess, "lobby")}
                 type="button"
               >
-                {isDrawn ? "Reveal & Shop →" : "Open & Match Santas"}
+                Match Santas
               </button>
             )}
 
