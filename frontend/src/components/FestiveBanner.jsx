@@ -1,10 +1,10 @@
 import { Lottie } from "lottie-react";
 
 /**
- * Responsive festive banner choreography (8s seamless GPU loop):
- * 1. Curtain lifts to reveal the headline and Christmas tree on the right.
- * 2. Santa & reindeer enter large from the left and glide to the center.
- * 3. Velvet red curtain drops closed as Santa reaches the middle, then loops.
+ * Responsive festive banner:
+ * - Left: Glowing full moon + Santa & reindeer Lottie
+ * - Center: "IT'S ALMOST CHRISTMAS" gold headline
+ * - Right: Christmas tree Lottie
  */
 export default function FestiveBanner() {
   return (
@@ -16,7 +16,18 @@ export default function FestiveBanner() {
       <div className="fb-star fb-s5" aria-hidden="true" />
       <div className="fb-star fb-s6" aria-hidden="true" />
 
-      <div className="fb-scene-title">
+      <div className="fb-scene-moon" aria-hidden="true" />
+
+      <div className="fb-scene-santa-left" aria-hidden="true">
+        <Lottie
+          src="/assets/santa-sleigh.json"
+          loop
+          autoplay
+          style={{ width: "100%", height: "100%" }}
+        />
+      </div>
+
+      <div className="fb-scene-title fb-scene-title-static">
         <div className="fb-title-sub">IT&apos;S ALMOST</div>
         <div className="fb-title-main">CHRISTMAS</div>
       </div>
@@ -28,19 +39,6 @@ export default function FestiveBanner() {
           autoplay
           style={{ width: "100%", height: "100%" }}
         />
-      </div>
-
-      <div className="fb-scene-santa" aria-hidden="true">
-        <Lottie
-          src="/assets/santa-sleigh.json"
-          loop
-          autoplay
-          style={{ width: "100%", height: "100%" }}
-        />
-      </div>
-
-      <div className="fb-scene-curtain" aria-hidden="true">
-        <div className="fb-curtain-scallops" />
       </div>
 
       <div className="fb-fairy-border" aria-hidden="true" />
