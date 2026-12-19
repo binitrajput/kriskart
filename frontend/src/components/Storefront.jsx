@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Icon } from "@iconify/react";
 import { apiFetch } from "../api";
 import { getProductImage } from "../productImages";
@@ -32,6 +32,15 @@ export default function Storefront({ session, onPlaySanta, onOpenSantaShop }) {
   const [cart, setCart] = useState({});
   const [showCartModal, setShowCartModal] = useState(false);
   const [orderDone, setOrderDone] = useState(false);
+  const tabRefs = useRef({});
+  const [indicatorStyle, setIndicatorStyle] = useState({ left: 0, width: 0 });
+
+  useEffect(() => {
+    const el = tabRefs.current[activeTab];
+    if (el) {
+      setIndicatorStyle({ left: el.offsetLeft + 10, width: Math.max(24, el.offsetWidth - 20) });
+    }
+  }, [activeTab]);
 
   useEffect(() => {
     apiFetch("/products").then((d) => setProducts(d.products || [])).catch(() => {});
@@ -94,14 +103,23 @@ export default function Storefront({ session, onPlaySanta, onOpenSantaShop }) {
           {TABS.map((t) => (
             <button
               key={t.id}
+              ref={(el) => (tabRefs.current[t.id] = el)}
               type="button"
               className={`cat-tab ${activeTab === t.id ? "active" : ""}`}
               onClick={() => setActiveTab(t.id)}
             >
-              <Icon icon={t.icon} width="20" />
+              <Icon icon={t.icon} width="22" />
               <span>{t.label}</span>
             </button>
           ))}
+          <span
+            className="cat-indicator"
+            style={{
+              transform: `translateX(${indicatorStyle.left}px)`,
+              width: `${indicatorStyle.width}px`,
+            }}
+            aria-hidden="true"
+          />
         </div>
       </div>
 

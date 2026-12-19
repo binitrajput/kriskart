@@ -429,31 +429,45 @@ select {
 }
 
 .cat-tabs {
+  position: relative;
   display: flex;
-  gap: 8px;
+  justify-content: space-between;
+  gap: 6px;
   overflow-x: auto;
-  padding-bottom: 4px;
+  padding-bottom: 10px;
 }
 
 .cat-tab {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2px;
+  gap: 4px;
   min-width: 68px;
-  padding: 7px 10px;
-  border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  background: rgba(255, 255, 255, 0.08);
-  color: #fff;
-  font-size: 0.75rem;
+  padding: 6px 10px;
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.76rem;
   font-weight: 600;
   cursor: pointer;
+  transition: color 0.2s ease;
+  flex-shrink: 0;
 }
 
 .cat-tab.active {
+  color: #fff;
+  font-weight: 800;
+}
+
+.cat-indicator {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 3.5px;
   background: #fff;
-  color: #881337;
+  border-radius: 999px 999px 0 0;
+  transition: transform 0.26s cubic-bezier(0.25, 0.8, 0.25, 1), width 0.26s cubic-bezier(0.25, 0.8, 0.25, 1);
+  pointer-events: none;
 }
 
 .xmas-banner {
