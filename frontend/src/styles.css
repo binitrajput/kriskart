@@ -1936,6 +1936,12 @@ select {
   100% { transform: translateY(0%); }
 }
 
+.fb-lottie-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
 .fb-fairy-border {
   position: absolute;
   left: 0;
