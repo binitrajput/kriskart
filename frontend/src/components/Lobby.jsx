@@ -306,7 +306,7 @@ export default function Lobby({ session, onGoReveal, onDeleted }) {
                 </button>
               </div>
 
-              <div className="dear-santa-note" onClick={() => setShowPrefs(true)}>
+              <div className="dear-santa-note">
                 {myPrefs.favLabels?.length === 0 && !myPrefs.customNeed && !myPrefs.note ? (
                   <div className="dsn-salute">
                     Dear Santa, I want my gift to be delivered at...
