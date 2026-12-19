@@ -20,6 +20,7 @@ export default function Lobby({ session, onGoReveal, onDeleted }) {
   );
   const [showEditGroup, setShowEditGroup] = useState(false);
   const [showDrawModal, setShowDrawModal] = useState(false);
+  const [matchingAnim, setMatchingAnim] = useState(false);
   const [copied, setCopied] = useState(false);
   const [groupMeta, setGroupMeta] = useState(() =>
     loadGroupMeta(session.groupCode, "", session.exchangeTime || "24 Dec, 11:00 AM")
@@ -114,13 +115,19 @@ export default function Lobby({ session, onGoReveal, onDeleted }) {
 
   async function handleDraw() {
     setError("");
+    setShowDrawModal(false);
+    setMatchingAnim(true);
     setBusy(true);
     try {
-      await apiFetch("/draw", { method: "POST", session });
-      setShowDrawModal(false);
+      await Promise.all([
+        apiFetch("/draw", { method: "POST", session }),
+        new Promise((resolve) => setTimeout(resolve, 1900)),
+      ]);
       await loadGroup();
+      setMatchingAnim(false);
       onGoReveal();
     } catch (err) {
+      setMatchingAnim(false);
       setError(err.message);
     } finally {
       setBusy(false);
@@ -585,33 +592,71 @@ export default function Lobby({ session, onGoReveal, onDeleted }) {
         />
       )}
 
-      {/* "Make sure everyone's in!" Confirmation Modal */}
+      {/* Step 1: "Make sure everyone's in!" Confirmation Modal */}
       {showDrawModal && (
-        <div className="modal-backdrop" onClick={() => setShowDrawModal(false)}>
-          <div className="modal-sheet" style={{ textAlign: "center" }} onClick={(e) => e.stopPropagation()}>
-            <div style={{ fontSize: "3rem" }}>🥣✨</div>
-            <h2 style={{ color: "#fef3c7", fontFamily: "Georgia, serif", margin: "6px 0" }}>
+        <div className="draw-backdrop" onClick={() => setShowDrawModal(false)}>
+          <div className="draw-sheet" onClick={(e) => e.stopPropagation()}>
+            <div className="bowl-float-wrap">
+              <img src="/assets/golden-bowl.jpg" alt="Santa's bowl" className="bowl-float-img" />
+            </div>
+            <h2 style={{ color: "#fef3c7", fontFamily: "Georgia, serif", fontSize: "1.6rem", margin: "0 0 8px" }}>
               Make sure everyone&apos;s in!
             </h2>
-            <p style={{ color: "#d1d5db", fontSize: "0.9rem" }}>
-              Once names are drawn, no more members can join. ({activeCount} members joined {group.name})
+            <p style={{ color: "#d1d5db", fontSize: "0.94rem", margin: "0 auto", maxWidth: 280 }}>
+              Once names are drawn, no more members can join
             </p>
+
+            <div className="members-capsule">
+              <span className="mini-avatar-stack">
+                {group.members.filter((m) => m.active).slice(0, 3).map((m, idx) => (
+                  <span
+                    key={m.id}
+                    className="mini-av-item"
+                    style={{ background: ["#991b1b", "#14533c", "#a16207"][idx % 3] }}
+                  >
+                    {m.nickname[0]?.toUpperCase()}
+                  </span>
+                ))}
+              </span>
+              <span>
+                {activeCount} members joined {groupMeta.name || group.name}
+              </span>
+            </div>
+
             <button
               className="btn btn-santa-primary btn-full"
               onClick={handleDraw}
               disabled={busy}
               type="button"
             >
-              {busy ? "Matching Santas..." : "Yes, Match Santas"}
+              Yes, Match Santas
             </button>
             <button
               className="btn-link-gold"
+              style={{ display: "block", margin: "16px auto 0" }}
               onClick={() => setShowDrawModal(false)}
               type="button"
             >
               Not Yet
             </button>
           </div>
+        </div>
+      )}
+
+      {/* Step 2: Matching Santas Loading Overlay */}
+      {matchingAnim && (
+        <div className="matching-overlay">
+          <img src="/assets/golden-bowl.jpg" alt="Matching Santas" className="matching-bowl-img" />
+          <h2 style={{ color: "#fef3c7", fontFamily: "Georgia, serif", fontSize: "1.8rem", margin: "0 0 6px" }}>
+            Matching Santas....
+          </h2>
+          <p style={{ color: "#d1d5db", margin: 0 }}>Finding a Santa for everyone</p>
+          <div className="gold-loader-track">
+            <div className="gold-loader-fill" />
+          </div>
+          <p style={{ color: "#9ca3af", fontSize: "0.86rem" }}>
+            This only takes few seconds
+          </p>
         </div>
       )}
     </div>

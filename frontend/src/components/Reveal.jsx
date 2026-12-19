@@ -2,10 +2,10 @@ import { useEffect, useState } from "react";
 import { apiFetch } from "../api";
 
 /**
- * Animated Reveal screen with Santa's Bowl & Chit Unfold:
- * 1. "Santa's bowl is ready" -> Tap to reveal
- * 2. "Unfolding your chit..." (smooth 1.2s animation)
- * 3. "YOU'RE THE SANTA FOR <Name>" + needs/likes + "Buy gift now"
+ * Animated Reveal flow:
+ * 1. "Santa's bowl is ready" (Santa holding golden bowl illustration) -> Tap to reveal
+ * 2. "Unfolding your chit..." (glowing paper chit animation)
+ * 3. Giftee's name + folded "Dear Santa" preference note card + "Buy gift now"
  */
 export default function Reveal({ session, onBackLobby, onGoShop }) {
   const [data, setData] = useState(null);
@@ -25,7 +25,7 @@ export default function Reveal({ session, onBackLobby, onGoShop }) {
 
   function handleTapReveal() {
     setStage("unfolding");
-    setTimeout(() => setStage("revealed"), 1200);
+    setTimeout(() => setStage("revealed"), 1550);
   }
 
   if (loading) return <div className="card">Preparing Santa&apos;s bowl...</div>;
@@ -44,63 +44,108 @@ export default function Reveal({ session, onBackLobby, onGoShop }) {
 
   if (stage === "bowl") {
     return (
-      <div className="festive-panel reveal-box">
-        <h2 style={{ color: "#fef3c7", marginBottom: 6 }}>Santa&apos;s bowl is ready</h2>
-        <p style={{ color: "#d1fae5", marginBottom: 18 }}>
-          Tap to draw the name of the person you&apos;ll be gifting
-        </p>
-        <div className="bowl-graphic">🥣✨</div>
-        <button className="btn btn-red btn-full" onClick={handleTapReveal} type="button">
-          Tap to reveal
-        </button>
+      <div className="santa-bowl-scene fade-in-up">
+        <img
+          src="/assets/santa-holding-bowl.jpg"
+          alt="Santa holding bowl of folded chits"
+          className="santa-bowl-bg"
+        />
+        <div className="santa-bowl-scrim-top">
+          <h2 style={{ color: "#fef3c7", fontFamily: "Georgia, serif", fontSize: "1.8rem", margin: "0 0 8px" }}>
+            Santa&apos;s bowl is ready
+          </h2>
+          <p style={{ color: "#e5e7eb", margin: "0 auto", maxWidth: 280, fontSize: "0.95rem" }}>
+            Tap to draw the name of the person you&apos;ll be gifting
+          </p>
+        </div>
+        <div className="santa-bowl-scrim-bot">
+          <button className="btn btn-santa-primary btn-full" onClick={handleTapReveal} type="button">
+            Tap to reveal
+          </button>
+        </div>
       </div>
     );
   }
 
   if (stage === "unfolding") {
     return (
-      <div className="festive-panel reveal-box">
-        <h2 style={{ color: "#fef3c7" }}>Unfolding your chit...</h2>
-        <div className="chit-unfold">📜</div>
-        <p style={{ color: "#a7f3d0" }}>Keeping everyone else&apos;s match secret 🔒</p>
+      <div className="chit-stage">
+        <h2 style={{ color: "#fef3c7", fontFamily: "Georgia, serif", fontSize: "1.7rem", margin: 0 }}>
+          Unfolding your chit...
+        </h2>
+        <div className="chit-paper-glow" aria-hidden="true" />
+        <p style={{ color: "#a7f3d0", fontSize: "0.9rem" }}>
+          Keeping everyone else&apos;s match secret 🔒
+        </p>
       </div>
     );
   }
 
+  const needsList = receiver.needs || [];
+  const likesList = receiver.likes || [];
+
   return (
-    <div className="candy-card reveal-box fade-in-up">
+    <div className="hub-wrap fade-in-up" style={{ paddingBottom: 24, textAlign: "center" }}>
       {changed && (
         <div className="alert-info">
           🔄 Your assignment was updated after a member dropped out — everyone else&apos;s secret stayed untouched!
         </div>
       )}
 
-      <div className="muted">YOU&apos;RE THE SANTA FOR</div>
+      <div style={{ fontSize: "0.78rem", letterSpacing: 1.4, color: "#fde68a", fontWeight: 700 }}>
+        YOU&apos;RE THE SANTA FOR
+      </div>
       <div className="ornament-big">{receiver.nickname[0]?.toUpperCase()}</div>
-      <div className="reveal-name">{receiver.nickname}</div>
-      <div className="muted">📍 Delivering to {receiver.city} (exact address hidden)</div>
-
-      <div style={{ margin: "14px 0" }}>
-        <strong>Your Gift Budget:</strong> ₹{yourBudget}
+      <div
+        style={{
+          fontFamily: "Georgia, serif",
+          fontSize: "2rem",
+          fontWeight: 800,
+          color: "#fef3c7",
+          margin: "4px 0 14px",
+        }}
+      >
+        {receiver.nickname}
       </div>
 
-      <div className="pill-row" style={{ justifyContent: "center" }}>
-        {(receiver.needs || []).map((n, i) => (
-          <span className="tag tag-ok" key={`n-${i}`}>Need: {n}</span>
-        ))}
-        {(receiver.likes || []).map((l, i) => (
-          <span className="tag tag-wait" key={`l-${i}`}>Likes: {l}</span>
-        ))}
+      {/* Giftee's curled paper preference card */}
+      <div className="dear-santa-note" style={{ textAlign: "left", maxWidth: 420, margin: "0 auto 18px" }}>
+        <div className="dsn-salute">Dear Santa,</div>
+        {needsList.length > 0 && (
+          <div className="dsn-line">
+            I&apos;d love something like{" "}
+            <span className="dsn-highlight">{needsList.join(", ")}.</span>
+          </div>
+        )}
+        {likesList.length > 0 && (
+          <div className="dsn-line">Likes: {likesList.join(", ")}</div>
+        )}
+        {needsList.length === 0 && likesList.length === 0 && (
+          <div className="dsn-line">Here&apos;s a clue — the choice is up to you!</div>
+        )}
+        <div className="dsn-divider" />
+        <div className="dsn-addr">
+          <span>📍</span>
+          <span>Delivering to {receiver.nickname}, {receiver.city} (exact address hidden 🔒)</span>
+        </div>
+        <div className="dsn-curl" aria-hidden="true" />
       </div>
 
-      <div style={{ display: "flex", gap: 10, justifyContent: "center", marginTop: 18, flexWrap: "wrap" }}>
-        <button className="btn btn-green" onClick={onBackLobby} type="button">
-          ← Back to Lobby
-        </button>
-        <button className="btn btn-red" onClick={onGoShop} type="button">
-          🛍️ Buy gift now
-        </button>
+      <div style={{ color: "#d1fae5", marginBottom: 16, fontSize: "0.95rem" }}>
+        Your Gift Budget: <strong style={{ color: "#fde68a" }}>₹{yourBudget}</strong>
       </div>
+
+      <button className="btn btn-santa-primary btn-full" onClick={onGoShop} type="button">
+        Buy gift now
+      </button>
+      <button
+        className="btn-link-gold"
+        style={{ display: "block", margin: "14px auto 0" }}
+        onClick={onBackLobby}
+        type="button"
+      >
+        ← Back to Lobby
+      </button>
     </div>
   );
 }
