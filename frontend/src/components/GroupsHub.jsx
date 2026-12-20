@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Icon } from "@iconify/react";
 import { apiFetch, getSavedSessions, hasRevealed } from "../api";
+import { shareGroupInvite } from "../inviteCard";
 import CeilingSignboard from "./CeilingSignboard";
 import { ParchmentDivider } from "./SantaSignboard";
 
@@ -40,16 +41,7 @@ export default function GroupsHub({ onOpenGroup, onCreateNew, onBackStore }) {
   }, []);
 
   function handleInvite(code, name) {
-    const shareUrl = `${window.location.origin}/#/home?join=${code}`;
-    const title = `KrisKart Secret Santa — ${name}`;
-    const text = `Hey, you're invited to play Secret Santa in "${name}" on KrisKart!\nTap to join directly: ${shareUrl}`;
-    if (navigator.share) {
-      navigator.share({ title, text, url: shareUrl }).catch(() => {
-        navigator.clipboard?.writeText(text).catch(() => {});
-      });
-    } else {
-      navigator.clipboard?.writeText(text).catch(() => {});
-    }
+    shareGroupInvite(code, name);
     setCopiedCode(code);
     setTimeout(() => setCopiedCode(""), 2200);
   }

@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Icon } from "@iconify/react";
 import { Lottie } from "lottie-react";
 import { apiFetch, hasRevealed, removeSavedGroup } from "../api";
+import { shareGroupInvite } from "../inviteCard";
 import EditGroupSheet, { loadGroupMeta } from "./EditGroupSheet";
 import PreferencesSheet, { loadMyPrefsPreview } from "./PreferencesSheet";
 import CeilingSignboard from "./CeilingSignboard";
@@ -82,16 +83,7 @@ export default function Lobby({ session, onGoReveal, onGoShop, onBackHub, onDele
   }, [session.memberId, session.groupCode]);
 
   function handleCopyInvite() {
-    const shareUrl = `${window.location.origin}/#/home?join=${group?.groupCode}`;
-    const title = `KrisKart Secret Santa — ${group?.name}`;
-    const text = `Hey, you're invited to play Secret Santa in "${group?.name}" on KrisKart!\nTap to join directly: ${shareUrl}`;
-    if (navigator.share) {
-      navigator.share({ title, text, url: shareUrl }).catch(() => {
-        navigator.clipboard?.writeText(text).catch(() => {});
-      });
-    } else {
-      navigator.clipboard?.writeText(text).catch(() => {});
-    }
+    shareGroupInvite(group?.groupCode, group?.name);
     setCopied(true);
     setTimeout(() => setCopied(false), 2200);
   }
