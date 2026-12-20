@@ -854,7 +854,13 @@ select {
   color: #fef3c7;
   font-size: 1.1rem;
   font-weight: 800;
+  line-height: 1;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
+  flex-shrink: 0;
 }
 
 .santa-title-ornate {
