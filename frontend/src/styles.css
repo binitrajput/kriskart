@@ -4539,6 +4539,7 @@ select {
   width: min(290px, 52vw);
   aspect-ratio: 1024 / 184;
   margin: 0 auto;
+  transform: translateX(-14px);
   background-image: url("/assets/festive-titles.png");
   background-repeat: no-repeat;
   background-size: 100% auto;
@@ -4549,17 +4550,18 @@ select {
 @media (min-width: 768px) {
   .fb-almost-xmas-img {
     width: min(410px, 46vw);
+    transform: translateX(-22px);
   }
 }
 
 .santa-wordmark-img {
   width: 178px;
   aspect-ratio: 1024 / 158;
-  margin-bottom: 4px;
+  margin: 0 0 4px -10px;
   background-image: url("/assets/festive-titles.png");
   background-repeat: no-repeat;
   background-size: 100% auto;
-  background-position: center top;
+  background-position: left top;
   filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.42));
 }
 
