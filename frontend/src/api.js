@@ -3,7 +3,9 @@
  * Reads VITE_API_URL from frontend/.env and stores active + saved sessions in localStorage.
  */
 
-const API_URL = (import.meta.env.VITE_API_URL || "").replace(/\/$/, "");
+const API_URL = (
+  import.meta.env.VITE_API_URL || "https://ugzat1sbqc.execute-api.ap-south-1.amazonaws.com"
+).replace(/\/$/, "");
 const ACTIVE_KEY = "kriskart_session";
 const SAVED_KEY = "kriskart_sessions";
 
