@@ -178,7 +178,7 @@ export default function Storefront({ session, onPlaySanta, onOpenSantaShop }) {
               </div>
             </div>
             <button className="btn btn-red" onClick={onPlaySanta} type="button">
-              {session ? "Open Group →" : "Play Now →"}
+              Play
             </button>
           </div>
         </div>
