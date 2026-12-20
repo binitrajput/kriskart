@@ -1,10 +1,13 @@
 import { useEffect, useRef } from "react";
 
+const LEDGE_SELECTOR =
+  ".candy-card, .santa-assigned-card, .lobby-dark-section, .dear-santa-note, .envelope-card, .festive-panel";
+
 /**
- * Lightweight 60fps HTML5 Canvas snowfall:
- * - Soft snowflakes fall gently under gravity with subtle horizontal drift
- * - Accumulates softly along the bottom edge of the screen
- * - Moving the cursor pushes nearby flakes & melts accumulated snow underneath
+ * Lightweight 60fps HTML5 Canvas snowfall with card collision:
+ * - Snowflakes fall gently under gravity with subtle horizontal drift
+ * - Snow never passes through cards/divs — it lands & accumulates softly on top ledges
+ * - Moving the cursor scatters falling flakes and melts accumulated snow underneath
  */
 export default function SnowfallCanvas() {
   const canvasRef = useRef(null);
@@ -22,30 +25,62 @@ export default function SnowfallCanvas() {
     let height = (canvas.height = window.innerHeight);
 
     const BUCKET = 6;
-    const MAX_PILE = 28;
-    let pile = new Float32Array(Math.ceil(width / BUCKET) + 1);
+    const MAX_FLOOR_PILE = 24;
+    const MAX_LEDGE_PILE = 10;
+    let floorPile = new Float32Array(Math.ceil(width / BUCKET) + 1);
+    let ledges = []; // { el, left, right, top, bottom, pile: Float32Array }
+    const pileByEl = new WeakMap();
 
-    const FLAKE_COUNT = Math.min(95, Math.max(45, Math.floor(width / 16)));
+    function scanLedges() {
+      const nodes = document.querySelectorAll(LEDGE_SELECTOR);
+      const next = [];
+      for (const el of nodes) {
+        const r = el.getBoundingClientRect();
+        if (r.width < 40 || r.height < 24 || r.bottom < 0 || r.top > height) continue;
+        const count = Math.max(2, Math.ceil(r.width / BUCKET) + 1);
+        let p = pileByEl.get(el);
+        if (!p || p.length !== count) {
+          p = new Float32Array(count);
+          pileByEl.set(el, p);
+        }
+        next.push({ el, left: r.left, right: r.right, top: r.top, bottom: r.bottom, pile: p });
+      }
+      ledges = next;
+    }
+
+    const FLAKE_COUNT = Math.min(100, Math.max(50, Math.floor(width / 15)));
     const flakes = Array.from({ length: FLAKE_COUNT }, () => makeFlake(width, height, true));
-
     const mouse = { x: -999, y: -999, active: false };
 
     function makeFlake(w, h, randomY = false) {
       return {
         x: Math.random() * w,
-        y: randomY ? Math.random() * h : -10 - Math.random() * 60,
-        r: 1.2 + Math.random() * 2.6,
-        vy: 0.45 + Math.random() * 1.15,
+        y: randomY ? Math.random() * (h * 0.45) : -10 - Math.random() * 60,
+        r: 1.2 + Math.random() * 2.5,
+        vy: 0.45 + Math.random() * 1.1,
         vx: (Math.random() - 0.5) * 0.45,
         phase: Math.random() * Math.PI * 2,
-        opacity: 0.4 + Math.random() * 0.5,
+        opacity: 0.42 + Math.random() * 0.48,
       };
     }
 
     function handleResize() {
       width = canvas.width = window.innerWidth;
       height = canvas.height = window.innerHeight;
-      pile = new Float32Array(Math.ceil(width / BUCKET) + 1);
+      floorPile = new Float32Array(Math.ceil(width / BUCKET) + 1);
+      scanLedges();
+    }
+
+    function meltPile(arr, startX, mouseX, radius, strength) {
+      const startIdx = Math.max(0, Math.floor((mouseX - startX - radius) / BUCKET));
+      const endIdx = Math.min(arr.length - 1, Math.ceil((mouseX - startX + radius) / BUCKET));
+      for (let i = startIdx; i <= endIdx; i++) {
+        const bx = startX + i * BUCKET;
+        const dist = Math.abs(bx - mouseX);
+        if (dist < radius) {
+          arr[i] = Math.max(0, arr[i] - strength * (1 - dist / radius));
+        }
+      }
     }
 
     function handlePointerMove(e) {
@@ -53,18 +88,17 @@ export default function SnowfallCanvas() {
       mouse.y = e.clientY;
       mouse.active = true;
 
-      // Melt accumulated snow near the cursor
-      if (mouse.y > height - MAX_PILE - 56) {
-        const radius = 52;
-        const startIdx = Math.max(0, Math.floor((mouse.x - radius) / BUCKET));
-        const endIdx = Math.min(pile.length - 1, Math.ceil((mouse.x + radius) / BUCKET));
-        for (let i = startIdx; i <= endIdx; i++) {
-          const bx = i * BUCKET;
-          const dist = Math.abs(bx - mouse.x);
-          if (dist < radius) {
-            const factor = 1 - dist / radius;
-            pile[i] = Math.max(0, pile[i] - 3.6 * factor);
-          }
+      if (mouse.y > height - MAX_FLOOR_PILE - 52) {
+        meltPile(floorPile, 0, mouse.x, 54, 3.6);
+      }
+      for (const l of ledges) {
+        if (
+          mouse.x >= l.left - 36 &&
+          mouse.x <= l.right + 36 &&
+          mouse.y >= l.top - 40 &&
+          mouse.y <= l.top + 32
+        ) {
+          meltPile(l.pile, l.left, mouse.x, 42, 2.8);
         }
       }
     }
@@ -75,7 +109,48 @@ export default function SnowfallCanvas() {
       mouse.y = -999;
     }
 
+    function drawSnowBank(arr, startX, baseY, maxH) {
+      let hasAny = false;
+      for (let i = 0; i < arr.length; i++) {
+        if (arr[i] > 0.25) {
+          hasAny = true;
+          break;
+        }
+      }
+      if (!hasAny) return;
+
+      ctx.beginPath();
+      ctx.moveTo(startX, baseY);
+      for (let i = 0; i < arr.length; i++) {
+        const x = startX + i * BUCKET;
+        const y = baseY - arr[i];
+        if (i === 0) ctx.lineTo(x, y);
+        else {
+          const prevX = startX + (i - 1) * BUCKET;
+          const prevY = baseY - arr[i - 1];
+          ctx.quadraticCurveTo(prevX, prevY, (prevX + x) / 2, (prevY + y) / 2);
+        }
+      }
+      ctx.lineTo(startX + (arr.length - 1) * BUCKET, baseY);
+      ctx.closePath();
+
+      const grad = ctx.createLinearGradient(0, baseY - maxH, 0, baseY);
+      grad.addColorStop(0, "rgba(255, 252, 245, 0.92)");
+      grad.addColorStop(1, "rgba(226, 238, 245, 0.72)");
+      ctx.fillStyle = grad;
+      ctx.fill();
+    }
+
+    function deposit(arr, idx, maxH, amount) {
+      arr[idx] = Math.min(maxH, arr[idx] + amount);
+      if (idx > 0) arr[idx - 1] = Math.min(maxH, arr[idx - 1] + amount * 0.45);
+      if (idx < arr.length - 1) arr[idx + 1] = Math.min(maxH, arr[idx + 1] + amount * 0.45);
+    }
+
+    scanLedges();
+    const scanTimer = setInterval(scanLedges, 280);
     window.addEventListener("resize", handleResize);
+    window.addEventListener("scroll", scanLedges, { passive: true });
     window.addEventListener("pointermove", handlePointerMove, { passive: true });
     window.addEventListener("pointerleave", handlePointerLeave);
 
@@ -89,14 +164,13 @@ export default function SnowfallCanvas() {
 
       ctx.clearRect(0, 0, width, height);
 
-      // Update & draw falling flakes
       for (let i = 0; i < flakes.length; i++) {
         const f = flakes[i];
+        const prevY = f.y;
         f.phase += 0.015;
         f.x += f.vx + Math.sin(f.phase) * 0.25;
         f.y += f.vy;
 
-        // Gentle cursor scatter for falling snow
         if (mouse.active) {
           const dx = f.x - mouse.x;
           const dy = f.y - mouse.y;
@@ -112,19 +186,37 @@ export default function SnowfallCanvas() {
         if (f.x < -10) f.x = width + 10;
         if (f.x > width + 10) f.x = -10;
 
-        const bIdx = Math.min(pile.length - 1, Math.max(0, Math.floor(f.x / BUCKET)));
-        const groundY = height - pile[bIdx];
+        // Check collision with card top ledges
+        let landed = false;
+        let insideCard = false;
+        for (let j = 0; j < ledges.length; j++) {
+          const l = ledges[j];
+          if (f.x >= l.left + 4 && f.x <= l.right - 4) {
+            const li = Math.min(l.pile.length - 1, Math.max(0, Math.floor((f.x - l.left) / BUCKET)));
+            const surfaceY = l.top - l.pile[li];
+            if (prevY <= l.top + 3 && f.y >= surfaceY) {
+              deposit(l.pile, li, MAX_LEDGE_PILE, f.r * 0.26);
+              flakes[i] = makeFlake(width, height, false);
+              landed = true;
+              break;
+            }
+            if (f.y > l.top && f.y < l.bottom) {
+              insideCard = true;
+            }
+          }
+        }
+        if (landed) continue;
 
-        if (f.y >= groundY) {
-          // Deposit snow into the bottom bank (smoothed to neighbors)
-          const add = f.r * 0.32;
-          pile[bIdx] = Math.min(MAX_PILE, pile[bIdx] + add);
-          if (bIdx > 0) pile[bIdx - 1] = Math.min(MAX_PILE, pile[bIdx - 1] + add * 0.45);
-          if (bIdx < pile.length - 1) pile[bIdx + 1] = Math.min(MAX_PILE, pile[bIdx + 1] + add * 0.45);
-
+        // Floor collision
+        const bIdx = Math.min(floorPile.length - 1, Math.max(0, Math.floor(f.x / BUCKET)));
+        if (f.y >= height - floorPile[bIdx]) {
+          deposit(floorPile, bIdx, MAX_FLOOR_PILE, f.r * 0.3);
           flakes[i] = makeFlake(width, height, false);
           continue;
         }
+
+        // Skip drawing snowflakes over card interiors so text stays 100% clean
+        if (insideCard) continue;
 
         ctx.beginPath();
         ctx.fillStyle = `rgba(255, 250, 240, ${f.opacity})`;
@@ -132,27 +224,13 @@ export default function SnowfallCanvas() {
         ctx.fill();
       }
 
-      // Draw smooth accumulated snow bank at the bottom
-      ctx.beginPath();
-      ctx.moveTo(0, height);
-      for (let i = 0; i < pile.length; i++) {
-        const x = i * BUCKET;
-        const y = height - pile[i];
-        if (i === 0) ctx.lineTo(x, y);
-        else {
-          const prevX = (i - 1) * BUCKET;
-          const prevY = height - pile[i - 1];
-          ctx.quadraticCurveTo(prevX, prevY, (prevX + x) / 2, (prevY + y) / 2);
-        }
+      // Draw accumulated snow on top of each card ledge
+      for (const l of ledges) {
+        drawSnowBank(l.pile, l.left, l.top + 2, MAX_LEDGE_PILE);
       }
-      ctx.lineTo(width, height);
-      ctx.closePath();
 
-      const grad = ctx.createLinearGradient(0, height - MAX_PILE, 0, height);
-      grad.addColorStop(0, "rgba(255, 252, 245, 0.9)");
-      grad.addColorStop(1, "rgba(226, 238, 245, 0.78)");
-      ctx.fillStyle = grad;
-      ctx.fill();
+      // Draw bottom floor snow bank
+      drawSnowBank(floorPile, 0, height, MAX_FLOOR_PILE);
 
       rafId = requestAnimationFrame(tick);
     }
@@ -161,7 +239,9 @@ export default function SnowfallCanvas() {
 
     return () => {
       cancelAnimationFrame(rafId);
+      clearInterval(scanTimer);
       window.removeEventListener("resize", handleResize);
+      window.removeEventListener("scroll", scanLedges);
       window.removeEventListener("pointermove", handlePointerMove);
       window.removeEventListener("pointerleave", handlePointerLeave);
     };
