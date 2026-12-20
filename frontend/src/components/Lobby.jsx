@@ -361,6 +361,7 @@ export default function Lobby({ session, onGoReveal, onGoShop, onBackHub, onDele
                 src="/assets/sparkles.json"
                 loop
                 autoplay
+                speed={0.45}
                 style={{ width: "100%", height: "100%" }}
               />
             </div>
