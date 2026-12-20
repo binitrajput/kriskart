@@ -414,8 +414,7 @@ export default function Lobby({ session, onGoReveal, onGoShop, onBackHub, onDele
       </div>
 
       {/* Your Preferences: Envelope OR 3-state folded "Dear Santa" note */}
-      {(group.status === "open" || myPrefs) && (
-        <div style={{ marginBottom: 18 }}>
+      <div style={{ marginBottom: 18 }}>
           {myPrefs ? (
             <div>
               <div className="prefs-note-header">
@@ -425,15 +424,14 @@ export default function Lobby({ session, onGoReveal, onGoShop, onBackHub, onDele
                     To help your Santa pick the perfect gift
                   </div>
                 </div>
-                {group.status === "open" && (
-                  <button
-                    type="button"
-                    className="btn btn-outline"
-                    onClick={() => setShowPrefs(true)}
-                  >
-                    ✎ Edit
-                  </button>
-                )}
+                <button
+                  type="button"
+                  className="btn btn-outline"
+                  onClick={() => setShowPrefs(true)}
+                  style={{ display: "inline-flex", alignItems: "center", gap: 6 }}
+                >
+                  <Icon icon="lucide:pencil" width="14" /> Edit
+                </button>
               </div>
 
               <div className="dear-santa-note">
@@ -499,7 +497,6 @@ export default function Lobby({ session, onGoReveal, onGoShop, onBackHub, onDele
             />
           )}
         </div>
-      )}
 
       {/* Organizer Controls */}
       {isOrganizer && group.status === "open" && (
