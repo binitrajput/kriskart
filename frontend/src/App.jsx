@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { clearSession, getSavedSessions, getSession, hasRevealed, saveSession } from "./api";
 import Checkout from "./components/Checkout";
 import GroupsHub from "./components/GroupsHub";
@@ -121,22 +122,24 @@ export default function App() {
     <div className={isSantaGameScreen ? "santa-game-bg-shell" : ""}>
       {isSantaGameScreen && <div className="santa-game-bg-layer" aria-hidden="true" />}
       {isSantaGameScreen && <SnowfallCanvas />}
-      {session && switchableMembers.length > 1 && screen !== "store" && (
-        <div className="floating-switcher">
-          <select
-            value={session.memberId}
-            onChange={(e) => handleSwitchMember(e.target.value)}
-            className="member-switcher"
-            title="Switch saved member"
-          >
-            {switchableMembers.map((m) => (
-              <option key={m.id} value={m.id}>
-                View as: {m.nickname} {m.isOrganizer ? "(Admin)" : ""}
-              </option>
-            ))}
-          </select>
-        </div>
-      )}
+      {session && switchableMembers.length > 1 && screen !== "store" &&
+        createPortal(
+          <div className="floating-switcher">
+            <select
+              value={session.memberId}
+              onChange={(e) => handleSwitchMember(e.target.value)}
+              className="member-switcher"
+              title="Switch saved member"
+            >
+              {switchableMembers.map((m) => (
+                <option key={m.id} value={m.id}>
+                  View as: {m.nickname} {m.isOrganizer ? "(Admin)" : ""}
+                </option>
+              ))}
+            </select>
+          </div>,
+          document.body
+        )}
 
       <main
         className={`container${
