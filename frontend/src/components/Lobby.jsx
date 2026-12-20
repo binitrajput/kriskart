@@ -4,6 +4,7 @@ import { Lottie } from "lottie-react";
 import { apiFetch, hasRevealed, removeSavedGroup } from "../api";
 import EditGroupSheet, { loadGroupMeta } from "./EditGroupSheet";
 import PreferencesSheet, { loadMyPrefsPreview } from "./PreferencesSheet";
+import CeilingSignboard from "./CeilingSignboard";
 import { ParchmentDivider } from "./SantaSignboard";
 
 /**
@@ -209,6 +210,9 @@ export default function Lobby({ session, onGoReveal, onGoShop, onBackHub, onDele
 
   return (
     <div className="hub-wrap lobby-desktop-wrap" style={{ paddingBottom: 24 }}>
+      <div className="csb-page-top">
+        <CeilingSignboard compact />
+      </div>
       <div className="santa-entry-top" style={{ marginBottom: 12 }}>
         <button className="circle-back" onClick={onBackHub} type="button" title="Back to My Groups">
           ←
