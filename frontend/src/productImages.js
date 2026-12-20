@@ -1,6 +1,13 @@
 /**
- * Maps product categories to studio product images in /public/products/.
+ * Maps specific product IDs first, then categories, to studio images in /public/products/.
  */
+const PRODUCT_IMAGE = {
+  p21: "/products/bhagavad-gita.jpg",
+  p22: "/products/tulsi-mala.jpg",
+  p23: "/products/bead-bag.jpg",
+  p24: "/products/tilak-set.jpg",
+};
+
 const CATEGORY_IMAGE = {
   "winter-jacket": "/products/winter-jacket.jpg",
   thermals: "/products/winter-knit.jpg",
@@ -16,6 +23,7 @@ const CATEGORY_IMAGE = {
   snacks: "/products/snacks.jpg",
 };
 
-export function getProductImage(category) {
+export function getProductImage(category, productId) {
+  if (productId && PRODUCT_IMAGE[productId]) return PRODUCT_IMAGE[productId];
   return CATEGORY_IMAGE[category] || "/products/snacks.jpg";
 }

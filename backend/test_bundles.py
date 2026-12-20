@@ -7,21 +7,24 @@ from catalog import CATEGORIES, PRODUCTS, get_product, map_need_to_category
 
 
 class CatalogTests(unittest.TestCase):
-    def test_catalog_has_20_products_and_all_categories(self):
-        self.assertEqual(len(PRODUCTS), 20)
+    def test_catalog_has_24_products_and_all_categories(self):
+        self.assertEqual(len(PRODUCTS), 24)
         ids = [p["id"] for p in PRODUCTS]
-        self.assertEqual(len(set(ids)), 20)
+        self.assertEqual(len(set(ids)), 24)
 
         present_cats = {p["category"] for p in PRODUCTS}
         self.assertEqual(present_cats, set(CATEGORIES))
 
         for p in PRODUCTS:
             self.assertTrue({"id", "name", "price", "category", "tags", "emoji"} <= p.keys())
-            self.assertGreaterEqual(p["price"], 300)
+            self.assertGreaterEqual(p["price"], 249)
             self.assertLessEqual(p["price"], 2500)
 
     def test_common_need_words_map_to_categories(self):
-        common_words = ["jacket", "speaker", "bat", "gloves", "book", "diary", "candle", "mug"]
+        common_words = [
+            "jacket", "speaker", "bat", "gloves", "book", "diary",
+            "candle", "mug", "bhagavad gita", "tulsi", "bead bag",
+        ]
         for word in common_words:
             cat = map_need_to_category(word)
             self.assertIn(cat, CATEGORIES, f"Failed for {word}")

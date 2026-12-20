@@ -219,7 +219,7 @@ export default function Storefront({ session, onPlaySanta, onOpenSantaShop }) {
             return (
               <div className="store-card" key={p.id}>
                 <div className="store-img-wrap">
-                  <img src={getProductImage(p.category)} alt={p.name} className="store-img" />
+                  <img src={getProductImage(p.category, p.id)} alt={p.name} className="store-img" />
                 </div>
                 <div className="store-card-body">
                   <div className="store-cat">{p.category}</div>
@@ -305,7 +305,7 @@ export default function Storefront({ session, onPlaySanta, onOpenSantaShop }) {
                       <div className="chk-item-row" key={id}>
                         <div className="chk-item-img-wrap">
                           <img
-                            src={getProductImage(p.category)}
+                            src={getProductImage(p.category, p.id)}
                             alt={p.name}
                             className="chk-item-img"
                           />

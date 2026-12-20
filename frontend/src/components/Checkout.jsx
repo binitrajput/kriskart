@@ -174,7 +174,7 @@ export default function Checkout({ session, checkoutData, onBackShop, onBackLobb
                   <div className="chk-item-row" key={productId}>
                     <div className="chk-item-img-wrap">
                       <img
-                        src={getProductImage(p.category)}
+                        src={getProductImage(p.category, productId)}
                         alt={p.name}
                         className="chk-item-img"
                       />

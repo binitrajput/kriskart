@@ -1,6 +1,6 @@
 """Hardcoded winter-themed product catalog for KrisKart.
 
-20 products across 12 categories, priced Rs 299 to Rs 2,499 so bundles
+24 products across 12 categories, priced Rs 249 to Rs 2,499 so bundles
 exist for every budget from Rs 500 to Rs 10,000.
 """
 
@@ -55,6 +55,15 @@ NEED_TO_CATEGORY = {
     "diya": "spiritual",
     "incense": "spiritual",
     "spiritual": "spiritual",
+    "tulsi": "spiritual",
+    "mala": "spiritual",
+    "beads": "spiritual",
+    "bead bag": "spiritual",
+    "japa": "spiritual",
+    "gomukhi": "spiritual",
+    "tilak": "spiritual",
+    "bhagavad gita": "books",
+    "gita": "books",
     "mug": "kitchen",
     "cup": "kitchen",
     "bottle": "kitchen",
@@ -236,6 +245,38 @@ PRODUCTS = [
         "category": "snacks",
         "tags": ["food", "coffee", "cozy", "festive"],
         "emoji": "🍪",
+    },
+    {
+        "id": "p21",
+        "name": "Bhagavad Gita As It Is (Hardcover Edition)",
+        "price": 350,
+        "category": "books",
+        "tags": ["spiritual", "bhagavad gita", "reading", "meditation", "devotional"],
+        "emoji": "📖",
+    },
+    {
+        "id": "p22",
+        "name": "Handcrafted Tulsi Japa Mala (108 Beads)",
+        "price": 299,
+        "category": "spiritual",
+        "tags": ["spiritual", "tulsi", "beads", "meditation", "devotional"],
+        "emoji": "📿",
+    },
+    {
+        "id": "p23",
+        "name": "Saffron Cotton Gomukhi Japa Bead Bag",
+        "price": 249,
+        "category": "spiritual",
+        "tags": ["spiritual", "bead bag", "japa", "meditation", "devotional"],
+        "emoji": "👜",
+    },
+    {
+        "id": "p24",
+        "name": "Copper Tilak & Tulsi Kanthi Gift Set",
+        "price": 499,
+        "category": "spiritual",
+        "tags": ["spiritual", "tulsi", "tilak", "meditation", "devotional", "festive"],
+        "emoji": "🙏",
     },
 ]
 

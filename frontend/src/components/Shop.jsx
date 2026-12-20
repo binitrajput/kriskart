@@ -246,7 +246,7 @@ export default function Shop({ session, onBackReveal, onGoCheckout }) {
                         <div className="ssg-combo-thumb-group" key={it.id}>
                           {i > 0 && <span className="ssg-combo-plus">+</span>}
                           <div className="ssg-combo-thumb">
-                            <img src={getProductImage(cat)} alt={it.name} />
+                            <img src={getProductImage(cat, it.id)} alt={it.name} />
                           </div>
                         </div>
                       );
@@ -260,7 +260,7 @@ export default function Shop({ session, onBackReveal, onGoCheckout }) {
                       return (
                         <div className="ssg-combo-row" key={it.id}>
                           <img
-                            src={getProductImage(cat)}
+                            src={getProductImage(cat, it.id)}
                             alt={it.name}
                             className="ssg-combo-mini-img"
                           />
@@ -367,7 +367,7 @@ function RailGiftCard({ product, qty, busy, compact, onAdd, onDelta }) {
     <div className={`ssg-card${compact ? " ssg-card-compact" : ""}`}>
       <div className="ssg-card-img-wrap">
         <img
-          src={getProductImage(product.category)}
+          src={getProductImage(product.category, product.id)}
           alt={product.name}
           className="ssg-card-img"
         />
