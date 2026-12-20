@@ -4670,12 +4670,21 @@ select {
   display: block;
 }
 
+.hub-header-bar {
+  position: relative;
+}
+
 .hub-header-label {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
   font-family: Georgia, serif;
-  font-size: 1.05rem;
+  font-size: 1.08rem;
   font-weight: 700;
   color: #fde68a;
   letter-spacing: 0.6px;
+  white-space: nowrap;
+  pointer-events: none;
 }
 
 @media (max-width: 600px) {
