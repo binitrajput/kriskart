@@ -87,6 +87,14 @@ NEED_TO_CATEGORY = {
 
 PRODUCTS = [
     {
+        "id": "p21",
+        "name": "Bhagavad Gita As It Is (Hardcover Edition)",
+        "price": 350,
+        "category": "books",
+        "tags": ["spiritual", "bhagavad gita", "reading", "meditation", "devotional"],
+        "emoji": "📖",
+    },
+    {
         "id": "p01",
         "name": "Arctic Puff Winter Jacket",
         "price": 1499,
@@ -245,14 +253,6 @@ PRODUCTS = [
         "category": "snacks",
         "tags": ["food", "coffee", "cozy", "festive"],
         "emoji": "🍪",
-    },
-    {
-        "id": "p21",
-        "name": "Bhagavad Gita As It Is (Hardcover Edition)",
-        "price": 350,
-        "category": "books",
-        "tags": ["spiritual", "bhagavad gita", "reading", "meditation", "devotional"],
-        "emoji": "📖",
     },
     {
         "id": "p22",
