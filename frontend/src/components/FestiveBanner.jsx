@@ -28,8 +28,11 @@ export default function FestiveBanner() {
       </div>
 
       <div className="fb-scene-title fb-scene-title-static">
-        <div className="fb-title-sub">IT&apos;S ALMOST</div>
-        <div className="fb-title-main">CHRISTMAS</div>
+        <div
+          className="fb-almost-xmas-img"
+          role="img"
+          aria-label="It's almost Christmas"
+        />
       </div>
 
       <div className="fb-scene-tree" aria-hidden="true">

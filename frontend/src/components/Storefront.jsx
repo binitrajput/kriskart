@@ -169,8 +169,12 @@ export default function Storefront({ session, onPlaySanta, onOpenSantaShop }) {
 
           <div className="santa-play-banner">
             <div>
-              <div className="santa-script">Secret Santa</div>
-              <div style={{ fontWeight: 800, fontSize: "1.08rem", color: "#fff" }}>
+              <div
+                className="santa-wordmark-img"
+                role="img"
+                aria-label="Secret Santa"
+              />
+              <div style={{ fontWeight: 800, fontSize: "1.02rem", color: "#fff" }}>
                 Let&apos;s play Secret Santa
               </div>
               <div style={{ fontSize: "0.82rem", color: "#d1fae5", marginTop: 2 }}>

@@ -4534,6 +4534,41 @@ select {
   );
 }
 
+/* ===== Golden Festive Titles Sprite Slices (1024x341, single download) ===== */
+.fb-almost-xmas-img {
+  width: min(290px, 52vw);
+  aspect-ratio: 1024 / 184;
+  margin: 0 auto;
+  background-image: url("/assets/festive-titles.png");
+  background-repeat: no-repeat;
+  background-size: 100% auto;
+  background-position: center bottom;
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.45));
+}
+
+@media (min-width: 768px) {
+  .fb-almost-xmas-img {
+    width: min(410px, 46vw);
+  }
+}
+
+.santa-wordmark-img {
+  width: 178px;
+  aspect-ratio: 1024 / 158;
+  margin-bottom: 4px;
+  background-image: url("/assets/festive-titles.png");
+  background-repeat: no-repeat;
+  background-size: 100% auto;
+  background-position: center top;
+  filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.42));
+}
+
+@media (min-width: 1024px) {
+  .santa-wordmark-img {
+    width: 220px;
+  }
+}
+
 /* ===== Cinematic Ceiling Signboard & Spotlight ===== */
 .csb-page-top {
   margin-top: -18px;
