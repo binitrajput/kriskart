@@ -36,14 +36,35 @@ export default function SnowfallCanvas() {
       const next = [];
       for (const el of nodes) {
         const r = el.getBoundingClientRect();
-        if (r.width < 40 || r.height < 24 || r.bottom < 0 || r.top > height) continue;
-        const count = Math.max(2, Math.ceil(r.width / BUCKET) + 1);
+        if (r.width < 60 || r.height < 24 || r.bottom < 0 || r.top > height) continue;
+        const cs = window.getComputedStyle(el);
+        const cornerR = Math.max(
+          parseFloat(cs.borderTopLeftRadius) || 0,
+          parseFloat(cs.borderTopRightRadius) || 0
+        );
+        // Keep snow strictly inside the flat straight top edge (skip curved corners)
+        const inset = Math.min(r.width * 0.25, Math.max(8, cornerR + 4));
+        const flatLeft = r.left + inset;
+        const flatRight = r.right - inset;
+        const flatWidth = flatRight - flatLeft;
+        if (flatWidth < 28) continue;
+
+        const count = Math.max(2, Math.ceil(flatWidth / BUCKET) + 1);
         let p = pileByEl.get(el);
         if (!p || p.length !== count) {
           p = new Float32Array(count);
           pileByEl.set(el, p);
         }
-        next.push({ el, left: r.left, right: r.right, top: r.top, bottom: r.bottom, pile: p });
+        next.push({
+          el,
+          left: flatLeft,
+          right: flatRight,
+          cardLeft: r.left,
+          cardRight: r.right,
+          top: r.top,
+          bottom: r.bottom,
+          pile: p,
+        });
       }
       ledges = next;
     }
@@ -200,7 +221,7 @@ export default function SnowfallCanvas() {
               landed = true;
               break;
             }
-            if (f.y > l.top && f.y < l.bottom) {
+            if (f.y > l.top && f.y < l.bottom && f.x >= l.cardLeft + 4 && f.x <= l.cardRight - 4) {
               insideCard = true;
             }
           }
