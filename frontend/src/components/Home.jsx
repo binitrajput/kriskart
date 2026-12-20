@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Icon } from "@iconify/react";
 import { apiFetch, getSavedSessions } from "../api";
 import CeilingSignboard from "./CeilingSignboard";
@@ -21,8 +21,21 @@ export default function Home({ onEnterGroup, onBackStore }) {
     }
   })();
   const initialJoinCode = inviteParams.code;
-  const inviteGroupName = inviteParams.groupName;
+  const [inviteGroupName, setInviteGroupName] = useState(inviteParams.groupName);
   const [mode, setMode] = useState(initialJoinCode ? "join" : "splash"); // "splash" | "create" | "join" | "rules" | "resume"
+
+  useEffect(() => {
+    if (!initialJoinCode || inviteGroupName) return;
+    let active = true;
+    apiFetch(`/invite?groupCode=${encodeURIComponent(initialJoinCode)}`)
+      .then((data) => {
+        if (active && data?.name) setInviteGroupName(data.name);
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [initialJoinCode, inviteGroupName]);
   const [groupName, setGroupName] = useState("");
   const [hostNick, setHostNick] = useState("");
   const [exchangeTime, setExchangeTime] = useState("24 Dec, 11:00 AM");
@@ -287,12 +300,9 @@ export default function Home({ onEnterGroup, onBackStore }) {
                 margin: "8px 0 4px",
               }}
             >
-              {inviteGroupName || `Group ${initialJoinCode}`}
+              {inviteGroupName || "Secret Santa Group"}
             </div>
             <ParchmentDivider />
-            <div style={{ fontSize: "0.8rem", fontWeight: 700, color: "#57534e", letterSpacing: 0.8 }}>
-              CODE: {initialJoinCode}
-            </div>
           </div>
 
           <div className="lobby-dark-section" style={{ textAlign: "left", marginTop: 14 }}>

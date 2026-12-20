@@ -194,6 +194,23 @@ def lambda_handler(event: dict, context=None, table=None) -> dict:
     if method == "GET" and path == "/products":
         return _resp(200, {"products": PRODUCTS}, event)
 
+    if method == "GET" and path == "/invite":
+        code = _clean_str(_group_code(event, body), 12).upper()
+        if not code:
+            return _resp(400, {"error": "groupCode is required"}, event)
+        group = store.get_group_items(code, table=table)
+        if not group or not group.get("meta"):
+            return _resp(404, {"error": "Group not found"}, event)
+        return _resp(
+            200,
+            {
+                "groupCode": code,
+                "name": group["meta"].get("name", ""),
+                "status": group["meta"].get("status", "open"),
+            },
+            event,
+        )
+
     if method == "POST" and path == "/group":
         name = _clean_str(body.get("name"), 60)
         nickname = _clean_str(body.get("nickname"), 40)
