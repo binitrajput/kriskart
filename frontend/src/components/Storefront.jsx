@@ -315,11 +315,12 @@ export default function Storefront({ session, onPlaySanta, onOpenSantaShop }) {
                     const mrp = Math.round(p.price * 1.35);
                     return (
                       <div className="chk-item-row" key={id}>
-                        <div className={`chk-item-img-wrap${id === "p21" ? " gita-studio-stage" : ""}`}>
+                        <div className="chk-item-img-wrap">
                           <img
                             src={getProductImage(p.category, p.id)}
                             alt={p.name}
-                            className={`chk-item-img${id === "p21" ? " gita-book-3d" : ""}`}
+                            className="chk-item-img"
+                            style={id === "p21" ? { objectPosition: "center top" } : undefined}
                           />
                         </div>
                         <div className="chk-item-info">
