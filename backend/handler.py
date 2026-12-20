@@ -6,6 +6,7 @@ recomputes all cart/order totals server-side, and never exposes private addresse
 
 import json
 import os
+import random
 
 from bundles import best_bundles
 from catalog import PRODUCTS, get_product
@@ -124,44 +125,62 @@ def _auth_member(event: dict, body: dict, table) -> tuple[str, dict, str, dict] 
 def _seed_demo_group(table) -> dict:
     """Create the 10-friend demo group (Krishna, Radha, Ram, Sita, Bharadwaj, etc.)."""
     demo_specs = [
-        ("Bharadwaj", 3000, ["books", "mug"], ["reading", "coffee"], "Mumbai", "400001"),
-        ("Krishna", 10000, ["winter jacket", "speaker"], ["music", "spiritual"], "Mumbai", "400002"),
-        ("Radha", 8000, ["candle", "skincare"], ["meditation", "cozy"], "Mumbai", "400003"),
-        ("Ram", 5000, ["book", "thermos"], ["reading", "fitness"], "Pune", "411001"),
-        ("Sita", 5000, ["gloves", "mug"], ["cozy", "tea"], "Pune", "411002"),
-        ("Lakshmi", 2500, ["candle", "snacks"], ["festive", "home"], "Delhi", "110001"),
-        ("Narayan", 2000, ["diary", "lamp"], ["study", "writing"], "Delhi", "110002"),
-        ("Rukmini", 1000, ["skincare", "book"], ["selfcare", "reading"], "Jaipur", "302001"),
-        ("Shyam", 800, ["bat", "gloves"], ["cricket", "outdoor"], "Mumbai", "400004"),
-        ("Lakshman", 500, ["mug", "snacks"], ["coffee", "cricket"], "Pune", "411003"),
+        ("Bharadwaj", ["books", "mug"], ["reading", "coffee", "stationery"]),
+        ("Krishna", ["winter jacket", "speaker"], ["music", "spiritual", "travel"]),
+        ("Radha", ["candle", "skincare"], ["meditation", "cozy", "self-care"]),
+        ("Ram", ["book", "thermos"], ["reading", "fitness", "hiking"]),
+        ("Sita", ["gloves", "mug"], ["cozy", "tea", "handmade gifts"]),
+        ("Lakshmi", ["candle", "snacks"], ["festive decor", "cooking", "plants"]),
+        ("Narayan", ["diary", "lamp"], ["study", "writing", "technology"]),
+        ("Rukmini", ["skincare", "book"], ["self-care", "reading", "art"]),
+        ("Shyam", ["bat", "gloves"], ["cricket", "outdoor", "sports"]),
+        ("Lakshman", ["mug", "snacks"], ["coffee", "cricket", "board games"]),
     ]
     created = store.create_group("Jagannath Secret Santa", demo_specs[0][0], table=table)
     code = created["groupCode"]
-    name_to_id = {demo_specs[0][0]: created["memberId"]}
+    # Budgets and fictional delivery addresses vary for every seeded group.
+    rng = random.Random(code)
+    budgets = rng.sample([500, 800, 1000, 1500, 2000, 2500, 3000, 4000, 5000, 7000, 8500, 10000], 10)
+    addresses = rng.sample(
+        [
+            ("Flat 4B, Maple Residency", "Mumbai", "400001"),
+            ("12 Lotus Lane, Sample Heights", "Mumbai", "400018"),
+            ("Unit 7, Sunrise Apartments", "Pune", "411001"),
+            ("28 Peepal Road, Demo Enclave", "Pune", "411038"),
+            ("3A, Marigold Homes", "Delhi", "110001"),
+            ("19 Neem Street, Sample Colony", "Delhi", "110092"),
+            ("B-6, Gulmohar Residency", "Jaipur", "302001"),
+            ("41 Amber Avenue, Demo Park", "Jaipur", "302017"),
+            ("9 River View, Sample Society", "Bengaluru", "560001"),
+            ("C-12, Peepal Grove", "Bengaluru", "560078"),
+            ("17 Mango Street, Demo Homes", "Hyderabad", "500001"),
+            ("5 Jasmine Court, Sample Towers", "Hyderabad", "500081"),
+        ],
+        10,
+    )
     tokens_out = [
         {"id": created["memberId"], "nickname": demo_specs[0][0], "token": created["token"], "isOrganizer": True}
     ]
     store.update_profile(
         code,
         created["memberId"],
-        budget=demo_specs[0][1],
-        needs=demo_specs[0][2],
-        likes=demo_specs[0][3],
-        address={"line": "101 Demo Hostel", "city": demo_specs[0][4], "pin": demo_specs[0][5]},
+        budget=budgets[0],
+        needs=demo_specs[0][1],
+        likes=demo_specs[0][2],
+        address={"line": addresses[0][0], "city": addresses[0][1], "pin": addresses[0][2]},
         table=table,
     )
 
-    for nick, budget, needs, likes, city, pin in demo_specs[1:]:
+    for index, (nick, needs, favorites) in enumerate(demo_specs[1:], start=1):
         joined = store.add_member(code, nick, table=table)
         mid = joined["memberId"]
-        name_to_id[nick] = mid
         store.update_profile(
             code,
             mid,
-            budget=budget,
+            budget=budgets[index],
             needs=needs,
-            likes=likes,
-            address={"line": f"22 {nick} Niwas", "city": city, "pin": pin},
+            likes=favorites,
+            address={"line": addresses[index][0], "city": addresses[index][1], "pin": addresses[index][2]},
             table=table,
         )
         tokens_out.append({"id": mid, "nickname": nick, "token": joined["token"], "isOrganizer": False})
