@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 
 const LEDGE_SELECTOR =
-  ".candy-card, .santa-assigned-card, .lobby-dark-section, .dear-santa-note, .envelope-card, .festive-panel";
+  ".candy-card, .santa-assigned-card, .lobby-dark-section, .envelope-card, .festive-panel";
 
 /**
  * Lightweight 60fps HTML5 Canvas snowfall with card collision:
