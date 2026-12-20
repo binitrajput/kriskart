@@ -3367,10 +3367,9 @@ select {
 }
 
 .chk-addr-bar-icon {
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
-  background: #fef2f2;
+  width: 38px;
+  height: 38px;
+  background: transparent;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -4727,10 +4726,9 @@ select {
 }
 
 .chk-addr-cap {
-  width: 42px;
-  height: 42px;
-  border-radius: 12px;
-  background: #fef2f2;
+  width: 44px;
+  height: 44px;
+  background: transparent;
   display: inline-flex;
   align-items: center;
   justify-content: center;

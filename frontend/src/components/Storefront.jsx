@@ -368,7 +368,7 @@ export default function Storefront({ session, onPlaySanta, onOpenSantaShop }) {
                     {chosenSaved ? (
                       <Icon icon="lucide:home" width="18" color="#b45309" />
                     ) : (
-                      <SantaCapIcon size={24} />
+                      <SantaCapIcon size={29} />
                     )}
                   </span>
                   <span className="chk-addr-bar-text">

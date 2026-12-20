@@ -284,7 +284,7 @@ export default function Checkout({ session, checkoutData, onBackShop, onBackLobb
             {chosenSaved ? (
               <Icon icon="lucide:home" width="20" color="#b45309" />
             ) : (
-              <SantaCapIcon size={26} />
+              <SantaCapIcon size={32} />
             )}
           </span>
           <span className="chk-addr-bar-text">
