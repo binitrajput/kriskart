@@ -50,19 +50,15 @@ export default function Reveal({ session, onBackLobby, onGoShop }) {
   if (stage === "bowl") {
     return (
       <div className="santa-bowl-fullscreen fade-in-up">
-        <div className="santa-room-vignette" aria-hidden="true" />
-        <img
-          src="/assets/santa-holding-bowl.jpg"
-          alt="Santa holding bowl of folded chits"
-          className="santa-bowl-bg"
-        />
+        <picture>
+          <source media="(min-width: 768px)" srcSet="/assets/santa-holding-bowl-desktop.jpg" />
+          <img
+            src="/assets/santa-holding-bowl.jpg"
+            alt="Santa holding bowl of folded chits"
+            className="santa-bowl-bg"
+          />
+        </picture>
         <div className="candle-warm-glow" aria-hidden="true" />
-        <div className="room-candle" aria-hidden="true">
-          <div className="room-candle-flame" />
-          <div className="room-candle-wick" />
-          <div className="room-candle-wax" />
-          <div className="room-candle-holder" />
-        </div>
         <div className="santa-bowl-scrim-top">
           <div className="fullscreen-top-nav">
             <button className="circle-back" onClick={onBackLobby} type="button" title="Back to Lobby">

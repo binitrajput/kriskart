@@ -1692,11 +1692,14 @@ select {
 @media (min-width: 768px) {
   .santa-bowl-bg {
     object-fit: cover;
-    max-width: 1120px;
-    left: 50%;
-    transform: translateX(-50%);
-    -webkit-mask-image: radial-gradient(ellipse 68% 92% at 50% 52%, #000 58%, transparent 100%);
-    mask-image: radial-gradient(ellipse 68% 92% at 50% 52%, #000 58%, transparent 100%);
+    object-position: center center;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    left: 0;
+    transform: none;
+    -webkit-mask-image: none;
+    mask-image: none;
   }
 }
 
