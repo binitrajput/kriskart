@@ -4,6 +4,7 @@ import { Lottie } from "lottie-react";
 import { apiFetch, hasRevealed, removeSavedGroup } from "../api";
 import EditGroupSheet, { loadGroupMeta } from "./EditGroupSheet";
 import PreferencesSheet, { loadMyPrefsPreview } from "./PreferencesSheet";
+import { ParchmentDivider } from "./SantaSignboard";
 
 /**
  * Festive dark-green Lobby screen:
@@ -294,7 +295,7 @@ export default function Lobby({ session, onGoReveal, onGoShop, onBackHub, onDele
           )}
         </div>
 
-        <div className="hub-dots">◆ &nbsp; ◆ &nbsp; ◆</div>
+        <ParchmentDivider />
 
         <div className="hub-stamp-row">
           <div className="postage-stamp">

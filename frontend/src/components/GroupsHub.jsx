@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Icon } from "@iconify/react";
 import { apiFetch, getSavedSessions, hasRevealed } from "../api";
+import SantaSignboard, { ParchmentDivider } from "./SantaSignboard";
 
 /**
  * My Groups Hub: Shows all created/joined groups as stacked candy-cane cards
@@ -50,10 +51,7 @@ export default function GroupsHub({ onOpenGroup, onCreateNew, onBackStore }) {
         <button className="circle-back" onClick={onBackStore} type="button" title="Back to Store">
           ←
         </button>
-        <div style={{ textAlign: "center" }}>
-          <div style={{ fontSize: "0.75rem", color: "#fde68a", fontWeight: 700 }}>KrisKart</div>
-          <div className="hub-title">Secret Santa</div>
-        </div>
+        <SantaSignboard compact />
         <button className="btn-hub-create hub-header-create-btn" onClick={onCreateNew} type="button">
           + Create new group
         </button>
@@ -95,7 +93,7 @@ export default function GroupsHub({ onOpenGroup, onCreateNew, onBackStore }) {
               <span>{count} Joined</span>
             </div>
 
-            <div className="hub-dots">◆ &nbsp; ◆ &nbsp; ◆</div>
+            <ParchmentDivider />
 
             <div className="hub-stamp-row">
               <div className="postage-stamp">

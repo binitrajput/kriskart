@@ -87,31 +87,48 @@ body {
 
 .candy-card {
   position: relative;
-  background: #f5e8c8;
-  border-radius: 2px;
-  padding: 18px;
+  background: #f5e6c3;
+  border-radius: 22px;
+  padding: 22px 20px;
   margin-bottom: 16px;
-  border: 7px solid transparent;
+  border: 9px solid transparent;
   background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.075'/%3E%3C/svg%3E"),
-    radial-gradient(ellipse at 50% 42%, #fbf4e1 0%, #f1e2be 68%, #dec79a 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.78' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.065'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse at 50% 38%, #fdf5de 0%, #f1dfb4 66%, #dfc48e 100%),
     repeating-linear-gradient(
       45deg,
-      var(--red-festive) 0,
-      var(--red-festive) 12px,
-      #f8f1df 12px,
-      #f8f1df 24px,
-      var(--green-mid) 24px,
-      var(--green-mid) 36px,
-      #f8f1df 36px,
-      #f8f1df 48px
+      #a81924 0,
+      #a81924 14px,
+      #f8f1dc 14px,
+      #f8f1dc 28px
     );
   background-origin: padding-box, padding-box, border-box;
   background-clip: padding-box, padding-box, border-box;
   box-shadow:
-    0 12px 28px rgba(0, 0, 0, 0.36),
-    inset 0 0 28px rgba(138, 102, 52, 0.24),
-    inset 0 0 0 1px rgba(120, 86, 40, 0.22);
+    0 18px 40px rgba(0, 0, 0, 0.44),
+    0 2px 0 rgba(255, 240, 200, 0.25),
+    inset 0 0 0 2px rgba(184, 137, 43, 0.58),
+    inset 0 0 32px rgba(138, 102, 52, 0.22);
+}
+
+.candy-card::before,
+.candy-card::after {
+  content: "❄";
+  position: absolute;
+  font-size: 1.35rem;
+  color: rgba(184, 137, 43, 0.28);
+  pointer-events: none;
+  line-height: 1;
+}
+
+.candy-card::before {
+  top: 10px;
+  left: 12px;
+}
+
+.candy-card::after {
+  top: 10px;
+  right: 12px;
 }
 
 .card {
@@ -4374,6 +4391,147 @@ select {
 .santa-game-bg-shell > .container {
   position: relative;
   z-index: 1;
+}
+
+/* ===== Reusable Wooden/Chocolate Hanging Signboard Logo ===== */
+.santa-sign-wrap {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0 auto 14px;
+}
+
+.santa-sign-ropes {
+  display: flex;
+  justify-content: space-between;
+  width: 148px;
+  height: 20px;
+}
+
+.santa-sign-wrap.compact .santa-sign-ropes {
+  width: 120px;
+  height: 12px;
+}
+
+.santa-rope {
+  width: 4px;
+  height: 100%;
+  background: repeating-linear-gradient(
+    45deg,
+    #d4af37 0px,
+    #d4af37 3px,
+    #8b621a 3px,
+    #8b621a 6px
+  );
+  border-radius: 2px;
+}
+
+.santa-sign-board {
+  position: relative;
+  min-width: 224px;
+  padding: 14px 28px 16px;
+  border-radius: 999px;
+  text-align: center;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 220, 175, 0.04) 0px,
+      rgba(255, 220, 175, 0.04) 2px,
+      transparent 2px,
+      transparent 7px
+    ),
+    radial-gradient(ellipse at 50% 35%, #5c3118 0%, #3a1d0d 70%, #241106 100%);
+  border: 2.5px solid #c9973e;
+  box-shadow:
+    0 12px 26px rgba(0, 0, 0, 0.5),
+    inset 0 2px 6px rgba(255, 210, 140, 0.25),
+    inset 0 -4px 10px rgba(0, 0, 0, 0.45);
+}
+
+.santa-sign-wrap.compact .santa-sign-board {
+  min-width: 186px;
+  padding: 10px 22px 11px;
+}
+
+.santa-sign-snow {
+  position: absolute;
+  top: -5px;
+  left: 24%;
+  right: 24%;
+  height: 11px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #fffdf9 0%, #e5dfd1 100%);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.22);
+}
+
+.santa-sign-holly {
+  position: absolute;
+  left: -14px;
+  top: 50%;
+  transform: translateY(-52%) rotate(-12deg);
+  filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.45));
+}
+
+.santa-sign-gift {
+  position: absolute;
+  right: -12px;
+  bottom: 4px;
+  transform: rotate(10deg);
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.45));
+}
+
+.santa-sign-brand {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: #fde68a;
+  letter-spacing: 0.4px;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.55);
+}
+
+.santa-sign-title {
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: 1.72rem;
+  font-weight: 800;
+  line-height: 1.05;
+  color: #f9d98c;
+  text-shadow:
+    0 2px 0 #5a3410,
+    0 5px 12px rgba(0, 0, 0, 0.6);
+}
+
+.santa-sign-wrap.compact .santa-sign-brand {
+  font-size: 0.8rem;
+}
+
+.santa-sign-wrap.compact .santa-sign-title {
+  font-size: 1.32rem;
+}
+
+/* ===== Embossed Golden Pine-Tree Divider ===== */
+.parchment-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 14px auto;
+  max-width: 260px;
+}
+
+.pd-line {
+  flex: 1;
+  height: 1.5px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(184, 137, 43, 0.72) 50%,
+    transparent 100%
+  );
 }
 
 .chk-addr-card {
