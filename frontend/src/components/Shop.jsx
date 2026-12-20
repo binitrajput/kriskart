@@ -230,30 +230,59 @@ export default function Shop({ session, onBackReveal, onGoCheckout }) {
               <Icon icon="lucide:sparkles" width="18" color="#8a1420" />
               <span>Best Bundles Under ₹{budget}</span>
             </div>
-            <div className="bundle-grid">
+            <div className="ssg-bundle-grid">
               {bundles.map((b, idx) => (
                 <div className="ssg-bundle-card" key={idx}>
-                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                    <span className="tag tag-ok">{b.matchPercent}% Match</span>
-                    <span className="tag tag-wait">Saved ₹{b.saved}</span>
+                  <div className="ssg-bundle-top">
+                    <span className="ssg-bundle-match">{b.matchPercent}% Match</span>
+                    <span className="ssg-bundle-saved">Saved ₹{b.saved}</span>
                   </div>
-                  <ul className="bundle-items">
-                    {b.items.map((it) => (
-                      <li key={it.id}>
-                        {it.name} — <strong>₹{it.price}</strong>
-                      </li>
-                    ))}
-                  </ul>
-                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: 8 }}>
-                    <strong style={{ color: "#111827" }}>Total: ₹{b.total}</strong>
+
+                  {/* Visual Combo Photo Strip */}
+                  <div className="ssg-combo-strip">
+                    {b.items.map((it, i) => {
+                      const cat = productMap[it.id]?.category || it.category;
+                      return (
+                        <div className="ssg-combo-thumb-group" key={it.id}>
+                          {i > 0 && <span className="ssg-combo-plus">+</span>}
+                          <div className="ssg-combo-thumb">
+                            <img src={getProductImage(cat)} alt={it.name} />
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+
+                  {/* Itemized Combo List with Mini Photos */}
+                  <div className="ssg-combo-list">
+                    {b.items.map((it) => {
+                      const cat = productMap[it.id]?.category || it.category;
+                      return (
+                        <div className="ssg-combo-row" key={it.id}>
+                          <img
+                            src={getProductImage(cat)}
+                            alt={it.name}
+                            className="ssg-combo-mini-img"
+                          />
+                          <span className="ssg-combo-name">{it.name}</span>
+                          <strong className="ssg-combo-price">₹{it.price}</strong>
+                        </div>
+                      );
+                    })}
+                  </div>
+
+                  <div className="ssg-bundle-footer">
+                    <div>
+                      <div className="ssg-bundle-total-label">Combo Total</div>
+                      <div className="ssg-bundle-total">₹{b.total}</div>
+                    </div>
                     <button
-                      className="btn btn-green"
-                      style={{ padding: "7px 12px", fontSize: "0.82rem" }}
+                      className="btn btn-green ssg-bundle-add-btn"
                       disabled={busy}
                       onClick={() => handleAddBundle(b)}
                       type="button"
                     >
-                      + Add Bundle
+                      + Add Combo
                     </button>
                   </div>
                 </div>

@@ -2654,10 +2654,175 @@ select {
 
 .ssg-bundle-card {
   background: #fff;
-  border: 1px solid #e5d8b8;
-  border-radius: 14px;
-  padding: 12px;
+  border: 1.5px solid #e5d8b8;
+  border-radius: 16px;
+  padding: 14px;
   color: #1f2937;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+}
+
+.ssg-bundle-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+@media (min-width: 768px) {
+  .ssg-bundle-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1180px) {
+  .ssg-bundle-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.ssg-bundle-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.ssg-bundle-match {
+  background: #dcfce7;
+  color: #15803d;
+  font-size: 0.74rem;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+.ssg-bundle-saved {
+  background: #fef3c7;
+  color: #b45309;
+  font-size: 0.74rem;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+.ssg-combo-strip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 8px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+  border: 1px solid #fde68a;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.ssg-combo-strip::-webkit-scrollbar {
+  display: none;
+}
+
+.ssg-combo-thumb-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ssg-combo-plus {
+  font-weight: 900;
+  color: #991b1b;
+  font-size: 1rem;
+}
+
+.ssg-combo-thumb {
+  width: 64px;
+  height: 64px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #fff;
+  border: 1.5px solid #e5d8b8;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  flex-shrink: 0;
+}
+
+.ssg-combo-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.ssg-combo-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.ssg-combo-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 0;
+  border-bottom: 1px dashed #e5e7eb;
+}
+
+.ssg-combo-row:last-child {
+  border-bottom: none;
+}
+
+.ssg-combo-mini-img {
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  object-fit: cover;
+  border: 1px solid #e5e7eb;
+  flex-shrink: 0;
+}
+
+.ssg-combo-name {
+  flex: 1;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #1f2937;
+  line-height: 1.25;
+}
+
+.ssg-combo-price {
+  font-size: 0.84rem;
+  color: #111827;
+  flex-shrink: 0;
+}
+
+.ssg-bundle-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding-top: 8px;
+  border-top: 1px solid #f1ead8;
+}
+
+.ssg-bundle-total-label {
+  font-size: 0.7rem;
+  color: #6b7280;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.ssg-bundle-total {
+  font-size: 1.12rem;
+  font-weight: 900;
+  color: #111827;
+}
+
+.ssg-bundle-add-btn {
+  padding: 9px 16px;
+  font-size: 0.84rem;
+  border-radius: 10px;
 }
 
 .ssg-grid {
