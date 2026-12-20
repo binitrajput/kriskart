@@ -2,21 +2,26 @@ import { useState } from "react";
 import { Icon } from "@iconify/react";
 import { apiFetch, getSavedSessions } from "../api";
 import CeilingSignboard from "./CeilingSignboard";
+import { ParchmentDivider } from "./SantaSignboard";
 
 /**
  * Festive Secret Santa entry screen (shown when clicking "Play" on Storefront).
  * Opens Create Group, Join with Code, Demo Seed, or Learn How to Play.
  */
 export default function Home({ onEnterGroup, onBackStore }) {
-  const initialJoinCode = (() => {
+  const inviteParams = (() => {
     try {
       const hashQuery = (window.location.hash || "").split("?")[1] || "";
       const params = new URLSearchParams(hashQuery || window.location.search);
-      return (params.get("join") || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 6);
+      const code = (params.get("join") || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 6);
+      const gName = (params.get("name") || "").trim().slice(0, 40);
+      return { code, groupName: gName };
     } catch {
-      return "";
+      return { code: "", groupName: "" };
     }
   })();
+  const initialJoinCode = inviteParams.code;
+  const inviteGroupName = inviteParams.groupName;
   const [mode, setMode] = useState(initialJoinCode ? "join" : "splash"); // "splash" | "create" | "join" | "rules" | "resume"
   const [groupName, setGroupName] = useState("");
   const [hostNick, setHostNick] = useState("");
@@ -267,7 +272,49 @@ export default function Home({ onEnterGroup, onBackStore }) {
         </div>
       )}
 
-      {mode === "join" && (
+      {mode === "join" && initialJoinCode ? (
+        <form className="fade-in-up" style={{ marginTop: 12 }} onSubmit={handleJoin}>
+          <div className="candy-card" style={{ textAlign: "center", padding: "26px 20px" }}>
+            <div style={{ fontSize: "0.72rem", fontWeight: 800, letterSpacing: 1.4, color: "#991b1b" }}>
+              YOU&apos;RE INVITED TO PLAY SECRET SANTA
+            </div>
+            <div
+              style={{
+                fontFamily: "Georgia, serif",
+                fontSize: "2rem",
+                fontWeight: 800,
+                color: "#292524",
+                margin: "8px 0 4px",
+              }}
+            >
+              {inviteGroupName || `Group ${initialJoinCode}`}
+            </div>
+            <ParchmentDivider />
+            <div style={{ fontSize: "0.8rem", fontWeight: 700, color: "#57534e", letterSpacing: 0.8 }}>
+              CODE: {initialJoinCode}
+            </div>
+          </div>
+
+          <div className="lobby-dark-section" style={{ textAlign: "left", marginTop: 14 }}>
+            <label style={{ color: "#fef3c7", fontSize: "0.95rem", marginTop: 0 }}>
+              Enter your name to join the group
+            </label>
+            <input
+              value={joinNick}
+              onChange={(e) => setJoinNick(e.target.value)}
+              placeholder="e.g. Krishna"
+              autoFocus
+              required
+            />
+            <div style={{ fontSize: "0.76rem", color: "#d1d5db", marginTop: 4, marginBottom: 14 }}>
+              Full name, please! Help Santa identify you easily.
+            </div>
+            <button className="btn btn-santa-primary btn-full" disabled={busy} type="submit">
+              {busy ? "Joining..." : "Join the group"}
+            </button>
+          </div>
+        </form>
+      ) : mode === "join" && (
         <form className="card fade-in-up" style={{ textAlign: "left", marginTop: 16 }} onSubmit={handleJoin}>
           <h3>Join with Group Code</h3>
           <label>Group Code (6 chars)</label>

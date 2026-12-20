@@ -106,7 +106,7 @@ export async function buildInviteCardFile(groupName) {
 
 export async function shareGroupInvite(code, groupName) {
   const name = groupName || "Secret Santa";
-  const shareUrl = `${window.location.origin}/#/home?join=${code}`;
+  const shareUrl = `${window.location.origin}/#/home?join=${encodeURIComponent(code)}&name=${encodeURIComponent(name)}`;
   const title = `KrisKart Secret Santa — ${name}`;
   const shortText = `Hey, you're invited to play Secret Santa in "${name}" on KrisKart!\nTap to join:`;
   const clipboardText = `${shortText} ${shareUrl}`;
