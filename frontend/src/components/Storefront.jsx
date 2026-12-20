@@ -194,7 +194,9 @@ export default function Storefront({ session, onPlaySanta, onOpenSantaShop }) {
             >
               <span className="promo-badge">{tile.badge}</span>
               <div className="promo-title">{tile.title}</div>
-              <img src={tile.img} alt={tile.title} className="promo-img" />
+              <div className={tile.tab === "books" ? "promo-book-wrap" : ""}>
+              <img src={tile.img} alt={tile.title} className={`promo-img${tile.tab === "books" ? " gita-book-3d" : ""}`} />
+            </div>
             </button>
           ))}
         </div>
@@ -218,8 +220,12 @@ export default function Storefront({ session, onPlaySanta, onOpenSantaShop }) {
             const mrp = Math.round(p.price * 1.35);
             return (
               <div className="store-card" key={p.id}>
-                <div className="store-img-wrap">
-                  <img src={getProductImage(p.category, p.id)} alt={p.name} className="store-img" />
+                <div className={`store-img-wrap${p.id === "p21" ? " gita-studio-stage" : ""}`}>
+                  <img
+                    src={getProductImage(p.category, p.id)}
+                    alt={p.name}
+                    className={`store-img${p.id === "p21" ? " gita-book-3d" : ""}`}
+                  />
                 </div>
                 <div className="store-card-body">
                   <div className="store-cat">{p.category}</div>
@@ -303,11 +309,11 @@ export default function Storefront({ session, onPlaySanta, onOpenSantaShop }) {
                     const mrp = Math.round(p.price * 1.35);
                     return (
                       <div className="chk-item-row" key={id}>
-                        <div className="chk-item-img-wrap">
+                        <div className={`chk-item-img-wrap${id === "p21" ? " gita-studio-stage" : ""}`}>
                           <img
                             src={getProductImage(p.category, p.id)}
                             alt={p.name}
-                            className="chk-item-img"
+                            className={`chk-item-img${id === "p21" ? " gita-book-3d" : ""}`}
                           />
                         </div>
                         <div className="chk-item-info">

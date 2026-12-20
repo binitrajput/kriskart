@@ -2825,6 +2825,43 @@ select {
   border-radius: 10px;
 }
 
+/* ===== CSS 3D Hardcover Studio Book Frame (Bhagavad Gita p21) ===== */
+.gita-studio-stage {
+  background: radial-gradient(circle at 50% 40%, #fffdf7 0%, #f5ead1 68%, #e6d5b2 100%) !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  perspective: 680px;
+  padding: 8%;
+}
+
+.promo-book-wrap {
+  perspective: 520px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gita-book-3d {
+  width: 78% !important;
+  height: 86% !important;
+  object-fit: cover !important;
+  border-radius: 2px 5px 5px 2px;
+  transform: rotateY(-18deg) rotateX(4deg);
+  box-shadow:
+    -5px 0 0 #6e3b1e,
+    -7px 0 0 #d4af37,
+    5px 2px 0 #f8f1dc,
+    7px 3px 0 #e5d8b8,
+    0 14px 22px rgba(42, 24, 10, 0.32);
+  transition: transform 0.25s ease;
+}
+
+.store-card:hover .gita-book-3d,
+.promo-tile:hover .gita-book-3d {
+  transform: rotateY(-8deg) rotateX(2deg) scale(1.03);
+}
+
 .ssg-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);

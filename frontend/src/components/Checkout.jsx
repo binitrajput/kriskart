@@ -172,11 +172,11 @@ export default function Checkout({ session, checkoutData, onBackShop, onBackLobb
                 const mrp = Math.round(p.price * 1.45);
                 return (
                   <div className="chk-item-row" key={productId}>
-                    <div className="chk-item-img-wrap">
+                    <div className={`chk-item-img-wrap${productId === "p21" ? " gita-studio-stage" : ""}`}>
                       <img
                         src={getProductImage(p.category, productId)}
                         alt={p.name}
-                        className="chk-item-img"
+                        className={`chk-item-img${productId === "p21" ? " gita-book-3d" : ""}`}
                       />
                     </div>
                     <div className="chk-item-info">

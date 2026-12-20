@@ -245,8 +245,12 @@ export default function Shop({ session, onBackReveal, onGoCheckout }) {
                       return (
                         <div className="ssg-combo-thumb-group" key={it.id}>
                           {i > 0 && <span className="ssg-combo-plus">+</span>}
-                          <div className="ssg-combo-thumb">
-                            <img src={getProductImage(cat, it.id)} alt={it.name} />
+                          <div className={`ssg-combo-thumb${it.id === "p21" ? " gita-studio-stage" : ""}`}>
+                            <img
+                              src={getProductImage(cat, it.id)}
+                              alt={it.name}
+                              className={it.id === "p21" ? "gita-book-3d" : ""}
+                            />
                           </div>
                         </div>
                       );
@@ -365,11 +369,11 @@ function RailGiftCard({ product, qty, busy, compact, onAdd, onDelta }) {
 
   return (
     <div className={`ssg-card${compact ? " ssg-card-compact" : ""}`}>
-      <div className="ssg-card-img-wrap">
+      <div className={`ssg-card-img-wrap${product.id === "p21" ? " gita-studio-stage" : ""}`}>
         <img
           src={getProductImage(product.category, product.id)}
           alt={product.name}
-          className="ssg-card-img"
+          className={`ssg-card-img${product.id === "p21" ? " gita-book-3d" : ""}`}
         />
       </div>
 
