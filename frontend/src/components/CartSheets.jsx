@@ -383,7 +383,7 @@ export function DeliveryAddressSheet({
                   <SantaCapIcon size={54} />
                 </span>
                 <span className="chk-addr-body">
-                  <strong>{g.nickname} (Giftee • {g.groupCode})</strong>
+                  <strong>{g.nickname} ({g.groupName || g.groupCode})</strong>
                   <span>{g.city} • Exact street &amp; PIN hidden for privacy</span>
                   <span className="chk-addr-note">
                     Giftee&apos;s address — will be removed in 15 days

@@ -74,10 +74,14 @@ export default function Storefront({ session, onPlaySanta, onOpenSantaShop }) {
     Promise.all(
       list.map(async (sess) => {
         try {
-          const res = await apiFetch("/my-assignment", { session: sess });
+          const [res, grp] = await Promise.all([
+            apiFetch("/my-assignment", { session: sess }),
+            apiFetch("/group", { session: sess }).catch(() => null),
+          ]);
           if (res?.receiver?.nickname) {
             return {
               groupCode: sess.groupCode,
+              groupName: grp?.name || sess.groupName || sess.groupCode,
               nickname: res.receiver.nickname,
               city: res.receiver.city || "City hidden",
             };
