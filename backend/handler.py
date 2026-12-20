@@ -210,6 +210,8 @@ def lambda_handler(event: dict, context=None, table=None) -> dict:
             return _resp(201, store.add_member(code, nickname, table=table), event)
         except KeyError:
             return _resp(404, {"error": "Group not found"}, event)
+        except ValueError as exc:
+            return _resp(409, {"error": str(exc)}, event)
 
     if method == "POST" and path == "/demo/seed":
         return _resp(201, _seed_demo_group(table=table), event)

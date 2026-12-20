@@ -158,6 +158,8 @@ def add_member(code: str, nickname: str, table=None) -> dict:
     group = get_group_items(code, table=tbl)
     if group is None:
         raise KeyError(f"Group {code} not found")
+    if group.get("meta", {}).get("status") != "open":
+        raise ValueError("Names are already drawn — new members cannot join this group.")
 
     member_id = generate_member_id()
     token = generate_token()
