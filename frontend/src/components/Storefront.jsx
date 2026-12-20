@@ -93,97 +93,120 @@ export default function Storefront({ session, onPlaySanta, onOpenSantaShop }) {
 
   return (
     <div className="store-wrap">
-      {/* Maroon Festive Store Header */}
+      {/* Maroon Festive Store Header (Full-bleed on desktop) */}
       <div className="store-hero">
-        <div className="store-delivery">
-          <div>
-            <div style={{ fontSize: "0.75rem", opacity: 0.9 }}>KrisKart in</div>
-            <div style={{ fontSize: "1.35rem", fontWeight: 900, display: "inline-flex", alignItems: "center", gap: 6 }}>
-              10 minutes <Icon icon="lucide:zap" width="18" />
+        <div className="store-hero-inner">
+          <div className="store-delivery">
+            <div className="store-brand-block">
+              <div style={{ fontSize: "0.75rem", opacity: 0.9 }}>KrisKart in</div>
+              <div style={{ fontSize: "1.35rem", fontWeight: 900, display: "inline-flex", alignItems: "center", gap: 6 }}>
+                10 minutes <Icon icon="lucide:zap" width="18" />
+              </div>
+              <div style={{ fontSize: "0.78rem", opacity: 0.85 }}>
+                {session ? `Group ${session.groupCode} • ${session.nickname}` : "Winter Gift Store • Pan India"}
+              </div>
             </div>
-            <div style={{ fontSize: "0.78rem", opacity: 0.85 }}>
-              {session ? `Group ${session.groupCode} • ${session.nickname}` : "Winter Gift Store • Pan India"}
+
+            <input
+              className="store-search store-search-desktop"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder='Search "winter jacket", "speaker", "candle"...'
+            />
+
+            <div className="store-header-actions">
+              <button className="btn btn-gold-pill" onClick={onPlaySanta} type="button">
+                <Icon icon="lucide:gift" width="16" /> {session ? "My Santa Group" : "Play Secret Santa"}
+              </button>
+              <button
+                className="btn store-header-cart-btn"
+                onClick={() => setShowCartModal(true)}
+                type="button"
+                aria-label="Open cart"
+              >
+                <Icon icon="lucide:shopping-cart" width="17" />
+                <span>{totalCount > 0 ? `Cart (${totalCount})` : "Cart"}</span>
+              </button>
             </div>
           </div>
-          <button className="btn btn-gold-pill" onClick={onPlaySanta} type="button">
-            <Icon icon="lucide:gift" width="16" /> {session ? "My Santa Group" : "Play Secret Santa"}
-          </button>
+
+          <input
+            className="store-search store-search-mobile"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder='Search "winter jacket", "speaker", "candle"...'
+          />
+
+          <div className="cat-tabs">
+            {TABS.map((t) => (
+              <button
+                key={t.id}
+                ref={(el) => (tabRefs.current[t.id] = el)}
+                type="button"
+                className={`cat-tab ${activeTab === t.id ? "active" : ""}`}
+                onClick={() => setActiveTab(t.id)}
+              >
+                <Icon icon={t.icon} width="22" />
+                <span>{t.label}</span>
+              </button>
+            ))}
+            <span
+              className="cat-indicator"
+              style={{
+                transform: `translateX(${indicatorStyle.left}px)`,
+                width: `${indicatorStyle.width}px`,
+              }}
+              aria-hidden="true"
+            />
+          </div>
+        </div>
+      </div>
+
+      <div className="store-body-inner">
+        {/* Desktop 2-column Hero: Festive Lottie Banner + Secret Santa CTA */}
+        <div className="store-hero-split">
+          <FestiveBanner />
+
+          <div className="santa-play-banner">
+            <div>
+              <div className="santa-script">Secret Santa</div>
+              <div style={{ fontWeight: 800, fontSize: "1.08rem", color: "#fff" }}>
+                Let&apos;s play Secret Santa
+              </div>
+              <div style={{ fontSize: "0.82rem", color: "#d1fae5", marginTop: 2 }}>
+                Draw names secretly, get smart gift bundles &amp; hide addresses!
+              </div>
+            </div>
+            <button className="btn btn-red" onClick={onPlaySanta} type="button">
+              {session ? "Open Group →" : "Play Now →"}
+            </button>
+          </div>
         </div>
 
-        <input
-          className="store-search"
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          placeholder='Search "winter jacket", "speaker", "candle"...'
-        />
-
-        <div className="cat-tabs">
-          {TABS.map((t) => (
+        {/* Promo Tiles */}
+        <div className="promo-grid">
+          {PROMO_TILES.map((tile) => (
             <button
-              key={t.id}
-              ref={(el) => (tabRefs.current[t.id] = el)}
+              key={tile.tab}
               type="button"
-              className={`cat-tab ${activeTab === t.id ? "active" : ""}`}
-              onClick={() => setActiveTab(t.id)}
+              className="promo-tile"
+              onClick={() => setActiveTab(tile.tab)}
             >
-              <Icon icon={t.icon} width="22" />
-              <span>{t.label}</span>
+              <span className="promo-badge">{tile.badge}</span>
+              <div className="promo-title">{tile.title}</div>
+              <img src={tile.img} alt={tile.title} className="promo-img" />
             </button>
           ))}
-          <span
-            className="cat-indicator"
-            style={{
-              transform: `translateX(${indicatorStyle.left}px)`,
-              width: `${indicatorStyle.width}px`,
-            }}
-            aria-hidden="true"
-          />
         </div>
-      </div>
-
-      {/* 60fps Layered Animated Festive Banner */}
-      <FestiveBanner />
-
-      {/* Promo Tiles */}
-      <div className="promo-grid">
-        {PROMO_TILES.map((tile) => (
-          <button
-            key={tile.tab}
-            type="button"
-            className="promo-tile"
-            onClick={() => setActiveTab(tile.tab)}
-          >
-            <span className="promo-badge">{tile.badge}</span>
-            <div className="promo-title">{tile.title}</div>
-            <img src={tile.img} alt={tile.title} className="promo-img" />
-          </button>
-        ))}
-      </div>
-
-      {/* Secret Santa Play Banner */}
-      <div className="santa-play-banner">
-        <div>
-          <div className="santa-script">Secret Santa</div>
-          <div style={{ fontWeight: 800, fontSize: "1rem", color: "#fff" }}>
-            Let&apos;s play Secret Santa
-          </div>
-          <div style={{ fontSize: "0.8rem", color: "#d1fae5" }}>
-            Draw names secretly, get smart gift bundles &amp; hide addresses!
-          </div>
-        </div>
-        <button className="btn btn-red" onClick={onPlaySanta} type="button">
-          {session ? "Open Group →" : "Play"}
-        </button>
-      </div>
 
       {/* Product Grid */}
       <div className="store-section">
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12 }}>
-          <h3 style={{ margin: 0, color: "#fff" }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 14 }}>
+          <h3 className="store-section-title">
             {activeTab === "all" ? "Featured Winter Gifts" : `${currentTab?.label} Picks`} ({filtered.length})
           </h3>
           {session && (
-            <button className="btn btn-outline" onClick={onOpenSantaShop} type="button">
+            <button className="btn store-match-btn" onClick={onOpenSantaShop} type="button">
               <Icon icon="lucide:gift" width="15" /> Shop for My Match
             </button>
           )}
@@ -223,6 +246,16 @@ export default function Storefront({ session, onPlaySanta, onOpenSantaShop }) {
             );
           })}
         </div>
+      </div>
+
+      <footer className="store-footer">
+        <div>
+          <strong>KrisKart</strong> • Budget-fair Secret Santa gifting
+        </div>
+        <div className="store-footer-sub">
+          Powered by AWS Lambda, API Gateway &amp; DynamoDB (ap-south-1)
+        </div>
+      </footer>
       </div>
 
       {/* Floating View Cart Bar */}
