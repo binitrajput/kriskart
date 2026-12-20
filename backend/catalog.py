@@ -264,7 +264,7 @@ PRODUCTS = [
     },
     {
         "id": "p23",
-        "name": "Saffron Cotton Gomukhi Japa Bead Bag",
+        "name": "Hand-Painted Cotton Gomukhi Japa Bead Bag",
         "price": 249,
         "category": "spiritual",
         "tags": ["spiritual", "bead bag", "japa", "meditation", "devotional"],
