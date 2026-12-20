@@ -13,7 +13,9 @@ const VALID_SCREENS = new Set(["store", "hub", "home", "lobby", "reveal", "shop"
 
 function getInitialScreen(sess) {
   try {
-    const hash = (window.location.hash || "").replace(/^#\/?/, "").trim();
+    const rawHash = (window.location.hash || "").replace(/^#\/?/, "").trim();
+    const hash = rawHash.split("?")[0];
+    if (rawHash.includes("join=")) return "home";
     if (VALID_SCREENS.has(hash)) {
       if ((hash === "lobby" || hash === "reveal" || hash === "shop" || hash === "checkout") && !sess) {
         return getSavedSessions().length > 0 ? "hub" : "home";

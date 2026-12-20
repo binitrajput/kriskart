@@ -40,10 +40,11 @@ export default function GroupsHub({ onOpenGroup, onCreateNew, onBackStore }) {
   }, []);
 
   function handleInvite(code, name) {
-    const msg = `Hey! Join my Secret Santa group "${name}" on KrisKart using code: ${code}`;
+    const shareUrl = `${window.location.origin}/#/home?join=${code}`;
+    const msg = `Join my Secret Santa group "${name}" on KrisKart!\n${shareUrl}\nCode: ${code}`;
     navigator.clipboard?.writeText(msg).catch(() => {});
     setCopiedCode(code);
-    setTimeout(() => setCopiedCode(""), 2000);
+    setTimeout(() => setCopiedCode(""), 2200);
   }
 
   return (

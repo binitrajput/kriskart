@@ -8,12 +8,21 @@ import CeilingSignboard from "./CeilingSignboard";
  * Opens Create Group, Join with Code, Demo Seed, or Learn How to Play.
  */
 export default function Home({ onEnterGroup, onBackStore }) {
-  const [mode, setMode] = useState("splash"); // "splash" | "create" | "join" | "rules" | "resume"
+  const initialJoinCode = (() => {
+    try {
+      const hashQuery = (window.location.hash || "").split("?")[1] || "";
+      const params = new URLSearchParams(hashQuery || window.location.search);
+      return (params.get("join") || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 6);
+    } catch {
+      return "";
+    }
+  })();
+  const [mode, setMode] = useState(initialJoinCode ? "join" : "splash"); // "splash" | "create" | "join" | "rules" | "resume"
   const [groupName, setGroupName] = useState("");
   const [hostNick, setHostNick] = useState("");
   const [exchangeTime, setExchangeTime] = useState("24 Dec, 11:00 AM");
   const [editingTime, setEditingTime] = useState(false);
-  const [joinCode, setJoinCode] = useState("");
+  const [joinCode, setJoinCode] = useState(initialJoinCode);
   const [joinNick, setJoinNick] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");

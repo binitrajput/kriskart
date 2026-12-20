@@ -82,10 +82,11 @@ export default function Lobby({ session, onGoReveal, onGoShop, onBackHub, onDele
   }, [session.memberId, session.groupCode]);
 
   function handleCopyInvite() {
-    const msg = `Join my Secret Santa group "${group?.name}" on KrisKart! Code: ${group?.groupCode}`;
+    const shareUrl = `${window.location.origin}/#/home?join=${group?.groupCode}`;
+    const msg = `Join my Secret Santa group "${group?.name}" on KrisKart!\n${shareUrl}\nCode: ${group?.groupCode}`;
     navigator.clipboard?.writeText(msg).catch(() => {});
     setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+    setTimeout(() => setCopied(false), 2200);
   }
 
   async function handleAddExclusion() {
