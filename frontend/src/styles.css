@@ -2578,7 +2578,8 @@ select {
 }
 
 .ssg-card-img-wrap {
-  height: 118px;
+  width: 100%;
+  aspect-ratio: 1 / 1;
   border-radius: 10px;
   overflow: hidden;
   background: linear-gradient(180deg, #fef08a 0%, #fef9c3 65%, #fffbeb 100%);
