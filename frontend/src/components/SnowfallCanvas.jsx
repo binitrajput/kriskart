@@ -48,7 +48,7 @@ export default function SnowfallCanvas() {
       ledges = next;
     }
 
-    const FLAKE_COUNT = Math.min(100, Math.max(50, Math.floor(width / 15)));
+    const FLAKE_COUNT = Math.min(42, Math.max(22, Math.floor(width / 34)));
     const flakes = Array.from({ length: FLAKE_COUNT }, () => makeFlake(width, height, true));
     const mouse = { x: -999, y: -999, active: false };
 
@@ -56,11 +56,11 @@ export default function SnowfallCanvas() {
       return {
         x: Math.random() * w,
         y: randomY ? Math.random() * (h * 0.45) : -10 - Math.random() * 60,
-        r: 1.2 + Math.random() * 2.5,
-        vy: 0.45 + Math.random() * 1.1,
-        vx: (Math.random() - 0.5) * 0.45,
+        r: 1.0 + Math.random() * 1.9,
+        vy: 0.38 + Math.random() * 0.85,
+        vx: (Math.random() - 0.5) * 0.35,
         phase: Math.random() * Math.PI * 2,
-        opacity: 0.42 + Math.random() * 0.48,
+        opacity: 0.28 + Math.random() * 0.34,
       };
     }
 
