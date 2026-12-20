@@ -86,26 +86,32 @@ body {
 }
 
 .candy-card {
-  background: var(--cream);
-  border-radius: 16px;
+  position: relative;
+  background: #f5e8c8;
+  border-radius: 2px;
   padding: 18px;
   margin-bottom: 16px;
-  border: 6px solid transparent;
-  background-image: linear-gradient(var(--cream), var(--cream)),
+  border: 7px solid transparent;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.075'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse at 50% 42%, #fbf4e1 0%, #f1e2be 68%, #dec79a 100%),
     repeating-linear-gradient(
       45deg,
       var(--red-festive) 0,
       var(--red-festive) 12px,
-      #fff 12px,
-      #fff 24px,
+      #f8f1df 12px,
+      #f8f1df 24px,
       var(--green-mid) 24px,
       var(--green-mid) 36px,
-      #fff 36px,
-      #fff 48px
+      #f8f1df 36px,
+      #f8f1df 48px
     );
-  background-origin: border-box;
-  background-clip: padding-box, border-box;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+  background-origin: padding-box, padding-box, border-box;
+  background-clip: padding-box, padding-box, border-box;
+  box-shadow:
+    0 12px 28px rgba(0, 0, 0, 0.36),
+    inset 0 0 28px rgba(138, 102, 52, 0.24),
+    inset 0 0 0 1px rgba(120, 86, 40, 0.22);
 }
 
 .card {
