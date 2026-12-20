@@ -47,11 +47,13 @@ export default function App() {
       setScreenState(next);
     }
     window.addEventListener("hashchange", onHashChange);
-    // Ensure URL always reflects current screen on initial load
+    // Ensure URL always reflects current screen on initial load without stripping query params (e.g. ?join=CODE&name=...)
     try {
-      const targetHash = `#/${screen}`;
-      if (window.location.hash !== targetHash) {
-        window.history.replaceState(null, "", targetHash);
+      const rawHash = window.location.hash || "";
+      const hashPath = rawHash.replace(/^#\/?/, "").split("?")[0];
+      const hashQuery = rawHash.includes("?") ? "?" + rawHash.split("?")[1] : "";
+      if (hashPath !== screen) {
+        window.history.replaceState(null, "", `#/${screen}${hashQuery}`);
       }
     } catch {}
     return () => window.removeEventListener("hashchange", onHashChange);
