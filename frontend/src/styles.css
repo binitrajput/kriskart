@@ -4534,6 +4534,97 @@ select {
   );
 }
 
+/* ===== Cinematic Ceiling Signboard & Spotlight ===== */
+.csb-page-top {
+  margin-top: -18px;
+  margin-bottom: -6px;
+}
+
+.csb-stage {
+  position: relative;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  overflow: visible;
+  pointer-events: none;
+  padding-bottom: 6px;
+}
+
+.csb-ambient-halo {
+  position: absolute;
+  top: -28px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(680px, 120vw);
+  height: 300px;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at 50% 24%,
+    rgba(255, 232, 156, 0.42) 0%,
+    rgba(245, 176, 65, 0.16) 44%,
+    rgba(0, 0, 0, 0) 74%
+  );
+  z-index: 0;
+  will-change: opacity;
+  transition: opacity 0.12s linear;
+}
+
+.csb-light-cone {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  transform-origin: top center;
+  width: min(580px, 108vw);
+  height: 270px;
+  z-index: 0;
+  will-change: opacity, transform;
+  filter: blur(2px);
+}
+
+.csb-board-mover {
+  position: relative;
+  z-index: 2;
+  width: min(410px, 90vw);
+  will-change: transform, opacity;
+  transform-origin: top center;
+}
+
+.csb-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.hub-header-label {
+  font-family: Georgia, serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #fde68a;
+  letter-spacing: 0.6px;
+}
+
+@media (max-width: 600px) {
+  .csb-board-mover {
+    width: min(320px, 92vw);
+  }
+
+  .csb-light-cone {
+    height: 210px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .csb-board-mover,
+  .csb-light-cone,
+  .csb-ambient-halo {
+    transition: none;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}
+
 .chk-addr-card {
   width: 100%;
   display: flex;

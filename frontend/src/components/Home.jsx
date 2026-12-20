@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Icon } from "@iconify/react";
 import { apiFetch, getSavedSessions } from "../api";
-import SantaSignboard from "./SantaSignboard";
+import CeilingSignboard from "./CeilingSignboard";
 
 /**
  * Festive Secret Santa entry screen (shown when clicking "Play" on Storefront).
@@ -199,7 +199,7 @@ export default function Home({ onEnterGroup, onBackStore }) {
         <span style={{ width: 38 }} />
       </div>
 
-      <SantaSignboard />
+      <CeilingSignboard />
       <p className="santa-subtitle">
         Be someone&apos;s Santa, keep it a secret and surprise them with a gift!
       </p>

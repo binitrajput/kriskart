@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { Icon } from "@iconify/react";
 import { apiFetch, getSavedSessions, hasRevealed } from "../api";
-import SantaSignboard, { ParchmentDivider } from "./SantaSignboard";
+import CeilingSignboard from "./CeilingSignboard";
+import { ParchmentDivider } from "./SantaSignboard";
 
 /**
  * My Groups Hub: Shows all created/joined groups as stacked candy-cane cards
@@ -47,11 +48,15 @@ export default function GroupsHub({ onOpenGroup, onCreateNew, onBackStore }) {
 
   return (
     <div className="hub-wrap hub-desktop-wrap">
+      <div className="csb-page-top">
+        <CeilingSignboard />
+      </div>
+
       <div className="santa-entry-top hub-header-bar">
         <button className="circle-back" onClick={onBackStore} type="button" title="Back to Store">
           ←
         </button>
-        <SantaSignboard compact />
+        <span className="hub-header-label">My Groups</span>
         <button className="btn-hub-create hub-header-create-btn" onClick={onCreateNew} type="button">
           + Create new group
         </button>
