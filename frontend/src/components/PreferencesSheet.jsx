@@ -55,7 +55,9 @@ export default function PreferencesSheet({ session, profile, onClose, onSaved })
     (chip) => chip.like
   );
   const initialFavorites = (profile?.likes || []).filter(
-    (like) => !presetLikes.includes(like) && like !== existing?.note
+    (like) =>
+      !presetLikes.includes(like) &&
+      like.trim().toLowerCase() !== (existing?.note || "").trim().toLowerCase()
   );
   const [selectedChips, setSelectedChips] = useState(existing?.favLabels || []);
   const [customNeed, setCustomNeed] = useState(existing?.customNeed || (profile?.needs || []).join(", "));
@@ -130,10 +132,11 @@ export default function PreferencesSheet({ session, profile, onClose, onSaved })
     if (customNeed.trim()) {
       needs.push(...customNeed.split(",").map((s) => s.trim()).filter(Boolean));
     }
-    const likes = [
+    const favorites = [
       ...picked.map((c) => c.like),
       ...favoriteText.split(",").map((s) => s.trim()).filter(Boolean),
-    ];
+    ].filter((like) => like.trim().toLowerCase() !== note.trim().toLowerCase());
+    const likes = [...favorites];
     if (note.trim()) likes.push(note.trim().slice(0, 40));
 
     try {
@@ -157,7 +160,7 @@ export default function PreferencesSheet({ session, profile, onClose, onSaved })
         customNeed: customNeed.trim(),
         needs,
         likes,
-        favorites: likes.filter((like) => like !== note.trim()),
+        favorites,
         address: {
           line: selectedAddr.line,
           city: selectedAddr.city,
