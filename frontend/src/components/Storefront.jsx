@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Icon } from "@iconify/react";
-import { apiFetch } from "../api";
+import { apiFetch, getSavedSessions } from "../api";
 import { getProductImage } from "../productImages";
 import {
   DeliveryAddressSheet,
@@ -52,11 +52,43 @@ export default function Storefront({ session, onPlaySanta, onOpenSantaShop }) {
   const [showAddrSheet, setShowAddrSheet] = useState(false);
   const [selectedAddr, setSelectedAddr] = useState("saved_0");
   const [savedAddresses, setSavedAddresses] = useState(() => loadSavedAddresses());
+  const [realGiftees, setRealGiftees] = useState([]);
   const currentPay = PAYMENT_METHODS.find((m) => m.id === paymentId) || PAYMENT_METHODS[0];
+  const chosenGiftee = selectedAddr.startsWith("giftee_")
+    ? realGiftees.find((g) => `giftee_${g.groupCode}` === selectedAddr) || null
+    : null;
   const chosenSaved =
-    selectedAddr.startsWith("saved_")
+    !chosenGiftee && selectedAddr.startsWith("saved_")
       ? savedAddresses[Number(selectedAddr.replace("saved_", ""))] || savedAddresses[0]
       : null;
+
+  useEffect(() => {
+    const saved = getSavedSessions();
+    const byCode = new Map();
+    for (const s of saved) {
+      if (!byCode.has(s.groupCode)) byCode.set(s.groupCode, s);
+    }
+    const list = Array.from(byCode.values());
+    if (list.length === 0) return;
+
+    Promise.all(
+      list.map(async (sess) => {
+        try {
+          const res = await apiFetch("/my-assignment", { session: sess });
+          if (res?.receiver?.nickname) {
+            return {
+              groupCode: sess.groupCode,
+              nickname: res.receiver.nickname,
+              city: res.receiver.city || "City hidden",
+            };
+          }
+          return null;
+        } catch {
+          return null;
+        }
+      })
+    ).then((results) => setRealGiftees(results.filter(Boolean)));
+  }, [session?.groupCode, session?.memberId]);
   const tabRefs = useRef({});
   const [indicatorStyle, setIndicatorStyle] = useState({ left: 0, width: 0 });
 
@@ -373,10 +405,17 @@ export default function Storefront({ session, onPlaySanta, onOpenSantaShop }) {
                   </span>
                   <span className="chk-addr-bar-text">
                     <strong>
-                      Delivering to {chosenSaved ? chosenSaved.label || "Home" : "Select address"}
+                      Delivering to{" "}
+                      {chosenGiftee
+                        ? chosenGiftee.nickname
+                        : chosenSaved
+                        ? chosenSaved.label || "Home"
+                        : "Select address"}
                     </strong>
                     <span>
-                      {chosenSaved
+                      {chosenGiftee
+                        ? `${chosenGiftee.city} • Giftee's hidden address`
+                        : chosenSaved
                         ? chosenSaved.line || chosenSaved.city
                         : "Tap Change to pick delivery address"}
                     </span>
@@ -441,7 +480,7 @@ export default function Storefront({ session, onPlaySanta, onOpenSantaShop }) {
 
       {showAddrSheet && (
         <DeliveryAddressSheet
-          receiver={session ? { nickname: "Secret Santa Giftee", city: "Hidden Address" } : null}
+          giftees={realGiftees}
           savedAddresses={savedAddresses}
           selectedKey={selectedAddr}
           onSelect={setSelectedAddr}

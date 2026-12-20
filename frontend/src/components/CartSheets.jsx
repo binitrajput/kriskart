@@ -102,6 +102,7 @@ const SAVE_AS_OPTIONS = [
 
 export function DeliveryAddressSheet({
   receiver,
+  giftees = [],
   savedAddresses,
   selectedKey,
   onSelect,
@@ -363,6 +364,39 @@ export function DeliveryAddressSheet({
             />
           </button>
         )}
+
+        {!receiver &&
+          giftees.map((g) => {
+            const key = `giftee_${g.groupCode}`;
+            const active = selectedKey === key;
+            return (
+              <button
+                key={key}
+                type="button"
+                className={`chk-addr-card${active ? " active" : ""}`}
+                onClick={() => {
+                  onSelect(key);
+                  onClose();
+                }}
+              >
+                <span className="chk-addr-cap">
+                  <SantaCapIcon size={54} />
+                </span>
+                <span className="chk-addr-body">
+                  <strong>{g.nickname} (Giftee • {g.groupCode})</strong>
+                  <span>{g.city} • Exact street &amp; PIN hidden for privacy</span>
+                  <span className="chk-addr-note">
+                    Giftee&apos;s address — will be removed in 15 days
+                  </span>
+                </span>
+                <Icon
+                  icon={active ? "lucide:check-circle-2" : "lucide:circle"}
+                  width="20"
+                  color={active ? "#15803d" : "#9ca3af"}
+                />
+              </button>
+            );
+          })}
 
         {(savedAddresses || []).map((addr, idx) => {
           const key = `saved_${idx}`;
