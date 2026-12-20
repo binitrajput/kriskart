@@ -157,6 +157,7 @@ export default function PreferencesSheet({ session, profile, onClose, onSaved })
         customNeed: customNeed.trim(),
         needs,
         likes,
+        favorites: likes.filter((like) => like !== note.trim()),
         address: {
           line: selectedAddr.line,
           city: selectedAddr.city,

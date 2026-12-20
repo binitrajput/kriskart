@@ -53,7 +53,7 @@ export default function Lobby({ session, onGoReveal, onGoShop, onBackHub, onDele
               ...savedPrefs,
               budget: profile.budget,
               needs: profile.needs || [],
-              favorites: profile.likes || [],
+              favorites: (profile.likes || []).filter((like) => like !== savedPrefs?.note),
               address: profile.address || {},
               addressPreview: [profile.address?.line, profile.address?.city]
                 .filter(Boolean)
