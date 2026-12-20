@@ -83,8 +83,15 @@ export default function Lobby({ session, onGoReveal, onGoShop, onBackHub, onDele
 
   function handleCopyInvite() {
     const shareUrl = `${window.location.origin}/#/home?join=${group?.groupCode}`;
-    const msg = `Join my Secret Santa group "${group?.name}" on KrisKart!\n${shareUrl}\nCode: ${group?.groupCode}`;
-    navigator.clipboard?.writeText(msg).catch(() => {});
+    const title = `KrisKart Secret Santa — ${group?.name}`;
+    const text = `Hey, you're invited to play Secret Santa in "${group?.name}" on KrisKart!\nTap to join directly: ${shareUrl}`;
+    if (navigator.share) {
+      navigator.share({ title, text, url: shareUrl }).catch(() => {
+        navigator.clipboard?.writeText(text).catch(() => {});
+      });
+    } else {
+      navigator.clipboard?.writeText(text).catch(() => {});
+    }
     setCopied(true);
     setTimeout(() => setCopied(false), 2200);
   }
