@@ -4116,9 +4116,11 @@ select {
   }
 
   .store-hero-split .santa-play-banner .btn-red {
-    width: 100%;
-    padding: 12px 16px;
+    width: auto;
+    min-width: 148px;
+    padding: 11px 28px;
     font-size: 0.96rem;
+    align-self: flex-start;
   }
 
   .promo-grid {
@@ -4557,12 +4559,21 @@ select {
 .santa-wordmark-img {
   width: 178px;
   aspect-ratio: 1024 / 158;
-  margin: 0 0 4px -10px;
+  margin: 0 0 4px -6px;
   background-image: url("/assets/festive-titles.png");
   background-repeat: no-repeat;
   background-size: 100% auto;
   background-position: left top;
   filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.42));
+}
+
+.santa-play-copy {
+  padding-left: 6px;
+}
+
+.santa-play-btn {
+  min-width: 96px;
+  padding: 10px 22px;
 }
 
 @media (min-width: 1024px) {

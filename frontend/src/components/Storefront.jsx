@@ -174,14 +174,16 @@ export default function Storefront({ session, onPlaySanta, onOpenSantaShop }) {
                 role="img"
                 aria-label="Secret Santa"
               />
-              <div style={{ fontWeight: 800, fontSize: "1.02rem", color: "#fff" }}>
-                Let&apos;s play Secret Santa
-              </div>
-              <div style={{ fontSize: "0.82rem", color: "#d1fae5", marginTop: 2 }}>
-                Draw names secretly, get smart gift bundles &amp; hide addresses!
+              <div className="santa-play-copy">
+                <div style={{ fontWeight: 800, fontSize: "1.02rem", color: "#fff" }}>
+                  Let&apos;s play Secret Santa
+                </div>
+                <div style={{ fontSize: "0.82rem", color: "#d1fae5", marginTop: 2 }}>
+                  Draw names secretly, get smart gift bundles &amp; hide addresses!
+                </div>
               </div>
             </div>
-            <button className="btn btn-red" onClick={onPlaySanta} type="button">
+            <button className="btn btn-red santa-play-btn" onClick={onPlaySanta} type="button">
               Play
             </button>
           </div>
