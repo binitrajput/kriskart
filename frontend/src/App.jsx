@@ -6,6 +6,7 @@ import Home from "./components/Home";
 import Lobby from "./components/Lobby";
 import Reveal from "./components/Reveal";
 import Shop from "./components/Shop";
+import SnowfallCanvas from "./components/SnowfallCanvas";
 import Storefront from "./components/Storefront";
 
 export default function App() {
@@ -75,6 +76,7 @@ export default function App() {
   return (
     <div className={isSantaGameScreen ? "santa-game-bg-shell" : ""}>
       {isSantaGameScreen && <div className="santa-game-bg-layer" aria-hidden="true" />}
+      {isSantaGameScreen && <SnowfallCanvas />}
       {session && switchableMembers.length > 1 && screen !== "store" && (
         <div className="floating-switcher">
           <select
