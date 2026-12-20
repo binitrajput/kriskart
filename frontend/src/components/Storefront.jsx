@@ -366,7 +366,7 @@ export default function Storefront({ session, onPlaySanta, onOpenSantaShop }) {
                             src={getProductImage(p.category, p.id)}
                             alt={p.name}
                             className="chk-item-img"
-                            style={id === "p21" ? { objectPosition: "center top" } : undefined}
+                            style={id === "p21" ? { objectFit: "contain" } : undefined}
                           />
                         </div>
                         <div className="chk-item-info">

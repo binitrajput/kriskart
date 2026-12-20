@@ -214,7 +214,7 @@ export default function Checkout({ session, checkoutData, onBackShop, onBackLobb
                         src={getProductImage(p.category, productId)}
                         alt={p.name}
                         className="chk-item-img"
-                        style={productId === "p21" ? { objectPosition: "center top" } : undefined}
+                            style={productId === "p21" ? { objectFit: "contain" } : undefined}
                       />
                     </div>
                     <div className="chk-item-info">

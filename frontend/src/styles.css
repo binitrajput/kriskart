@@ -2980,7 +2980,7 @@ select {
 .gita-book-3d {
   width: 68% !important;
   height: 88% !important;
-  object-fit: cover !important;
+  object-fit: contain !important;
   border-radius: 2px 4px 4px 2px;
   transform: rotateY(-18deg) rotateX(4deg);
   box-shadow:
