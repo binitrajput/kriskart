@@ -140,7 +140,7 @@ def _seed_demo_group(table) -> dict:
     code = created["groupCode"]
     # Budgets and fictional delivery addresses vary for every seeded group.
     rng = random.Random(code)
-    budgets = rng.sample([500, 800, 1000, 1500, 2000, 2500, 3000, 4000, 5000, 7000, 8500, 10000], 10)
+    budgets = rng.sample([500, 800, 1000, 1500, 2000, 2500, 3000, 4000, 5000, 7000, 8500, 10000], 9)
     addresses = rng.sample(
         [
             ("Flat 4B, Maple Residency", "Mumbai", "400001"),
@@ -156,22 +156,13 @@ def _seed_demo_group(table) -> dict:
             ("17 Mango Street, Demo Homes", "Hyderabad", "500001"),
             ("5 Jasmine Court, Sample Towers", "Hyderabad", "500081"),
         ],
-        10,
+        9,
     )
     tokens_out = [
         {"id": created["memberId"], "nickname": demo_specs[0][0], "token": created["token"], "isOrganizer": True}
     ]
-    store.update_profile(
-        code,
-        created["memberId"],
-        budget=budgets[0],
-        needs=demo_specs[0][1],
-        likes=demo_specs[0][2],
-        address={"line": addresses[0][0], "city": addresses[0][1], "pin": addresses[0][2]},
-        table=table,
-    )
-
-    for index, (nick, needs, favorites) in enumerate(demo_specs[1:], start=1):
+    # Leave the organizer incomplete so the live demo can enter their own profile.
+    for index, (nick, needs, favorites) in enumerate(demo_specs[1:]):
         joined = store.add_member(code, nick, table=table)
         mid = joined["memberId"]
         store.update_profile(

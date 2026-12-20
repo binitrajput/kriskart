@@ -42,6 +42,28 @@ class HandlerTests(unittest.TestCase):
         status, _, _ = _call(tbl, "GET", "/group", token="bad-token", code=code)
         self.assertEqual(status, 401)
 
+        # Demo friends are prefilled, while the organizer can add their own profile.
+        status, admin_profile, _ = _call(tbl, "GET", "/profile", token=bharadwaj["token"], code=code)
+        self.assertEqual(status, 200)
+        self.assertFalse(admin_profile["profileComplete"])
+        status, friend_profile, _ = _call(tbl, "GET", "/profile", token=krishna["token"], code=code)
+        self.assertEqual(status, 200)
+        self.assertTrue(friend_profile["profileComplete"])
+        status, _, _ = _call(
+            tbl,
+            "PUT",
+            "/profile",
+            body={
+                "budget": 3000,
+                "needs": ["books", "mug"],
+                "likes": ["reading", "coffee"],
+                "address": {"line": "Demo Hostel", "city": "Mumbai", "pin": "400001"},
+            },
+            token=bharadwaj["token"],
+            code=code,
+        )
+        self.assertEqual(status, 200)
+
         # 4. Organizer runs draw
         status, draw_res, raw_draw = _call(tbl, "POST", "/draw", token=bharadwaj["token"], code=code)
         self.assertEqual(status, 200)
