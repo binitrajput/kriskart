@@ -1,6 +1,6 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Icon } from "@iconify/react";
-import { apiFetch } from "../api";
+import { apiFetch, clearSantaCart, loadSantaCart, saveSantaCart } from "../api";
 import { getProductImage } from "../productImages";
 import {
   DeliveryAddressSheet,
@@ -17,8 +17,17 @@ import {
  * - Split bottom bar: Pay using Google Pay UPI (default, opens picker) + Place Order
  */
 export default function Checkout({ session, checkoutData, onBackShop, onBackLobby }) {
-  const { cartItems: initialItems, budget, receiver, products } = checkoutData;
-  const [items, setItems] = useState(initialItems || []);
+  const [items, setItems] = useState(() => {
+    if (checkoutData?.cartItems?.length) return checkoutData.cartItems;
+    const saved = loadSantaCart(session.groupCode, session.memberId);
+    return Object.entries(saved)
+      .filter(([, q]) => q > 0)
+      .map(([productId, qty]) => ({ productId, qty }));
+  });
+  const [budget, setBudget] = useState(checkoutData?.budget || 0);
+  const [receiver, setReceiver] = useState(checkoutData?.receiver || null);
+  const [products, setProducts] = useState(checkoutData?.products || {});
+  const [hydrating, setHydrating] = useState(!checkoutData?.receiver || !checkoutData?.products);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [order, setOrder] = useState(null);
@@ -27,6 +36,29 @@ export default function Checkout({ session, checkoutData, onBackShop, onBackLobb
   const [showAddrSheet, setShowAddrSheet] = useState(false);
   const [selectedAddr, setSelectedAddr] = useState("giftee");
   const [savedAddresses, setSavedAddresses] = useState(() => loadSavedAddresses());
+
+  // Re-hydrate cleanly if user refreshes directly on #/checkout
+  useEffect(() => {
+    if (receiver && Object.keys(products).length > 0) {
+      setHydrating(false);
+      return;
+    }
+    setHydrating(true);
+    Promise.all([
+      apiFetch("/my-assignment", { session }),
+      apiFetch("/products", { session }),
+    ])
+      .then(([a, p]) => {
+        setBudget(a.yourBudget || 0);
+        setReceiver(a.receiver || null);
+        setProducts(Object.fromEntries((p.products || []).map((x) => [x.id, x])));
+      })
+      .catch((err) => setError(err.message))
+      .finally(() => setHydrating(false));
+  }, [session.groupCode, session.memberId]);
+
+  if (hydrating) return <div className="chk-page" style={{ padding: 24 }}>Loading checkout...</div>;
+  if (!receiver) return <div className="chk-page" style={{ padding: 24 }}><div className="alert-err">{error || "Could not load receiver."}</div></div>;
 
   const total = items.reduce(
     (sum, it) => sum + (products[it.productId]?.price || 0) * it.qty,
@@ -42,11 +74,15 @@ export default function Checkout({ session, checkoutData, onBackShop, onBackLobb
       : null;
 
   function updateQty(productId, delta) {
-    setItems((prev) =>
-      prev
+    setItems((prev) => {
+      const nextList = prev
         .map((it) => (it.productId === productId ? { ...it, qty: it.qty + delta } : it))
-        .filter((it) => it.qty > 0)
-    );
+        .filter((it) => it.qty > 0);
+      const nextMap = Object.fromEntries(nextList.map((it) => [it.productId, it.qty]));
+      saveSantaCart(session.groupCode, session.memberId, nextMap);
+      apiFetch("/cart", { method: "PUT", session, body: { items: nextList } }).catch(() => {});
+      return nextList;
+    });
   }
 
   async function handlePlaceOrder() {
@@ -59,6 +95,7 @@ export default function Checkout({ session, checkoutData, onBackShop, onBackLobb
         session,
         body: { items },
       });
+      clearSantaCart(session.groupCode, session.memberId);
       setOrder(res);
     } catch (err) {
       setError(err.message);

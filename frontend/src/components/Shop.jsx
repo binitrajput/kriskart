@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Icon } from "@iconify/react";
-import { apiFetch } from "../api";
+import { apiFetch, loadSantaCart, saveSantaCart } from "../api";
 import { getProductImage } from "../productImages";
 
 const BUDGET_TILES = [
@@ -21,7 +21,7 @@ export default function Shop({ session, onBackReveal, onGoCheckout }) {
   const [assignment, setAssignment] = useState(null);
   const [bundles, setBundles] = useState([]);
   const [products, setProducts] = useState([]);
-  const [cart, setCart] = useState({}); // { productId: qty }
+  const [cart, setCart] = useState(() => loadSantaCart(session.groupCode, session.memberId)); // { productId: qty }
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -32,6 +32,7 @@ export default function Shop({ session, onBackReveal, onGoCheckout }) {
   useEffect(() => {
     setLoading(true);
     setError("");
+    setCart(loadSantaCart(session.groupCode, session.memberId));
     Promise.all([
       apiFetch("/my-assignment", { session }),
       apiFetch("/bundles", { session }),
@@ -71,8 +72,9 @@ export default function Shop({ session, onBackReveal, onGoCheckout }) {
       .filter(([, qty]) => qty > 0)
       .map(([productId, qty]) => ({ productId, qty }));
     try {
-      await apiFetch("/cart", { method: "PUT", session, body: { items } });
+      saveSantaCart(session.groupCode, session.memberId, nextCart);
       setCart(nextCart);
+      await apiFetch("/cart", { method: "PUT", session, body: { items } });
     } catch (err) {
       setError(err.message);
     } finally {

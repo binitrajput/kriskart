@@ -37,7 +37,14 @@ export default function Storefront({ session, onPlaySanta, onOpenSantaShop }) {
   const [products, setProducts] = useState([]);
   const [activeTab, setActiveTab] = useState("all");
   const [search, setSearch] = useState("");
-  const [cart, setCart] = useState({});
+  const [cart, setCart] = useState(() => {
+    try {
+      const raw = JSON.parse(localStorage.getItem("kriskart_store_cart") || "{}");
+      return raw && typeof raw === "object" ? raw : {};
+    } catch {
+      return {};
+    }
+  });
   const [showCartModal, setShowCartModal] = useState(false);
   const [orderDone, setOrderDone] = useState(false);
   const [paymentId, setPaymentId] = useState("gpay");
@@ -82,6 +89,9 @@ export default function Storefront({ session, onPlaySanta, onOpenSantaShop }) {
       const copy = { ...prev };
       if (nextQty <= 0) delete copy[id];
       else copy[id] = nextQty;
+      try {
+        localStorage.setItem("kriskart_store_cart", JSON.stringify(copy));
+      } catch {}
       return copy;
     });
   }
@@ -396,6 +406,9 @@ export default function Storefront({ session, onPlaySanta, onOpenSantaShop }) {
                     onClick={() => {
                       setOrderDone(true);
                       setCart({});
+                      try {
+                        localStorage.removeItem("kriskart_store_cart");
+                      } catch {}
                     }}
                   >
                     Place Order • ₹{totalAmt}

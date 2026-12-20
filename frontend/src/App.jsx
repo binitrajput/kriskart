@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { clearSession, getSavedSessions, getSession, hasRevealed, saveSession } from "./api";
 import Checkout from "./components/Checkout";
 import GroupsHub from "./components/GroupsHub";
@@ -9,11 +9,51 @@ import Shop from "./components/Shop";
 import SnowfallCanvas from "./components/SnowfallCanvas";
 import Storefront from "./components/Storefront";
 
+const VALID_SCREENS = new Set(["store", "hub", "home", "lobby", "reveal", "shop", "checkout"]);
+
+function getInitialScreen(sess) {
+  try {
+    const hash = (window.location.hash || "").replace(/^#\/?/, "").trim();
+    if (VALID_SCREENS.has(hash)) {
+      if ((hash === "lobby" || hash === "reveal" || hash === "shop" || hash === "checkout") && !sess) {
+        return getSavedSessions().length > 0 ? "hub" : "home";
+      }
+      return hash;
+    }
+  } catch {}
+  return "store";
+}
+
 export default function App() {
   const [session, setSession] = useState(() => getSession());
-  // Start on the real KrisKart Storefront first!
-  const [screen, setScreen] = useState("store");
+  const [screen, setScreenState] = useState(() => getInitialScreen(getSession()));
   const [checkoutData, setCheckoutData] = useState(null);
+
+  function setScreen(next) {
+    setScreenState(next);
+    try {
+      const targetHash = `#/${next}`;
+      if (window.location.hash !== targetHash) {
+        window.location.hash = targetHash;
+      }
+    } catch {}
+  }
+
+  useEffect(() => {
+    function onHashChange() {
+      const next = getInitialScreen(getSession());
+      setScreenState(next);
+    }
+    window.addEventListener("hashchange", onHashChange);
+    // Ensure URL always reflects current screen on initial load
+    try {
+      const targetHash = `#/${screen}`;
+      if (window.location.hash !== targetHash) {
+        window.history.replaceState(null, "", targetHash);
+      }
+    } catch {}
+    return () => window.removeEventListener("hashchange", onHashChange);
+  }, []);
 
   function handleEnterGroup(newSession) {
     saveSession(newSession);
@@ -163,7 +203,7 @@ export default function App() {
             }}
           />
         )}
-        {screen === "checkout" && session && checkoutData && (
+        {screen === "checkout" && session && (
           <Checkout
             session={session}
             checkoutData={checkoutData}

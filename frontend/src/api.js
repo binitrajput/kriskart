@@ -86,3 +86,32 @@ export function markRevealed(groupCode, memberId) {
     localStorage.setItem(`kriskart_revealed_${groupCode.toUpperCase()}_${memberId}`, "1");
   } catch {}
 }
+
+export function loadSantaCart(groupCode, memberId) {
+  if (!groupCode || !memberId) return {};
+  try {
+    const raw = JSON.parse(
+      localStorage.getItem(`kriskart_cart_${groupCode.toUpperCase()}_${memberId}`) || "{}"
+    );
+    return raw && typeof raw === "object" ? raw : {};
+  } catch {
+    return {};
+  }
+}
+
+export function saveSantaCart(groupCode, memberId, cartObj) {
+  if (!groupCode || !memberId) return;
+  try {
+    localStorage.setItem(
+      `kriskart_cart_${groupCode.toUpperCase()}_${memberId}`,
+      JSON.stringify(cartObj || {})
+    );
+  } catch {}
+}
+
+export function clearSantaCart(groupCode, memberId) {
+  if (!groupCode || !memberId) return;
+  try {
+    localStorage.removeItem(`kriskart_cart_${groupCode.toUpperCase()}_${memberId}`);
+  } catch {}
+}
