@@ -4343,6 +4343,27 @@ select {
   }
 }
 
+/* ===== Shared Candlelit Room Background for Secret Santa Game Screens ===== */
+.santa-game-bg-shell {
+  position: relative;
+  min-height: 100vh;
+}
+
+.santa-game-bg-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(4, 18, 12, 0.24) 0%, rgba(4, 18, 12, 0.42) 100%),
+    url("/assets/santa-room-bg.jpg") center center / cover no-repeat;
+}
+
+.santa-game-bg-shell > .container {
+  position: relative;
+  z-index: 1;
+}
+
 .chk-addr-card {
   width: 100%;
   display: flex;

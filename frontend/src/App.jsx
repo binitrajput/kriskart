@@ -69,8 +69,12 @@ export default function App() {
     }
   }
 
+  const isSantaGameScreen =
+    screen === "home" || screen === "hub" || screen === "lobby" || screen === "reveal";
+
   return (
-    <div>
+    <div className={isSantaGameScreen ? "santa-game-bg-shell" : ""}>
+      {isSantaGameScreen && <div className="santa-game-bg-layer" aria-hidden="true" />}
       {session && switchableMembers.length > 1 && screen !== "store" && (
         <div className="floating-switcher">
           <select
