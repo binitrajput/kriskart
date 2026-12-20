@@ -22,10 +22,10 @@ const TABS = [
 ];
 
 const PROMO_TILES = [
-  { tab: "winter", badge: "Up to 40% OFF", title: "Winter Warmth", img: getProductImage("winter-jacket") },
-  { tab: "tech", badge: "Starting ₹649", title: "Smart Gadgets", img: getProductImage("speaker") },
-  { tab: "spiritual", badge: "Festive Picks", title: "Gifting Specials", img: getProductImage("spiritual") },
-  { tab: "snacks", badge: "Cozy Combos", title: "Cocoa & Treats", img: getProductImage("snacks") },
+  { tab: "winter", badge: "Up to 40% OFF", title: "Winter Warmth", img: getProductImage("winter-jacket", "p01") },
+  { tab: "tech", badge: "Starting ₹649", title: "Smart Gadgets", img: getProductImage("speaker", "p06") },
+  { tab: "spiritual", badge: "Festive Picks", title: "Gifting Specials", img: getProductImage("spiritual", "p14") },
+  { tab: "books", badge: "Sacred Classic", title: "Bhagavad Gita", img: getProductImage("books", "p21") },
 ];
 
 /**
