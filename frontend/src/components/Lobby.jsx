@@ -206,7 +206,7 @@ export default function Lobby({ session, onGoReveal, onGoShop, onBackHub, onDele
   })();
 
   return (
-    <div className="hub-wrap" style={{ paddingBottom: 24 }}>
+    <div className="hub-wrap lobby-desktop-wrap" style={{ paddingBottom: 24 }}>
       <div className="santa-entry-top" style={{ marginBottom: 12 }}>
         <button className="circle-back" onClick={onBackHub} type="button" title="Back to My Groups">
           ←
@@ -219,6 +219,8 @@ export default function Lobby({ session, onGoReveal, onGoShop, onBackHub, onDele
       {error && <div className="alert-err">{error}</div>}
       {info && <div className="alert-info">{info}</div>}
 
+      <div className="lobby-desktop-grid">
+        <div className="lobby-col-left">
       {/* Candy-Cane Group Card */}
       <div className="candy-card hub-card" style={{ position: "relative" }}>
         {isOrganizer && (
@@ -366,6 +368,9 @@ export default function Lobby({ session, onGoReveal, onGoShop, onBackHub, onDele
         </div>
       )}
 
+      </div>
+
+        <div className="lobby-col-right">
       {/* Group Members */}
       <div className="lobby-dark-section">
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 10 }}>
@@ -638,6 +643,8 @@ export default function Lobby({ session, onGoReveal, onGoShop, onBackHub, onDele
             {copied ? `✓ Invite Copied (Code: ${group.groupCode})` : "Invite members"}
           </button>
         )}
+      </div>
+        </div>
       </div>
 
       {/* Edit Group Details Modal */}

@@ -3821,6 +3821,132 @@ select {
   }
 }
 
+/* ===== Phase 2: Desktop Layouts for Lobby, Secret Santa Shop & Checkout ===== */
+.lobby-desktop-grid {
+  display: block;
+}
+
+.chk-col-main,
+.chk-col-side {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+@media (min-width: 1024px) {
+  /* Lobby: 2-column cozy dark-green desktop layout */
+  .lobby-desktop-wrap {
+    max-width: 1120px;
+    padding: 20px 28px 40px;
+    margin: 0 auto;
+  }
+
+  .lobby-desktop-grid {
+    display: grid;
+    grid-template-columns: 440px 1fr;
+    gap: 28px;
+    align-items: start;
+  }
+
+  .lobby-col-left {
+    position: sticky;
+    top: 20px;
+  }
+
+  .lobby-col-right .lobby-sticky-cta {
+    position: static;
+    padding-top: 6px;
+  }
+
+  /* Secret Santa Gifting Shop: full-bleed crimson hero + wide grid */
+  .ssg-page {
+    margin: 0;
+    border-radius: 0;
+  }
+
+  .ssg-nav,
+  .ssg-search-wrap,
+  .ssg-hero-title {
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .ssg-section {
+    max-width: 1200px;
+    padding: 22px 28px;
+  }
+
+  .ssg-budget-tiles {
+    max-width: 720px;
+    gap: 18px;
+  }
+
+  .ssg-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+
+  .ssg-checkout-bar {
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    width: min(1200px, calc(100% - 48px));
+    bottom: 16px;
+    border-radius: 16px;
+    border: 1.5px solid rgba(227, 194, 103, 0.55);
+    padding: 12px 20px;
+  }
+
+  /* Checkout: classic 2-column desktop e-commerce layout */
+  .chk-page {
+    margin: 0;
+    max-width: none;
+    border-radius: 0;
+    box-shadow: none;
+    padding-bottom: 48px;
+  }
+
+  .chk-topbar {
+    padding: 12px 28px;
+    justify-content: center;
+  }
+
+  .chk-topbar > * {
+    position: relative;
+  }
+
+  .chk-desktop-grid {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 24px 28px;
+    display: grid;
+    grid-template-columns: 1.45fr 1fr;
+    gap: 24px;
+    align-items: start;
+  }
+
+  .chk-col-side {
+    position: sticky;
+    top: 76px;
+  }
+
+  .chk-bottom-bar {
+    position: static;
+    max-width: none;
+    border: 1px solid #e5e7eb;
+    border-radius: 14px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+    padding: 14px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .ssg-grid {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
+
 .chk-addr-card {
   width: 100%;
   display: flex;

@@ -120,7 +120,8 @@ export default function Checkout({ session, checkoutData, onBackShop, onBackLobb
         </div>
       </div>
 
-      <div className="chk-content">
+      <div className="chk-content chk-desktop-grid">
+        <div className="chk-col-main">
         {error && <div className="alert-err">{error}</div>}
 
         {/* Receiver Strip */}
@@ -200,6 +201,9 @@ export default function Checkout({ session, checkoutData, onBackShop, onBackLobb
           )}
         </div>
 
+        </div>
+
+        <div className="chk-col-side">
         {/* Bill Summary */}
         <div className="chk-card">
           <div className="chk-bill-title">Bill details</div>
@@ -230,9 +234,8 @@ export default function Checkout({ session, checkoutData, onBackShop, onBackLobb
             </div>
           )}
         </div>
-      </div>
 
-      {/* Sticky White Bottom Checkout Bar */}
+      {/* Sticky White Bottom Checkout Bar (docks right column on desktop) */}
       <div className="chk-bottom-bar">
         <button
           type="button"
@@ -284,6 +287,8 @@ export default function Checkout({ session, checkoutData, onBackShop, onBackLobb
           >
             {busy ? "Placing..." : `Place Order • ₹${total}`}
           </button>
+        </div>
+        </div>
         </div>
       </div>
 

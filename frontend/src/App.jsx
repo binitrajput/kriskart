@@ -88,7 +88,13 @@ export default function App() {
         </div>
       )}
 
-      <main className={`container${screen === "store" ? " container-wide" : ""}`}>
+      <main
+        className={`container${
+          screen === "store" || screen === "shop" || screen === "checkout" || screen === "lobby"
+            ? " container-wide"
+            : ""
+        }`}
+      >
         {screen === "store" && (
           <Storefront
             session={session}
