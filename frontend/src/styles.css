@@ -3054,12 +3054,21 @@ select {
 }
 
 /* ===== Clean White Checkout Page & Address / UPI Sheets ===== */
+html,
+body {
+  overflow-x: hidden;
+  max-width: 100vw;
+}
+
 .chk-page {
-  margin: -16px -14px 0;
+  margin: 0;
+  width: 100%;
+  box-sizing: border-box;
   min-height: 100vh;
   background: #f3f4f6;
   color: #111827;
-  padding-bottom: 148px;
+  padding-bottom: 162px;
+  overflow-x: hidden;
 }
 
 @media (min-width: 768px) {
@@ -3119,17 +3128,21 @@ select {
 }
 
 .chk-content {
-  padding: 12px;
+  padding: 10px 6px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .chk-card {
+  width: 100%;
+  box-sizing: border-box;
   background: #fff;
   border: 1px solid #e5e7eb;
   border-radius: 14px;
-  padding: 14px;
+  padding: 13px 12px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
 }
 
@@ -3340,13 +3353,16 @@ select {
 
 .chk-bottom-bar {
   position: fixed;
-  left: 0;
-  right: 0;
+  left: 6px;
+  right: 6px;
   bottom: 0;
   z-index: 35;
+  box-sizing: border-box;
   background: #fff;
-  border-top: 1px solid #e5e7eb;
-  padding: 10px 12px 12px;
+  border: 1px solid #e5e7eb;
+  border-bottom: none;
+  border-radius: 14px 14px 0 0;
+  padding: 10px 10px 12px;
   box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.08);
   max-width: 720px;
   margin: 0 auto;
@@ -3354,10 +3370,11 @@ select {
 
 .chk-addr-bar {
   width: 100%;
+  box-sizing: border-box;
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 8px 10px;
+  gap: 8px;
+  padding: 6px 10px;
   background: #f9fafb;
   border: 1px solid #e5e7eb;
   border-radius: 12px;
@@ -3367,8 +3384,8 @@ select {
 }
 
 .chk-addr-bar-icon {
-  width: 38px;
-  height: 38px;
+  width: 54px;
+  height: 46px;
   background: transparent;
   display: inline-flex;
   align-items: center;
@@ -3406,18 +3423,21 @@ select {
 .chk-pay-cta-row {
   display: flex;
   align-items: stretch;
-  gap: 10px;
+  gap: 8px;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .chk-pay-trigger {
   flex: 0 0 auto;
+  min-width: 0;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   background: #fff;
   border: 1px solid #d1d5db;
   border-radius: 12px;
-  padding: 8px 11px;
+  padding: 7px 9px;
   cursor: pointer;
   text-align: left;
 }
@@ -3455,14 +3475,16 @@ select {
 
 .chk-place-btn {
   flex: 1;
+  min-width: 0;
   background: #15803d;
   color: #fff;
   border: none;
   border-radius: 12px;
   font-weight: 800;
-  font-size: 0.94rem;
-  padding: 12px 14px;
+  font-size: 0.9rem;
+  padding: 12px 10px;
   cursor: pointer;
+  white-space: nowrap;
 }
 
 .chk-place-btn:disabled {
@@ -4290,6 +4312,9 @@ select {
 
   .chk-bottom-bar {
     position: static;
+    left: auto;
+    right: auto;
+    width: 100%;
     max-width: none;
     border: 1px solid #e5e7eb;
     border-radius: 14px;
@@ -4726,8 +4751,8 @@ select {
 }
 
 .chk-addr-cap {
-  width: 44px;
-  height: 44px;
+  width: 60px;
+  height: 52px;
   background: transparent;
   display: inline-flex;
   align-items: center;

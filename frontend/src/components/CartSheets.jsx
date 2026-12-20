@@ -347,7 +347,7 @@ export function DeliveryAddressSheet({
             }}
           >
             <span className="chk-addr-cap">
-              <SantaCapIcon size={36} />
+              <SantaCapIcon size={60} />
             </span>
             <span className="chk-addr-body">
               <strong>{receiver.nickname} (Secret Santa Giftee)</strong>
