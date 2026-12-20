@@ -62,7 +62,7 @@ export default function Reveal({ session, onBackLobby, onGoShop }) {
         <div className="santa-bowl-scrim-top">
           <div className="fullscreen-top-nav">
             <button className="circle-back" onClick={onBackLobby} type="button" title="Back to Lobby">
-              ←
+              <Icon icon="lucide:arrow-left" width="18" />
             </button>
           </div>
           <h2 style={{ color: "#fef3c7", fontFamily: "Georgia, serif", fontSize: "clamp(1.65rem, 4vw, 2.3rem)", margin: "0 0 8px" }}>

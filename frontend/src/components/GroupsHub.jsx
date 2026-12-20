@@ -55,7 +55,7 @@ export default function GroupsHub({ onOpenGroup, onCreateNew, onBackStore }) {
 
       <div className="santa-entry-top hub-header-bar">
         <button className="circle-back" onClick={onBackStore} type="button" title="Back to Store">
-          ←
+          <Icon icon="lucide:arrow-left" width="18" />
         </button>
         <span className="hub-header-label">My Groups</span>
         <button className="btn-hub-create hub-header-create-btn" onClick={onCreateNew} type="button">

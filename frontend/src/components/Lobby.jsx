@@ -218,7 +218,7 @@ export default function Lobby({ session, onGoReveal, onGoShop, onBackHub, onDele
       </div>
       <div className="santa-entry-top" style={{ marginBottom: 12 }}>
         <button className="circle-back" onClick={onBackHub} type="button" title="Back to My Groups">
-          ←
+          <Icon icon="lucide:arrow-left" width="18" />
         </button>
         <span style={{ color: "#fde68a", fontSize: "0.82rem", fontWeight: 700, letterSpacing: 0.6 }}>
           CODE: {group.groupCode}

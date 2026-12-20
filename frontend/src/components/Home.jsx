@@ -108,7 +108,7 @@ export default function Home({ onEnterGroup, onBackStore }) {
             type="button"
             title="Back"
           >
-            ←
+            <Icon icon="lucide:arrow-left" width="18" />
           </button>
           <span className="gd-header-title">Group Details</span>
           <button
@@ -117,7 +117,7 @@ export default function Home({ onEnterGroup, onBackStore }) {
             type="button"
             title="How to play"
           >
-            ?
+            <Icon icon="lucide:help-circle" width="18" />
           </button>
         </div>
 
@@ -201,7 +201,7 @@ export default function Home({ onEnterGroup, onBackStore }) {
       <div className="santa-entry-top">
         {onBackStore && (
           <button className="circle-back" onClick={onBackStore} type="button" title="Back to Store">
-            ←
+            <Icon icon="lucide:arrow-left" width="18" />
           </button>
         )}
         <span className="muted" style={{ color: "#d1fae5" }}>KrisKart</span>
