@@ -22,6 +22,7 @@ export default function Lobby({ session, onGoReveal, onGoShop, onBackHub, onDele
   const [error, setError] = useState("");
   const [info, setInfo] = useState("");
   const [showPrefs, setShowPrefs] = useState(false);
+  const [myProfile, setMyProfile] = useState(null);
   const [myPrefs, setMyPrefs] = useState(() =>
     loadMyPrefsPreview(session.groupCode, session.memberId)
   );
@@ -43,6 +44,23 @@ export default function Lobby({ session, onGoReveal, onGoShop, onBackHub, onDele
     try {
       const data = await apiFetch("/group", { session });
       setGroup(data);
+      const profile = await apiFetch("/profile", { session }).catch(() => null);
+      setMyProfile(profile);
+      const savedPrefs = loadMyPrefsPreview(session.groupCode, session.memberId);
+      setMyPrefs(
+        profile?.profileComplete
+          ? {
+              ...savedPrefs,
+              budget: profile.budget,
+              needs: profile.needs || [],
+              favorites: profile.likes || [],
+              address: profile.address || {},
+              addressPreview: [profile.address?.line, profile.address?.city]
+                .filter(Boolean)
+                .join(", "),
+            }
+          : savedPrefs
+      );
       const localMeta = loadGroupMeta(
         session.groupCode,
         data.name,
@@ -209,6 +227,9 @@ export default function Lobby({ session, onGoReveal, onGoShop, onBackHub, onDele
       ? `I'd love something from ${parts.join(", ")}.`
       : "Here's a clue, the choice is up to you!";
   })();
+  const ownNeeds = myPrefs?.needs?.length
+    ? myPrefs.needs
+    : [...(myPrefs?.favLabels || []), ...(myPrefs?.customNeed ? [myPrefs.customNeed] : [])];
 
   return (
     <div className="hub-wrap lobby-desktop-wrap" style={{ paddingBottom: 24 }}>
@@ -470,23 +491,23 @@ export default function Lobby({ session, onGoReveal, onGoShop, onBackHub, onDele
               </div>
 
               <div className="dear-santa-note">
-                {myPrefs.favLabels?.length === 0 && !myPrefs.customNeed && !myPrefs.note ? (
+                {!(ownNeeds.length || myPrefs.favorites?.length || myPrefs.note) ? (
                   <div className="dsn-salute">
                     Dear Santa, I want my gift to be delivered at...
                   </div>
                 ) : (
                   <>
                     <div className="dsn-salute">Dear Santa,</div>
-                    {(myPrefs.favLabels?.length > 0 || myPrefs.customNeed) && (
+                    {ownNeeds.length > 0 && (
                       <div className="dsn-line">
-                        I&apos;d love something from{" "}
+                        Needs: {" "}
                         <span className="dsn-highlight">
-                          {[...(myPrefs.favLabels || []), ...(myPrefs.customNeed ? [myPrefs.customNeed] : [])]
-                            .join(", ")
-                            .toLowerCase()}
-                          .
+                          {ownNeeds.join(", ").toLowerCase()}
                         </span>
                       </div>
+                    )}
+                    {myPrefs.favorites?.length > 0 && (
+                      <div className="dsn-line">Favorites: {myPrefs.favorites.join(", ")}</div>
                     )}
                     {myPrefs.note && <div className="dsn-line">{myPrefs.note}</div>}
                     <div className="dsn-divider" />
@@ -522,9 +543,17 @@ export default function Lobby({ session, onGoReveal, onGoShop, onBackHub, onDele
           {showPrefs && (
             <PreferencesSheet
               session={session}
+              profile={myProfile}
               onClose={() => setShowPrefs(false)}
               onSaved={(preview) => {
                 setMyPrefs(preview);
+                setMyProfile({
+                  budget: preview.budget,
+                  needs: preview.needs || [],
+                  likes: preview.likes || [],
+                  address: preview.address || {},
+                  profileComplete: true,
+                });
                 setShowPrefs(false);
                 setInfo("Preferences saved! Your address & phone stay hidden from your Santa.");
                 loadGroup();

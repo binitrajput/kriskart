@@ -253,6 +253,20 @@ def lambda_handler(event: dict, context=None, table=None) -> dict:
     member = member_or_err
     is_organizer = group["meta"]["organizerId"] == member_id
 
+    if method == "GET" and path == "/profile":
+        address = member.get("address") or {}
+        return _resp(
+            200,
+            {
+                "budget": member.get("budget", 0),
+                "needs": member.get("needs", []),
+                "likes": member.get("likes", []),
+                "address": address,
+                "profileComplete": _is_profile_complete(member),
+            },
+            event,
+        )
+
     if method == "PUT" and path == "/profile":
         budget = body.get("budget", 0)
         if not isinstance(budget, (int, float)) or budget <= 0 or budget > 100000:

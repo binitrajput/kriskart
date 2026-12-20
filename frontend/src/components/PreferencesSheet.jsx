@@ -49,16 +49,30 @@ export function loadMyPrefsPreview(groupCode, memberId) {
   }
 }
 
-export default function PreferencesSheet({ session, onClose, onSaved }) {
+export default function PreferencesSheet({ session, profile, onClose, onSaved }) {
   const existing = loadMyPrefsPreview(session.groupCode, session.memberId);
+  const presetLikes = FAVOURITE_CHIPS.filter((chip) => existing?.favLabels?.includes(chip.label)).map(
+    (chip) => chip.like
+  );
+  const initialFavorites = (profile?.likes || []).filter(
+    (like) => !presetLikes.includes(like) && like !== existing?.note
+  );
   const [selectedChips, setSelectedChips] = useState(existing?.favLabels || []);
-  const [customNeed, setCustomNeed] = useState(existing?.customNeed || "");
-  const [showCustom, setShowCustom] = useState(Boolean(existing?.customNeed));
-  const [budget, setBudget] = useState(existing?.budget || 3000);
+  const [customNeed, setCustomNeed] = useState(existing?.customNeed || (profile?.needs || []).join(", "));
+  const [showCustom, setShowCustom] = useState(Boolean(existing?.customNeed || profile?.needs?.length));
+  const [budget, setBudget] = useState(existing?.budget || profile?.budget || 3000);
   const [note, setNote] = useState(existing?.note || "");
+  const [favoriteText, setFavoriteText] = useState(initialFavorites.join(", "));
 
-  const [addresses, setAddresses] = useState(() => loadSavedAddresses());
-  const [selectedAddrId, setSelectedAddrId] = useState(() => loadSavedAddresses()[0]?.id || "");
+  const [addresses, setAddresses] = useState(() => {
+    const saved = loadSavedAddresses();
+    return profile?.address?.city
+      ? [{ id: "profile-current", label: "Current address", ...profile.address }, ...saved]
+      : saved;
+  });
+  const [selectedAddrId, setSelectedAddrId] = useState(() =>
+    profile?.address?.city ? "profile-current" : loadSavedAddresses()[0]?.id || ""
+  );
   const [showAddrPicker, setShowAddrPicker] = useState(false);
   const [showNewAddr, setShowNewAddr] = useState(false);
 
@@ -116,7 +130,10 @@ export default function PreferencesSheet({ session, onClose, onSaved }) {
     if (customNeed.trim()) {
       needs.push(...customNeed.split(",").map((s) => s.trim()).filter(Boolean));
     }
-    const likes = [...picked.map((c) => c.like)];
+    const likes = [
+      ...picked.map((c) => c.like),
+      ...favoriteText.split(",").map((s) => s.trim()).filter(Boolean),
+    ];
     if (note.trim()) likes.push(note.trim().slice(0, 40));
 
     try {
@@ -138,6 +155,13 @@ export default function PreferencesSheet({ session, onClose, onSaved }) {
       const preview = {
         favLabels: selectedChips,
         customNeed: customNeed.trim(),
+        needs,
+        likes,
+        address: {
+          line: selectedAddr.line,
+          city: selectedAddr.city,
+          pin: selectedAddr.pin,
+        },
         budget: Number(budget),
         note: note.trim(),
         addressPreview: `${selectedAddr.label} - ${selectedAddr.line}, ${selectedAddr.city}`,
@@ -207,6 +231,15 @@ export default function PreferencesSheet({ session, onClose, onSaved }) {
               placeholder="e.g. mug, cricket bat, diary"
             />
           )}
+
+          <div className="gd-label" style={{ marginTop: 10 }}>Favorites</div>
+          <input
+            className="gd-input"
+            style={{ marginBottom: 10 }}
+            value={favoriteText}
+            onChange={(e) => setFavoriteText(e.target.value)}
+            placeholder="e.g. books, coffee, music"
+          />
 
           <div className="gd-label" style={{ marginTop: 10 }}>Gift budget (₹)</div>
           <div className="pill-row">
