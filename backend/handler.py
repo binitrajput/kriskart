@@ -166,13 +166,7 @@ def _seed_demo_group(table) -> dict:
         )
         tokens_out.append({"id": mid, "nickname": nick, "token": joined["token"], "isOrganizer": False})
 
-    exclusions = [
-        [name_to_id["Krishna"], name_to_id["Radha"]],
-        [name_to_id["Krishna"], name_to_id["Rukmini"]],
-        [name_to_id["Ram"], name_to_id["Sita"]],
-        [name_to_id["Lakshmi"], name_to_id["Narayan"]],
-    ]
-    store.set_exclusions(code, exclusions, table=table)
+    # Leave excluded pairs empty so the organizer can add them manually during a live demo
     return {"groupCode": code, "members": tokens_out}
 
 
