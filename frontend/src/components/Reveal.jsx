@@ -50,7 +50,7 @@ export default function Reveal({ session, onBackLobby, onGoShop }) {
   if (stage === "bowl") {
     return (
       <div className="santa-bowl-fullscreen fade-in-up">
-        <picture>
+        <picture className="santa-bowl-picture">
           <source media="(min-width: 768px)" srcSet="/assets/santa-holding-bowl-desktop.jpg" />
           <img
             src="/assets/santa-holding-bowl.jpg"

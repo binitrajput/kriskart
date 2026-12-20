@@ -1679,6 +1679,15 @@ select {
     );
 }
 
+.santa-bowl-picture {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 0;
+}
+
 .santa-bowl-bg {
   position: absolute;
   inset: 0;
