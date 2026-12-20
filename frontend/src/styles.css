@@ -2836,24 +2836,34 @@ select {
 }
 
 .promo-book-wrap {
+  width: 72px;
+  height: 72px;
   perspective: 520px;
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
+}
+
+@media (min-width: 1024px) {
+  .promo-book-wrap {
+    width: 108px;
+    height: 108px;
+  }
 }
 
 .gita-book-3d {
-  width: 78% !important;
-  height: 86% !important;
+  width: 68% !important;
+  height: 88% !important;
   object-fit: cover !important;
-  border-radius: 2px 5px 5px 2px;
+  border-radius: 2px 4px 4px 2px;
   transform: rotateY(-18deg) rotateX(4deg);
   box-shadow:
     -5px 0 0 #6e3b1e,
     -7px 0 0 #d4af37,
-    5px 2px 0 #f8f1dc,
-    7px 3px 0 #e5d8b8,
-    0 14px 22px rgba(42, 24, 10, 0.32);
+    4px 2px 0 #f8f1dc,
+    6px 3px 0 #e5d8b8,
+    0 12px 20px rgba(42, 24, 10, 0.34);
   transition: transform 0.25s ease;
 }
 
