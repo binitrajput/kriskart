@@ -25,18 +25,14 @@ export const PAYMENT_METHODS = [
 
 export function SantaCapIcon({ size = 28 }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 36 36" fill="none" aria-hidden="true">
-      <path
-        d="M5 25C6.5 14 14 7 23 8.5C27.2 9.2 30.2 12.6 31.2 17L28.5 18C27.8 14.8 25.5 12.8 22.8 12.4C17.2 11.5 12 16.5 10.5 25H5Z"
-        fill="#dc2626"
-      />
-      <path
-        d="M6.5 24C8 14 14.5 8 22.5 9.2C25 9.6 27 11.2 28 13.5L15 24H6.5Z"
-        fill="#ef4444"
-      />
-      <rect x="3" y="23" width="22" height="5.5" rx="2.75" fill="#f9fafb" stroke="#e5e7eb" strokeWidth="1" />
-      <circle cx="30" cy="18.5" r="3.4" fill="#f9fafb" stroke="#e5e7eb" strokeWidth="1" />
-    </svg>
+    <img
+      src="/assets/santa-cap.png"
+      alt=""
+      width={size}
+      height={size}
+      aria-hidden="true"
+      style={{ objectFit: "contain", display: "block", flexShrink: 0 }}
+    />
   );
 }
 
