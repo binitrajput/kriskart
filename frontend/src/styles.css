@@ -2172,6 +2172,29 @@ select {
   margin: 0 auto 8px;
 }
 
+.ornament-sparkle-wrap {
+  position: relative;
+  width: 170px;
+  height: 150px;
+  margin: 0 auto 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ornament-sparkle-lottie {
+  position: absolute;
+  inset: -14px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.ornament-sparkle-wrap .ornament-big {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+}
+
 .sac-name {
   font-family: Georgia, serif;
   font-size: 1.65rem;

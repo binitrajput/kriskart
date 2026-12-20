@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Icon } from "@iconify/react";
+import { Lottie } from "lottie-react";
 import { apiFetch, hasRevealed, removeSavedGroup } from "../api";
 import EditGroupSheet, { loadGroupMeta } from "./EditGroupSheet";
 import PreferencesSheet, { loadMyPrefsPreview } from "./PreferencesSheet";
@@ -354,8 +355,18 @@ export default function Lobby({ session, onGoReveal, onGoShop, onBackHub, onDele
       {revealedAlready && receiver && (
         <div className="santa-assigned-card">
           <div className="sac-kicker">YOU&apos;RE THE SANTA FOR</div>
-          <div className="ornament-big sac-ornament">
-            {receiver.nickname[0]?.toUpperCase()}
+          <div className="ornament-sparkle-wrap">
+            <div className="ornament-sparkle-lottie" aria-hidden="true">
+              <Lottie
+                src="/assets/sparkles.json"
+                loop
+                autoplay
+                style={{ width: "100%", height: "100%" }}
+              />
+            </div>
+            <div className="ornament-big sac-ornament">
+              {receiver.nickname[0]?.toUpperCase()}
+            </div>
           </div>
           <div className="sac-name">{receiver.nickname}</div>
           <div className="sac-note-label">

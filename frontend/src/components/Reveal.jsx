@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Icon } from "@iconify/react";
+import { Lottie } from "lottie-react";
 import { apiFetch, hasRevealed, markRevealed } from "../api";
 
 /**
@@ -111,7 +112,17 @@ export default function Reveal({ session, onBackLobby, onGoShop }) {
       <div style={{ fontSize: "0.78rem", letterSpacing: 1.4, color: "#fde68a", fontWeight: 700 }}>
         YOU&apos;RE THE SANTA FOR
       </div>
-      <div className="ornament-big">{receiver.nickname[0]?.toUpperCase()}</div>
+      <div className="ornament-sparkle-wrap">
+        <div className="ornament-sparkle-lottie" aria-hidden="true">
+          <Lottie
+            src="/assets/sparkles.json"
+            loop
+            autoplay
+            style={{ width: "100%", height: "100%" }}
+          />
+        </div>
+        <div className="ornament-big">{receiver.nickname[0]?.toUpperCase()}</div>
+      </div>
       <div
         style={{
           fontFamily: "Georgia, serif",
