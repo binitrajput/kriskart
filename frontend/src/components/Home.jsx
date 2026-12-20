@@ -285,12 +285,12 @@ export default function Home({ onEnterGroup, onBackStore }) {
             placeholder="e.g. Krishna"
             required
           />
-          <div className="grid-2" style={{ marginTop: 12 }}>
-            <button className="btn btn-green" onClick={() => setMode("splash")} type="button">
-              ← Back
-            </button>
-            <button className="btn btn-red" disabled={busy} type="submit">
+          <div style={{ display: "flex", flexDirection: "column", gap: 10, marginTop: 14 }}>
+            <button className="btn btn-santa-primary btn-full" disabled={busy} type="submit">
               {busy ? "Joining..." : "Join Group"}
+            </button>
+            <button className="btn btn-green btn-full" onClick={() => setMode("splash")} type="button">
+              ← Back
             </button>
           </div>
         </form>
