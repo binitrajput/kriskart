@@ -81,9 +81,11 @@ export default function GroupsHub({ onOpenGroup, onCreateNew, onBackStore }) {
         }`}
       >
       {groups.map(({ sess, info }) => {
-        const count = info.members.length;
+        const count = info.members.filter((m) => m.active !== false).length;
         const needMore = Math.max(0, 3 - count);
         const isDrawn = info.status === "drawn";
+        const me = info.members.find((m) => m.id === sess.memberId);
+        const isRemoved = Boolean(me && me.active === false);
 
         return (
           <div className="candy-card hub-card" key={sess.groupCode}>
@@ -103,21 +105,37 @@ export default function GroupsHub({ onOpenGroup, onCreateNew, onBackStore }) {
 
             <div className="hub-stamp-row">
               <div className="postage-stamp">
-                <div className="stamp-top">{isDrawn ? "STATUS" : "NEED"}</div>
-                <div className="stamp-num">{isDrawn ? <Icon icon="lucide:gift" width="22" /> : needMore}</div>
-                <div className="stamp-bot">{isDrawn ? "drawn" : needMore === 0 ? "ready!" : "more"}</div>
+                <div className="stamp-top">
+                  {isRemoved ? "STATUS" : isDrawn ? "STATUS" : "NEED"}
+                </div>
+                <div className="stamp-num">
+                  {isRemoved ? (
+                    <Icon icon="lucide:user-x" width="22" />
+                  ) : isDrawn ? (
+                    <Icon icon="lucide:gift" width="22" />
+                  ) : (
+                    needMore
+                  )}
+                </div>
+                <div className="stamp-bot">
+                  {isRemoved ? "removed" : isDrawn ? "drawn" : needMore === 0 ? "ready!" : "more"}
+                </div>
               </div>
 
               <div style={{ textAlign: "left" }}>
                 <div className="hub-stamp-title">
-                  {isDrawn
+                  {isRemoved
+                    ? "Removed from draw"
+                    : isDrawn
                     ? "Be the best Secret Santa"
                     : needMore > 0
                     ? "Invite more members"
                     : "Match Santas in the group"}
                 </div>
                 <div className="muted">
-                  {isDrawn
+                  {isRemoved
+                    ? "You don't have a Secret Santa match in this group"
+                    : isDrawn
                     ? "It's time to choose the perfect gift"
                     : needMore > 0
                     ? "You'll need at least 3 members to play"
@@ -126,7 +144,16 @@ export default function GroupsHub({ onOpenGroup, onCreateNew, onBackStore }) {
               </div>
             </div>
 
-            {isDrawn ? (
+            {isRemoved ? (
+              <button
+                className="btn btn-outline btn-full hub-card-cta"
+                onClick={() => onOpenGroup(sess, "lobby")}
+                type="button"
+                style={{ color: "#44403c", borderColor: "#a8a29e" }}
+              >
+                No longer in draw
+              </button>
+            ) : isDrawn ? (
               <button
                 className="btn btn-santa-primary btn-full hub-card-cta"
                 onClick={() =>

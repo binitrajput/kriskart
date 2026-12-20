@@ -195,7 +195,9 @@ export default function Lobby({ session, onGoReveal, onGoShop, onBackHub, onDele
   const needMore = Math.max(0, 3 - activeCount);
   const nameById = Object.fromEntries(group.members.map((m) => [m.id, m.nickname]));
   const me = group.members.find((m) => m.id === session.memberId);
-  const revealedAlready = group.status === "drawn" && hasRevealed(group.groupCode, session.memberId);
+  const isDroppedOut = Boolean(me && me.active === false);
+  const revealedAlready =
+    !isDroppedOut && group.status === "drawn" && hasRevealed(group.groupCode, session.memberId);
   const receiver = assignment?.receiver || null;
   const visibleMembers =
     revealedAlready && !showAllMembers && group.members.length > 2
@@ -225,6 +227,14 @@ export default function Lobby({ session, onGoReveal, onGoShop, onBackHub, onDele
       </div>
       {error && <div className="alert-err">{error}</div>}
       {info && <div className="alert-info">{info}</div>}
+      {isDroppedOut && (
+        <div className="alert-err" style={{ display: "flex", alignItems: "center", gap: 8 }}>
+          <Icon icon="lucide:user-x" width="18" />
+          <span>
+            You were removed from this group&apos;s Secret Santa draw, so you no longer have an assignment.
+          </span>
+        </div>
+      )}
 
       <div className="lobby-desktop-grid">
         <div className="lobby-col-left">
@@ -304,29 +314,37 @@ export default function Lobby({ session, onGoReveal, onGoShop, onBackHub, onDele
 
         <div className="hub-stamp-row">
           <div className="postage-stamp">
-            <div className="stamp-top">{group.status === "drawn" ? "EXCHANGE" : "NEED"}</div>
+            <div className="stamp-top">
+              {isDroppedOut ? "STATUS" : group.status === "drawn" ? "EXCHANGE" : "NEED"}
+            </div>
             <div className="stamp-num">
-              {group.status === "drawn" ? (
+              {isDroppedOut ? (
+                <Icon icon="lucide:user-x" width="22" />
+              ) : group.status === "drawn" ? (
                 <Icon icon="lucide:gift" width="22" />
               ) : (
                 needMore
               )}
             </div>
             <div className="stamp-bot">
-              {group.status === "drawn" ? "ready" : needMore === 0 ? "ready" : "more"}
+              {isDroppedOut ? "removed" : group.status === "drawn" ? "ready" : needMore === 0 ? "ready" : "more"}
             </div>
           </div>
 
           <div style={{ textAlign: "left" }}>
             <div className="hub-stamp-title">
-              {group.status === "drawn"
+              {isDroppedOut
+                ? "Removed from draw"
+                : group.status === "drawn"
                 ? "Be the best Secret Santa"
                 : needMore > 0
                 ? "Invite more members"
                 : "Ready to Match Santas!"}
             </div>
             <div className="muted">
-              {revealedAlready
+              {isDroppedOut
+                ? "You don't have a Secret Santa match in this group"
+                : revealedAlready
                 ? "It's time to choose the perfect gift"
                 : group.status === "drawn"
                 ? "Tap below to unfold your Secret Santa chit"
@@ -645,7 +663,15 @@ export default function Lobby({ session, onGoReveal, onGoShop, onBackHub, onDele
 
       {/* Bottom-most CTA */}
       <div className="lobby-sticky-cta">
-        {group.status === "drawn" ? (
+        {isDroppedOut ? (
+          <button
+            className="btn btn-green btn-full"
+            onClick={onBackHub}
+            type="button"
+          >
+            ← Back to My Groups
+          </button>
+        ) : group.status === "drawn" ? (
           <button
             className="btn btn-santa-primary btn-full"
             onClick={revealedAlready ? onGoShop : onGoReveal}
