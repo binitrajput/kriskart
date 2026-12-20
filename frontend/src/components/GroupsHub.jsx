@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Icon } from "@iconify/react";
-import { apiFetch, getSavedSessions } from "../api";
+import { apiFetch, getSavedSessions, hasRevealed } from "../api";
 
 /**
  * My Groups Hub: Shows all created/joined groups as stacked candy-cane cards
@@ -45,8 +45,8 @@ export default function GroupsHub({ onOpenGroup, onCreateNew, onBackStore }) {
   }
 
   return (
-    <div className="hub-wrap">
-      <div className="santa-entry-top">
+    <div className="hub-wrap hub-desktop-wrap">
+      <div className="santa-entry-top hub-header-bar">
         <button className="circle-back" onClick={onBackStore} type="button" title="Back to Store">
           ←
         </button>
@@ -54,7 +54,10 @@ export default function GroupsHub({ onOpenGroup, onCreateNew, onBackStore }) {
           <div style={{ fontSize: "0.75rem", color: "#fde68a", fontWeight: 700 }}>KrisKart</div>
           <div className="hub-title">Secret Santa</div>
         </div>
-        <span style={{ width: 38 }} />
+        <button className="btn-hub-create hub-header-create-btn" onClick={onCreateNew} type="button">
+          + Create new group
+        </button>
+        <span className="hub-header-spacer" style={{ width: 38 }} />
       </div>
 
       {loading && <div className="card">Loading your Secret Santa groups...</div>}
@@ -68,6 +71,11 @@ export default function GroupsHub({ onOpenGroup, onCreateNew, onBackStore }) {
         </div>
       )}
 
+      <div
+        className={`hub-cards-grid${
+          groups.length === 1 ? " hub-cards-single" : groups.length === 2 ? " hub-cards-two" : ""
+        }`}
+      >
       {groups.map(({ sess, info }) => {
         const count = info.members.length;
         const needMore = Math.max(0, 3 - count);
@@ -116,15 +124,17 @@ export default function GroupsHub({ onOpenGroup, onCreateNew, onBackStore }) {
 
             {isDrawn ? (
               <button
-                className="btn btn-santa-primary btn-full"
-                onClick={() => onOpenGroup(sess, "reveal")}
+                className="btn btn-santa-primary btn-full hub-card-cta"
+                onClick={() =>
+                  onOpenGroup(sess, hasRevealed(sess.groupCode, sess.memberId) ? "shop" : "reveal")
+                }
                 type="button"
               >
                 Buy gift now
               </button>
             ) : needMore > 0 ? (
               <button
-                className="btn btn-santa-primary btn-full"
+                className="btn btn-santa-primary btn-full hub-card-cta"
                 onClick={() => handleInvite(sess.groupCode, info.name)}
                 type="button"
               >
@@ -134,7 +144,7 @@ export default function GroupsHub({ onOpenGroup, onCreateNew, onBackStore }) {
               </button>
             ) : (
               <button
-                className="btn btn-santa-primary btn-full"
+                className="btn btn-santa-primary btn-full hub-card-cta"
                 onClick={() => onOpenGroup(sess, "lobby")}
                 type="button"
               >
@@ -152,8 +162,9 @@ export default function GroupsHub({ onOpenGroup, onCreateNew, onBackStore }) {
           </div>
         );
       })}
+      </div>
 
-      <div className="hub-floating-wrap">
+      <div className="hub-floating-wrap hub-floating-mobile-only">
         <button className="btn-hub-create" onClick={onCreateNew} type="button">
           + Create new group
         </button>

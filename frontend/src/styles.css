@@ -3976,6 +3976,75 @@ select {
   }
 }
 
+/* ===== GroupsHub Responsive Laptop Layout ===== */
+.hub-header-create-btn {
+  display: none;
+}
+
+.hub-cards-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.hub-cards-grid .hub-card {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 0;
+}
+
+.hub-card-cta {
+  margin-top: auto;
+}
+
+@media (min-width: 768px) {
+  .hub-desktop-wrap {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 20px 28px 48px;
+  }
+
+  .hub-header-bar {
+    margin-bottom: 22px;
+  }
+
+  .hub-header-create-btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 10px 18px;
+    font-size: 0.88rem;
+  }
+
+  .hub-header-spacer,
+  .hub-floating-mobile-only {
+    display: none;
+  }
+
+  .hub-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    align-items: stretch;
+  }
+
+  .hub-cards-single {
+    grid-template-columns: minmax(360px, 480px);
+    justify-content: center;
+  }
+
+  .hub-cards-two {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+}
+
+@media (min-width: 1180px) {
+  .hub-cards-grid:not(.hub-cards-single):not(.hub-cards-two) {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+  }
+}
+
 .chk-addr-card {
   width: 100%;
   display: flex;

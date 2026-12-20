@@ -90,7 +90,11 @@ export default function App() {
 
       <main
         className={`container${
-          screen === "store" || screen === "shop" || screen === "checkout" || screen === "lobby"
+          screen === "store" ||
+          screen === "shop" ||
+          screen === "checkout" ||
+          screen === "lobby" ||
+          screen === "hub"
             ? " container-wide"
             : ""
         }`}
