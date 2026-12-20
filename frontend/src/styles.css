@@ -810,8 +810,10 @@ select {
 }
 
 .santa-entry {
-  background: radial-gradient(circle at top, #134e3a 0%, #072219 75%);
-  border: 2px solid var(--gold);
+  background: rgba(8, 22, 16, 0.34);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1.5px solid rgba(227, 194, 103, 0.45);
   border-radius: 20px;
   padding: 20px 18px 28px;
   text-align: center;
@@ -991,9 +993,9 @@ select {
 
 /* My Groups Hub (Candy-Cane Cards + Postage Stamp + Floating Create Pill) */
 .hub-wrap {
-  background: radial-gradient(circle at top, #134e3a 0%, #072219 80%);
-  border: 1.5px solid rgba(212, 175, 55, 0.45);
-  border-radius: 20px;
+  background: transparent;
+  border: none;
+  border-radius: 0;
   padding: 18px 16px 86px;
 }
 
