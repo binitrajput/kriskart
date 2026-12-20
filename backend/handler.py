@@ -191,6 +191,9 @@ def lambda_handler(event: dict, context=None, table=None) -> dict:
         return _resp(400, {"error": "Invalid JSON body"}, event)
 
     # Public routes (no token required)
+    if method == "GET" and path == "/products":
+        return _resp(200, {"products": PRODUCTS}, event)
+
     if method == "POST" and path == "/group":
         name = _clean_str(body.get("name"), 60)
         nickname = _clean_str(body.get("nickname"), 40)
@@ -400,9 +403,6 @@ def lambda_handler(event: dict, context=None, table=None) -> dict:
             },
             event,
         )
-
-    if method == "GET" and path == "/products":
-        return _resp(200, {"products": PRODUCTS}, event)
 
     if method == "GET" and path == "/bundles":
         receiver_id = group["assignments"].get(member_id)

@@ -1,5 +1,7 @@
 # KrisKart — Budget-Fair Secret Santa on AWS
 
+**Live Demo:** https://kriskart.amplify.app
+
 **KrisKart** is a serverless festive gifting web app built for **AWS WinterHacks**. It combines a winter gift storefront with a **privacy-first Secret Santa** experience powered by **budget-fair cycle matching**, **minimal dropout repair**, **smart budget bundles**, and **hidden-address checkout**.
 
 ---
