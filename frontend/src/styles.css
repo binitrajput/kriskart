@@ -1891,11 +1891,13 @@ select {
 }
 
 .floating-switcher {
+  position: relative;
+  z-index: 40;
   display: flex;
   justify-content: flex-end;
-  max-width: 780px;
+  max-width: 1080px;
   margin: 0 auto;
-  padding: 10px 16px 0;
+  padding: 12px 18px 0;
 }
 
 /* GPU-accelerated 8s layered FestiveBanner */

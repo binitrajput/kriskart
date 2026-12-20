@@ -26,7 +26,17 @@ export function getSavedSessions() {
 }
 
 export function saveSession(session) {
-  localStorage.setItem(ACTIVE_KEY, JSON.stringify(session));
+  const existing = getSavedSessions().find(
+    (s) => s.groupCode === session.groupCode && s.memberId === session.memberId
+  );
+  const demoMembers =
+    Array.isArray(session.demoMembers) && session.demoMembers.length > 0
+      ? session.demoMembers
+      : Array.isArray(existing?.demoMembers) && existing.demoMembers.length > 0
+      ? existing.demoMembers
+      : undefined;
+  const fullSession = demoMembers ? { ...session, demoMembers } : { ...session };
+  localStorage.setItem(ACTIVE_KEY, JSON.stringify(fullSession));
   const list = getSavedSessions().filter(
     (s) => !(s.groupCode === session.groupCode && s.memberId === session.memberId)
   );
@@ -36,6 +46,7 @@ export function saveSession(session) {
     token: session.token,
     nickname: session.nickname,
     isOrganizer: Boolean(session.isOrganizer),
+    ...(demoMembers ? { demoMembers } : {}),
   });
   localStorage.setItem(SAVED_KEY, JSON.stringify(list.slice(0, 30)));
 }
