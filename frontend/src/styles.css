@@ -1656,10 +1656,27 @@ select {
   inset: 0;
   z-index: 55;
   overflow: hidden;
-  background: radial-gradient(circle at 82% 16%, #2a2414 0%, #071e16 58%, #04120d 100%);
+  background:
+    radial-gradient(circle at 82% 22%, rgba(72, 48, 16, 0.72) 0%, rgba(14, 34, 24, 0.96) 44%, #030b08 100%);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+}
+
+.santa-room-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 50% 52%, transparent 32%, rgba(2, 8, 6, 0.86) 86%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(212, 175, 55, 0.03) 0px,
+      rgba(212, 175, 55, 0.03) 1px,
+      transparent 1px,
+      transparent 48px
+    );
 }
 
 .santa-bowl-bg {
@@ -1674,11 +1691,68 @@ select {
 
 @media (min-width: 768px) {
   .santa-bowl-bg {
-    object-fit: contain;
-    max-width: 900px;
-    margin: 0 auto;
-    filter: drop-shadow(0 0 60px rgba(0, 0, 0, 0.85));
+    object-fit: cover;
+    max-width: 1120px;
+    left: 50%;
+    transform: translateX(-50%);
+    -webkit-mask-image: radial-gradient(ellipse 68% 92% at 50% 52%, #000 58%, transparent 100%);
+    mask-image: radial-gradient(ellipse 68% 92% at 50% 52%, #000 58%, transparent 100%);
   }
+}
+
+.room-candle {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .room-candle {
+    position: absolute;
+    top: 12%;
+    right: clamp(48px, 10vw, 150px);
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    pointer-events: none;
+    filter: drop-shadow(0 0 28px rgba(255, 190, 80, 0.55));
+  }
+
+  .room-candle-flame {
+    width: 18px;
+    height: 30px;
+    border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+    background: radial-gradient(circle at 50% 72%, #fffef0 0%, #fde047 38%, #f97316 78%, transparent 100%);
+    animation: flameSway 1.6s ease-in-out infinite alternate;
+    transform-origin: bottom center;
+  }
+
+  .room-candle-wick {
+    width: 2px;
+    height: 7px;
+    background: #1f140d;
+    margin-top: -3px;
+  }
+
+  .room-candle-wax {
+    width: 38px;
+    height: 78px;
+    border-radius: 6px 6px 3px 3px;
+    background: linear-gradient(90deg, #d8c29d 0%, #fff7e4 38%, #f3e0bb 75%, #b8986b 100%);
+    box-shadow: inset 0 6px 10px rgba(255, 210, 120, 0.5);
+  }
+
+  .room-candle-holder {
+    width: 58px;
+    height: 12px;
+    border-radius: 4px 4px 10px 10px;
+    background: linear-gradient(180deg, #e3c267 0%, #8b6914 100%);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.75);
+  }
+}
+
+@keyframes flameSway {
+  0% { transform: scaleY(0.96) rotate(-3deg); opacity: 0.92; }
+  100% { transform: scaleY(1.06) rotate(3deg); opacity: 1; }
 }
 
 .candle-warm-glow {
